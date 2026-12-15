@@ -1,0 +1,11 @@
+# Android APK files
+*.apk
+/Alumni_APP_v3-0-20-26032301/
+/.DS_Store
+*.zip
+
+node_modules/
+.next/
+*.tsbuildinfo
+next-env.d.ts
+/website/public/media/

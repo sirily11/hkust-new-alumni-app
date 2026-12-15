@@ -1,0 +1,14 @@
+export const title = "HKUST Alumni App Breakdown"
+export const description = "What happens when you open your alumni eCard at the campus gate? A look inside the Android app and what a Swift version would need to preserve."
+
+## At the campus gate
+
+You tap **eCard** on the home screen and hold your phone up to the reader. While you wait, the QR code changes. Your name and photo stay put.
+
+The [Alumni eCard](/en/stories#ecard) runs on two clocks. The app refreshes the code every 30 seconds and reloads the card every 15 minutes. That distinction matters if you switch to a message while waiting in line. When you come back, is the code still valid?
+
+## What a Swift version needs to remember
+
+In SwiftUI, we could start both timers when the card appears and stop them when it disappears. On return, the app could check the age of the code before showing it again.
+
+The [migration guide](/en/migration) explores how to handle those transitions. For more examples, browse the [20 user stories](/en/stories), including [registering for an event](/en/stories#events) and [signing in](/en/stories#sign-in).
