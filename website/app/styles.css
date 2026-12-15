@@ -154,7 +154,8 @@ pre { overflow-x: auto; font: 14px/1.7 var(--mono); background: #14182a; color: 
 .story-head h2 { font-size: clamp(30px,3.2vw,42px); line-height: 1.12; margin: 10px 0 14px }
 .goal { font: 19px/1.55 var(--sans); color: var(--body) }
 .fly { display: inline-block; transform-origin: top center; will-change: transform }
-.story-body { min-height: calc(var(--ph) + 260px + var(--n) * 32vh) }
+/* One extra step of scroll keeps the finished recording pinned. */
+.story-body::after { content: ""; display: block; height: calc((var(--n) + 1) * 40vh) }
 .stage { position: sticky; top: max(calc(var(--header) + 16px), calc((100svh - var(--ph) - 240px + var(--header)) / 2)); display: grid; gap: 18px; justify-items: center }
 .stage-title { display: grid; gap: 2px; width: min(620px,100%); text-align: center }
 .stage-title > * { opacity: 0 }
@@ -191,11 +192,11 @@ footer strong { white-space: nowrap; font: 700 16px var(--sans); color: var(--in
 body:has(dialog[open]) { overflow: hidden }
 dialog { padding: 0; background: transparent; border: none; color: white; max-width: 100vw; max-height: 100dvh }
 dialog::backdrop { background: #060d1be8; backdrop-filter: blur(8px) }
-.viewer { display: grid; justify-items: center; width: min(96vw,520px); gap: 12px; padding: 10px 0 }
+.viewer { display: grid; grid-template-columns: minmax(0,1fr); justify-items: center; width: min(96vw,520px); gap: 12px; padding: 10px 0 }
 .viewer-nav { width: 100%; gap: 5px }
 .viewer-nav button { width: 40px; height: 40px; flex: none; border-radius: 50% }
 .viewer-nav button:hover { background: #ffffff22 }
-.viewer select { flex: 1; min-width: 0; font-size: 15px; padding: 8px; background: #212b3f; border-radius: 8px; border: 1px solid #ffffff24 }
+.viewer-nav select { flex: 1; min-width: 0; font-size: 15px; padding: 8px; background: #212b3f; border-radius: 8px; border: 1px solid #ffffff24 }
 .viewer video { aspect-ratio: 780/1800 }
 .viewer video,.viewer img { height: min(81dvh,calc(100dvh - 160px),184vw); width: auto; object-fit: contain; border-radius: 10px; background: #080e1c }
 .frame-title { flex: 1; min-width: 0; display: grid; gap: 2px; padding-left: 4px; font-size: 15px; line-height: 1.35 }
@@ -278,7 +279,7 @@ dialog::backdrop { background: #060d1be8; backdrop-filter: blur(8px) }
 .mode-picker button[aria-pressed=true] { color: var(--ink); background: var(--card); box-shadow: 0 2px 4px #0001 }
 .media-row { width: 100%; display: flex; align-items: start; justify-content: center; gap: clamp(10px,2vw,32px) }
 .media-row figure { min-width: 0; display: grid; justify-items: center; gap: 8px }
-.media-row figcaption { font: 550 13px/1.2 var(--sans); color: var(--muted) }
+.media-row figcaption { display: flex; align-items: center; min-height: 28px; font: 550 13px/1.2 var(--sans); color: var(--muted) }
 .stage { gap: 12px; grid-template-columns: minmax(0,1fr) }
 .story-feed { min-width: 0; overflow-x: clip }
 .stage .media-row { --height: clamp(180px,calc(100svh - 406px),590px) }
@@ -287,31 +288,160 @@ dialog::backdrop { background: #060d1be8; backdrop-filter: blur(8px) }
 .device[data-app=original] { width: calc(var(--height) * .445) }
 .device video { object-fit: contain; border-radius: 21px }
 .device .zoom { inset: 5px; border-radius: 21px }
-.play-story { gap: 7px; font-size: 14px; font-weight: 550; color: var(--blue); min-height: 26px }
-.play-story:hover { text-decoration: underline }
+.stage-actions { display: flex; align-items: center; gap: 22px }
+.stage-actions button { gap: 7px; font-size: 14px; font-weight: 550; color: var(--blue); min-height: 26px }
+.stage-actions button:hover { text-decoration: underline }
+.device-picker b { font-weight: inherit }
+.stage .device-picker { width: 164px; justify-content: center; height: 30px }
+.compare-devices {
+  flex: none; width: 30px; height: 30px; margin-left: 5px; border-radius: 50%;
+  color: var(--blue); background: var(--pale); border: 1px solid var(--grid);
+}
+.compare-devices:hover { border-color: currentColor }
+@container (max-width: 640px) {
+  .stage [data-mode=compare] .device-picker > span { display: none }
+  .stage [data-mode=compare] .device-picker { width: 100px; padding: 5px 4px; gap: 1px }
+}
+@container (max-width: 460px) {
+  .stage [data-mode=compare] .device-picker { width: min(94px, calc(35cqw - 39px)); height: 26px; font-size: 11px }
+  .stage [data-mode=compare] .device-picker { padding-inline: 2px }
+  .stage [data-mode=compare] .device-picker svg { width: 11px }
+  .stage [data-mode=compare] .compare-devices { width: 26px; height: 26px; margin-left: 3px }
+}
+@container (max-width: 344px) {
+  .stage [data-mode=compare] .device-picker b span { display: none }
+}
 .thumbnails .thumb-images { border: 0; padding: 0; gap: 2px; display: flex }
 .thumbnails[data-mode=compare] button { width: 234px }
 .thumbnails[data-mode=compare] img { width: calc((100% - 4px)/3); height: auto }
 .viewer[data-mode=compare] { width: min(95vw,1120px) }
+.viewer .media-row figure { grid-template-columns: minmax(0,1fr) }
 .viewer .media-row figcaption { color: #dbe4fc }
-.viewer .media-row :is(video,img) { height: min(71dvh,calc(100dvh - 216px),175vw); aspect-ratio: auto }
-.viewer[data-mode=compare] .media-row :is(video,img) { height: min(71dvh,calc(100dvh - 206px),62vw) }
+.viewer .media-row :is(video,img) { height: min(71dvh,175vw); max-height: calc(100dvh - 240px); aspect-ratio: auto }
+.viewer[data-mode=compare] .media-row :is(video,img) { height: min(71dvh,62vw) }
 @media(max-width:1100px) {
   .stage .media-row { --height: clamp(178px,calc(100svh - 456px),564px) }
   .stage [data-mode=compare] { --height: min(clamp(178px,calc(100svh - 456px),564px),59vw) }
 }
 @media(max-width:740px) {
-  .mode-picker button { padding: 9px clamp(7px,2.6vw,15px); font-size: 13px }
+  .mode-picker button { padding: 9px clamp(5px,calc(5vw - 10px),15px); font-size: clamp(12px,3.4vw,13px) }
   .stage { gap: 10px }
-  .stage [data-mode=compare] .device { padding: 3px; border-radius: 12px }
-  .stage [data-mode=compare] video { border-radius: 9px }
+  .stage :is([data-mode=compare],[data-mode=iphones],[data-mode=android-pair]) .device { padding: 3px; border-radius: 12px }
+  .stage :is([data-mode=compare],[data-mode=iphones],[data-mode=android-pair]) video { border-radius: 9px }
   .stage .media-row { gap: 8px }
   .media-row figcaption { font-size: 12px }
 }
-.mode-picker button:disabled { opacity: .48; cursor: default; color: inherit }
-.thumbnails[data-mode=compare] button:has(.thumb-images img:nth-child(2):last-child) { width: 156px }
-.thumbnails[data-mode=compare] .thumb-images:has(img:nth-child(2):last-child) img { width: calc((100% - 2px)/2) }
-@media(max-width:740px) {
-  .stage [data-mode=compare]:has(figure:nth-child(2):last-child) { --height: min(clamp(178px,calc(100svh - 456px),564px),88vw) }
-  .viewer[data-mode=compare] .media-row:has(figure:nth-child(2):last-child) :is(video,img) { height: min(70dvh,90vw) }
+/* Match the two phones by height while keeping their native proportions. */
+.viewer:is([data-mode=iphones],[data-mode=android-pair]) { width: min(96vw,960px) }
+.viewer[data-mode=iphones] .media-row :is(video,img) { height: min(71dvh,79vw,800px) }
+.thumbnails[data-mode=iphones] button { width: 176px }
+/* Reserve thumbnail space before lazy images load so switching pairs keeps the same scroll position. */
+.thumbnails[data-mode=iphones] img { height: auto; width: 40%; aspect-ratio: 1206/2622 }
+.thumbnails[data-mode=iphones] img:last-child { width: calc(60% - 2px); aspect-ratio: 1398/2034 }
+@media(max-width:1100px) {
+  .stage .media-row[data-mode=iphones] { --height: min(clamp(178px,calc(100svh - 456px),564px),76vw) }
+}
+
+/* The unfolded Android display is 1768 × 2208. Reserve room for both device pickers. */
+.viewer[data-mode=android-pair] .media-row :is(video,img) { height: min(71dvh,73vw,740px) }
+.viewer[data-mode=android][data-android=foldable] { width: min(96vw,780px) }
+.viewer[data-mode=android][data-android=foldable] .media-row :is(video,img) { height: min(71dvh,117vw,960px) }
+.viewer[data-mode=compare][data-android=foldable] .media-row :is(video,img) { height: min(71dvh,46vw,540px) }
+.stage .device[data-device=foldable] { width: calc(var(--height) * .801 + 2px) }
+.stage { container-type: inline-size }
+.stage .media-row[data-mode=android-pair] { --height: min(clamp(178px,calc(100svh - 456px),564px),74cqw) }
+.stage .media-row[data-mode=android][data-android=foldable] { --height: min(clamp(178px,calc(100svh - 456px),564px),122cqw) }
+.stage .media-row[data-mode=compare][data-android=foldable] { --height: min(clamp(178px,calc(100svh - 456px),564px),46cqw) }
+.thumbnails[data-mode=android-pair] button { width: 196px }
+.thumbnails[data-mode=android-pair] img { height: auto; aspect-ratio: 1080/2400; width: 36% }
+.thumbnails[data-mode=android-pair] img:last-child { width: calc(64% - 2px); aspect-ratio: 1768/2208 }
+.thumbnails[data-mode=android][data-android=foldable] img { object-fit: contain }
+.thumbnails[data-mode=compare][data-android=foldable] img { height: 132px; object-fit: contain; width: 26% }
+.thumbnails[data-mode=compare][data-android=foldable] img:nth-child(2) { width: calc(48% - 4px) }
+
+/* The captions double as device selectors, including in comparisons. */
+.device-picker {
+  position: relative; display: flex; align-items: center; gap: 4px; white-space: nowrap;
+  padding: 5px 8px 5px 11px; border: 1px solid var(--grid); border-radius: 99px;
+  color: var(--blue); background: var(--pale); cursor: pointer;
+}
+.device-picker select { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0 }
+.device-picker:focus-within { outline: 2px solid currentColor; outline-offset: 2px }
+.viewer .device-picker { color: #edf3ff; background: #26395c; border-color: #51688e }
+.viewer[data-mode=ios]:not([data-device=iphone]) { width: min(96vw,720px) }
+.viewer[data-mode=ios]:not([data-device=iphone]) .media-row :is(video,img) { max-height: min(136vw,calc(100dvh - 240px)) }
+.viewer[data-mode=compare][data-android=phone]:not([data-device=iphone]) .media-row :is(video,img) { height: min(71dvh,55vw,650px) }
+.stage .device[data-app=ios]:not([data-device=iphone]) { width: calc(var(--height) * .69) }
+.stage .media-row[data-mode=compare][data-android=phone]:not([data-device=iphone]) { --height: min(clamp(180px,calc(100svh - 420px),550px),calc(54vw - 220px)) }
+.thumbnails[data-mode=compare][data-android=phone]:not([data-device=iphone]) img:last-child { object-fit: contain }
+@media(max-width:1100px) {
+  .stage .media-row[data-mode=compare][data-android=phone]:not([data-device=iphone]) { --height: min(clamp(178px,calc(100svh - 470px),564px),53vw) }
+}
+@media(max-width:900px) {
+  [data-mode=compare] .device-picker { padding: 5px 4px; gap: 1px }
+  [data-mode=compare] .device-picker > span { display: none }
+}
+
+.comparison-menu { position: relative; border-radius: inherit; display: flex }
+.mode-picker .comparison-menu > button { padding: 0; width: 38px; height: 34px }
+.comparison-options {
+  display: grid; gap: 6px; width: max-content;
+  position: absolute; right: 0; top: calc(100% + 8px); z-index: 3; padding: 5px;
+  background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+  box-shadow: 0 8px 30px #080e182b; color: var(--ink);
+}
+.mode-picker .comparison-options button { justify-content: space-between; width: 100%; gap: 9px; padding: 12px; border-radius: 9px; font-size: 14px }
+.mode-picker .comparison-options button:is(:hover,[aria-pressed=true]) { color: var(--blue); background: var(--pale); box-shadow: none }
+@media(max-width:380px) {
+  .mode-picker button { padding-inline: 5px }
+  .mode-picker .comparison-menu > button { width: 32px }
+}
+
+/* Story feedback */
+.story-tools { display: flex; align-items: center; gap: 14px }
+.story-tools button {
+  gap: 6px; padding: 7px 12px; background: var(--pale); color: var(--blue);
+  border: 1px solid var(--grid); border-radius: 99px; font-size: 13px; font-weight: 550;
+}
+.story-tools button:hover { border-color: var(--blue) }
+.feedback {
+  width: min(600px,94vw); max-height: 94dvh; border-radius: 22px; background: var(--card);
+  color: var(--ink); padding: clamp(18px,4vw,30px); box-shadow: 0 24px 90px #070d1840;
+}
+.feedback::backdrop { background: #080e1c88; backdrop-filter: blur(5px) }
+.feedback-heading, .feedback-label, .feedback-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px }
+.feedback-heading { margin-bottom: 20px; align-items: start }
+.feedback-heading h2 { font-size: clamp(21px,4vw,26px); line-height: 1.2; letter-spacing: -.035em; margin-top: 5px }
+.feedback-heading button { flex: none; width: 36px; height: 36px; border-radius: 50%; background: var(--paper); border: 1px solid var(--line) }
+.feedback form, .feedback label { display: grid; grid-template-columns: minmax(0,1fr); gap: 16px; font-size: 14px; font-weight: 600 }
+.feedback label { gap: 8px }
+.feedback select, .feedback textarea {
+  width: 100%; padding: 11px; font: 400 16px/1.4 var(--sans); color: var(--ink); background: var(--paper);
+  border: 1px solid var(--line); border-radius: 10px; resize: vertical; user-select: text; -webkit-user-select: text;
+}
+.feedback :focus-visible { outline: 2px solid var(--blue); outline-offset: 1px }
+.feedback-label span, .feedback small { font-weight: 400; color: var(--muted) }
+.feedback-label span { font-size: 13px }
+.feedback-strip { display: flex; gap: 10px; overflow-x: auto; padding: 4px 3px 8px; margin: 4px -3px -8px; scrollbar-width: thin }
+.feedback-strip button {
+  flex: none; flex-direction: column; gap: 7px; position: relative; padding: 8px; border-radius: 12px;
+  border: 1px solid var(--line); font-size: 12px; font-weight: 500; min-width: 100px; background: var(--paper);
+}
+.feedback-strip button:hover { border-color: var(--blue) }
+.feedback-strip button[aria-pressed=true] { background: var(--pale); color: var(--blue); border-color: var(--blue); box-shadow: inset 0 0 0 1px var(--blue) }
+.feedback-strip button span { display: flex; gap: 3px }
+.feedback-strip img { width: auto; height: clamp(85px,14dvh,122px); border-radius: 5px }
+.feedback-strip svg { position: absolute; top: 4px; right: 4px; background: var(--blue); color: var(--card); padding: 3px; border-radius: 50% }
+.feedback-actions { justify-content: end }
+.feedback button:disabled { cursor: default; opacity: .45 }
+.feedback-status, .feedback-success {
+  display: grid; justify-items: center; align-content: center; gap: 16px; text-align: center; padding: 24px;
+}
+.feedback:has(.feedback-status) { overflow: hidden }
+.feedback-status { position: absolute; inset: 0; background: color-mix(in srgb,var(--card) 96%,transparent) }
+.feedback-success > svg { color: var(--blue) }
+@media(max-width:480px) {
+  .feedback .btn { padding-inline: 14px; font-size: 14px }
+  .feedback-actions { gap: 6px }
+  .feedback-strip img { height: 98px }
 }

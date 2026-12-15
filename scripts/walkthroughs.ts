@@ -18,13 +18,14 @@ for (const story of stories) {
     "-of", "csv=p=0", originals + "/" + route], { encoding: "utf8" }).trim())
   const views = sequences[story.id] ?? story.screens
   const interval = duration / views.length
-  for (const app of ["swift", "kotlin"]) {
+  for (const app of ["swift", "swift/ipad", "swift/iphone-duo", "kotlin", "kotlin/foldable"]) {
     if (process.argv[2] && app !== process.argv[2]) continue
+    const width = app === "swift" || app === "kotlin" ? 540 : 960
     const inputs: string[] = []
     const filters: string[] = []
     views.forEach((id, i) => {
-      inputs.push("-loop", "1", "-framerate", "20", "-t", String(interval + 0.4), "-i", `docs/${app}/screen${id}.png`)
-      filters.push(`[${i}:v]scale=540:-2,setsar=1,format=yuv444p[s${i}]`)
+      inputs.push("-framerate", "20", "-i", `docs/${app}/screen${id}.png`)
+      filters.push(`[${i}:v]scale=${width}:-2,setsar=1,format=yuv444p,loop=loop=-1:size=1,trim=duration=${interval + 0.4}[s${i}]`)
       if (i) {
         const from = i === 1 ? "s0" : "out" + (i - 1)
         const transition = [2, 7, 29, 43, 45, 47].includes(id) ? "fade" : "smoothleft"

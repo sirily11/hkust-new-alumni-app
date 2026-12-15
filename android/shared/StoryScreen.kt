@@ -103,7 +103,7 @@ private fun Page(s: Screen, go: (Int) -> Unit, back: () -> Unit, browse: () -> U
             )
         },
         bottomBar = {
-            Column {
+            Column(if (!root && s.action != null) Modifier.navigationBarsPadding() else Modifier) {
                 s.action?.let { label ->
                     Button(onClick = { s.next?.let(go) ?: back() },
                         Modifier.fillMaxWidth().padding(16.dp).height(54.dp)) { Text(label, fontSize = 16.sp) }

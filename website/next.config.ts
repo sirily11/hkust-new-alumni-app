@@ -1,10 +1,8 @@
-import { existsSync } from "node:fs"
 import createMDX from "@next/mdx"
 import type { NextConfig } from "next"
 
 const config: NextConfig = {
   devIndicators: false,
-  env: { NEXT_PUBLIC_KOTLIN_MEDIA: String(existsSync("../docs/kotlin/story20.mp4")) },
   async redirects() {
     return [
       { source: "/", destination: "/en", permanent: false },

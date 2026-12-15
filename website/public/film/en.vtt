@@ -1,0 +1,35 @@
+WEBVTT
+
+00:00:00.560 --> 00:00:04.659
+Years after graduating, I still go back to HKUST
+
+00:00:04.689 --> 00:00:08.056
+for a Starbucks coffee and a quiet corner in the library.
+
+00:00:08.086 --> 00:00:10.304
+But every time I open the alumni app,
+
+00:00:10.334 --> 00:00:12.819
+I’m a first-year student all over again.
+
+00:00:12.849 --> 00:00:16.772
+The layout barely changed. It still feels cramped on my iPhone.
+
+00:00:16.802 --> 00:00:19.471
+What happens when I unfold a bigger screen?
+
+00:00:19.501 --> 00:00:23.644
+With AI to help me, I decided to try rebuilding it myself.
+
+00:00:23.674 --> 00:00:26.027
+I took the same flows from React Native
+
+00:00:26.057 --> 00:00:29.128
+and tried them in Swift UI and Jetpack Compose.
+
+00:00:29.158 --> 00:00:31.646
+I started with the first thing I need at the gate.
+
+00:00:31.676 --> 00:00:33.002
+My alumni card.
+

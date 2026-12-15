@@ -7,6 +7,10 @@ plugins {
 android {
     namespace = "lab.alumni"
     compileSdk = 35
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
     defaultConfig {
         applicationId = "lab.alumni.preview"
         minSdk = 26
@@ -22,6 +26,12 @@ android {
     sourceSets["main"].apply {
         java.srcDirs("../shared", "../generated")
         assets.srcDirs("../../design", "../../docs/assets")
+    }
+}
+
+kotlin {
+    compilerOptions {
+        jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)
     }
 }
 

@@ -1,4 +1,3 @@
-import { existsSync } from "node:fs"
 import { copyFile, mkdir, readdir } from 'node:fs/promises'
 
 // Only expose walkthrough assets, never the APK or raw analysis.
@@ -20,8 +19,7 @@ for (const [directory, prefix, extension] of [
   }
 }
 
-for (const app of ['kotlin', 'swift']) {
-  if (app === 'kotlin' && !existsSync('../docs/kotlin/story20.mp4')) continue
+for (const app of ['kotlin', 'kotlin/foldable', 'swift', 'swift/ipad', 'swift/iphone-duo']) {
   const target = 'public/media/' + app
   await mkdir(target, { recursive: true })
   for (const [prefix, count, ext] of [['screen', 47, 'png'], ['story', 20, 'mp4']]) {

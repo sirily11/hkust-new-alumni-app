@@ -105,6 +105,11 @@ struct Review: View {
             if let index = args.firstIndex(of: "-previewScreen"), args.indices.contains(index + 1),
                let id = Int(args[index + 1]), Screen.all.contains(where: { $0.id == id }) {
                 try? await Task.sleep(for: .milliseconds(100))
+                // On Duo the alert can appear over Home before the launch screen is visible.
+                if id == 2 {
+                    show(1)
+                    try? await Task.sleep(for: .milliseconds(500))
+                }
                 show(id)
             }
         }

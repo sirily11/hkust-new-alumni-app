@@ -1,10 +1,11 @@
 "use client"
 
-import { useEffect, useRef, useState } from "react"
-import { ChevronDown, Play, X, ZoomIn } from "lucide-react"
+import { useEffect, useLayoutEffect, useRef, useState } from "react"
+import { ChevronDown, MessageSquarePlus, Play, X, ZoomIn } from "lucide-react"
 import { translate, type Lang } from "@/lib/locale"
-import { stories } from "@/lib/stories"
-import { ModePicker, appName, media, visibleApps, type Mode } from "./Comparison"
+import { stories, type Story } from "@/lib/stories"
+import { AppCaption, ModePicker, useDevice, appName, media, previews, isPair, type Mode } from "./Comparison"
+import { StoryFeedback } from "./StoryFeedback"
 import { Gallery } from "./Media"
 
 const pad = (n: number) => String(n).padStart(2, "0")
@@ -51,11 +52,22 @@ function magicMove(section: HTMLElement, stage: HTMLElement, top: number) {
  */
 export function StoryScroll({ lang }: { lang: Lang }) {
   const t = translate(lang)
+  const { selected } = useDevice()
   const root = useRef<HTMLDivElement>(null)
   const [mode, setMode] = useState<Mode>("compare")
+  const [feedback, setFeedback] = useState<Story | null>(null)
   const [active, setActive] = useState(0)
   const dialog = useRef<HTMLDialogElement>(null)
   const [frame, setFrame] = useState<{ src: string, title: string, step: string } | null>(null)
+
+  // Changing devices resizes every preceding story. Keep the pinned step in place.
+  const pinned = useRef<{ body: HTMLElement, top: number } | null>(null)
+  useLayoutEffect(() => {
+    const anchor = pinned.current
+    if (!anchor) return
+    const delta = anchor.body.getBoundingClientRect().top - anchor.top
+    if (Math.abs(delta) > 1) scrollBy({ top: delta, behavior: "instant" })
+  }, [mode, selected])
 
   useEffect(() => {
     const sections = Array.from(root.current!.querySelectorAll<HTMLElement>(".story"))
@@ -93,22 +105,25 @@ export function StoryScroll({ lang }: { lang: Lang }) {
       let again = false
       const anchor = innerHeight * .5
       let focus = current
+      pinned.current = null
       sections.forEach((section, i) => {
         const rect = section.getBoundingClientRect()
         if (rect.top < anchor && rect.bottom > anchor) focus = i
         if (!near.has(i)) return
 
-        // Progress runs while the stage is pinned beside the steps.
+        // Reserve the last step's worth of scroll for the completed frame.
         const body = section.querySelector<HTMLElement>(".story-body")!
         const stage = section.querySelector<HTMLElement>(".stage")!
+        const steps = section.querySelectorAll(".step")
         const box = body.getBoundingClientRect()
         const top = parseFloat(getComputedStyle(stage).top) || 0
-        const progress = clamp((top - box.top) / Math.max(1, box.height - stage.offsetHeight))
+        if (box.top <= top && box.bottom >= top + stage.offsetHeight) pinned.current = { body, top: box.top }
+        const stepDistance = (box.height - stage.offsetHeight) / (steps.length + 1)
+        const progress = clamp((top - box.top) / Math.max(1, stepDistance * steps.length))
         section.style.setProperty("--p", progress.toFixed(4))
         if (links[i]) links[i].style.setProperty("--p", progress.toFixed(4))
         magicMove(section, stage, top)
 
-        const steps = section.querySelectorAll(".step")
         const step = Math.min(steps.length - 1, Math.floor(progress * steps.length))
         steps.forEach((el, j) => el.classList.toggle("on", j === step))
 
@@ -166,7 +181,7 @@ export function StoryScroll({ lang }: { lang: Lang }) {
       removeEventListener("scroll", schedule)
       removeEventListener("resize", schedule)
     }
-  }, [mode])
+  }, [mode, selected])
 
   function jump(slug: string) {
     document.getElementById(slug)?.scrollIntoView({ behavior: "smooth" })
@@ -232,7 +247,12 @@ export function StoryScroll({ lang }: { lang: Lang }) {
     <div className="story-feed">
       {stories.map(s => <section key={s.id} id={s.slug} className="story" aria-labelledby={s.slug + "-title"}>
         <header className="story-head">
-          <span className="eyebrow">US-{pad(s.id)}</span>
+          <div className="story-tools">
+            <span className="eyebrow">US-{pad(s.id)}</span>
+            <button aria-haspopup="dialog" onClick={() => setFeedback(s)}>
+              <MessageSquarePlus size={15} />{t("Feedback", "提供意見")}
+            </button>
+          </div>
           <h2 id={s.slug + "-title"}><span className="fly">{t(...s.title)}</span></h2>
           <p className="goal"><span className="fly">{t(...s.goal)}</span></p>
         </header>
@@ -246,20 +266,26 @@ export function StoryScroll({ lang }: { lang: Lang }) {
               </li>)}
             </ol>
             <ModePicker lang={lang} mode={mode} change={setMode} />
-            <div className="media-row" data-mode={mode}>
-              {visibleApps(mode).map(app => <figure key={app}>
-                <figcaption>{appName(lang, app)}</figcaption>
-                <div className="device" data-app={app}>
-                  <button className="zoom" aria-label={t("View this screen", "查看此畫面") + " · " + appName(lang, app)} onClick={inspect}><ZoomIn size={18} /></button>
-                  <video muted playsInline preload="none" aria-label={t(...s.title) + " · " + appName(lang, app)}
-                    poster={media(app, app === "original" ? "story" + s.id + ".png" : "screen" + s.screens[0] + ".png")}
-                    data-src={media(app, "story" + s.id + ".mp4")} />
+            <div className="media-row" data-mode={mode} data-device={selected.ios} data-android={selected.android}>
+              {previews(mode, selected).map(({ app, device }) => <figure key={isPair(mode) ? device : app}>
+                <AppCaption lang={lang} app={app} fixedDevice={isPair(mode) ? device : undefined}
+                  compare={setMode} />
+                <div className="device" data-app={app} data-device={device}>
+                  <button className="zoom" aria-label={t("View this screen", "查看此畫面") + " · " + appName(lang, app, device)} onClick={inspect}><ZoomIn size={18} /></button>
+                  <video key={device} muted playsInline preload="none" aria-label={t(...s.title) + " · " + appName(lang, app, device)}
+                    poster={media(device, app === "original" ? "story" + s.id + ".png" : "screen" + s.screens[0] + ".png")}
+                    data-src={media(device, "story" + s.id + ".mp4")} />
                 </div>
               </figure>)}
             </div>
-            <button className="play-story" onClick={replay}><Play size={13} fill="currentColor" />
-              {mode === "compare" ? t("Play together", "同步播放") : t("Play recording", "播放示範")}
-            </button>
+            <div className="stage-actions">
+              <button className="play-story" onClick={replay}><Play size={13} fill="currentColor" />
+                {mode === "compare" || isPair(mode) ? t("Play together", "同步播放") : t("Play recording", "播放示範")}
+              </button>
+              <button aria-haspopup="dialog" onClick={() => setFeedback(s)}>
+                <MessageSquarePlus size={15} />{t("Feedback", "提供意見")}
+              </button>
+            </div>
             <div className="scrub" aria-hidden><i /></div>
           </div>
         </div>
@@ -270,6 +296,7 @@ export function StoryScroll({ lang }: { lang: Lang }) {
       </section>)}
     </div>
 
+    {feedback && <StoryFeedback lang={lang} story={feedback} mode={mode} onClose={() => setFeedback(null)} />}
     <dialog ref={dialog} aria-label={frame?.title} onClose={() => setFrame(null)}
       onClick={event => { if (event.target === event.currentTarget) dialog.current!.close() }}>
       <div className="viewer frame">

@@ -18,3 +18,5 @@ build/
 local.properties
 xcuserdata/
 DerivedData/
+
+/website/.env*

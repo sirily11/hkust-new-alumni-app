@@ -3,10 +3,11 @@
 import { useRef, useState } from "react"
 import { ChevronLeft, ChevronRight, Images, Play, X, ZoomIn } from "lucide-react"
 import { labels, translate, type Lang } from "@/lib/locale"
-import { ModePicker, appName, media, visibleApps, type Mode } from "./Comparison"
+import { AppCaption, ModePicker, useDevice, appName, media, previews, isPair, type Mode } from "./Comparison"
 import { screenTitles, stories } from "@/lib/stories"
 
 function Screens({ lang, item, mode, video }: { lang: Lang, item: Item, mode: Mode, video: boolean }) {
+  const { selected } = useDevice()
   // The first video supplies playback controls for the group.
   const group = useRef<HTMLDivElement>(null)
   function sync() {
@@ -20,14 +21,14 @@ function Screens({ lang, item, mode, video }: { lang: Lang, item: Item, mode: Mo
     }
   }
   return <div ref={group} className="media-row">
-    {visibleApps(mode).map((app, i) => <figure key={app}>
-      <figcaption>{appName(lang, app)}</figcaption>
-      {video ? <video controls={!i} muted playsInline autoPlay aria-label={item.title + " · " + appName(lang, app)}
+    {previews(mode, selected).map(({ app, device }, i) => <figure key={isPair(mode) ? device : app}>
+      <AppCaption lang={lang} app={app} fixedDevice={isPair(mode) ? device : undefined} />
+      {video ? <video controls={!i} muted playsInline autoPlay aria-label={item.title + " · " + appName(lang, app, device)}
         onTimeUpdate={i ? undefined : sync} onSeeked={i ? undefined : sync} onPlay={i ? undefined : sync}
-        onPause={i ? undefined : sync}
-        poster={media(app, app === "original" ? "story" + item.id + ".png" : "screen" + stories[item.id - 1].screens[0] + ".png")}
-        src={media(app, "story" + item.id + ".mp4")} /> :
-        <img src={media(app, "screen" + item.id + ".png")} alt={item.title + " · " + appName(lang, app)} />}
+        onPause={i ? undefined : sync} onLoadedMetadata={i ? sync : undefined}
+        poster={media(device, app === "original" ? "story" + item.id + ".png" : "screen" + stories[item.id - 1].screens[0] + ".png")}
+        src={media(device, "story" + item.id + ".mp4")} /> :
+        <img src={media(device, "screen" + item.id + ".png")} alt={item.title + " · " + appName(lang, app, device)} />}
     </figure>)}
   </div>
 }
@@ -37,6 +38,7 @@ type Item = { id: number, title: string }
 function Viewer({ lang, items, video = false, thumbnails = false, start = 0, mode = "original" }: {
   lang: Lang, items: Item[], video?: boolean, thumbnails?: boolean, start?: number, mode?: Mode
 }) {
+  const { selected } = useDevice()
   const dialog = useRef<HTMLDialogElement>(null)
   const [index, setIndex] = useState<number | null>(null)
   const [view, setView] = useState<Mode>(mode)
@@ -52,10 +54,10 @@ function Viewer({ lang, items, video = false, thumbnails = false, start = 0, mod
   }
 
   return <>
-    {thumbnails ? <div className="thumbnails strip" data-mode={mode}>
+    {thumbnails ? <div className="thumbnails strip" data-mode={mode} data-device={selected.ios} data-android={selected.android}>
       {items.map(({ id, title }, i) => <button key={id} onClick={() => open(i)}>
-        <span className="thumb-images">{visibleApps(mode).map(app =>
-          <img key={app} src={media(app, "screen" + id + ".png")} alt={appName(lang, app)} loading="lazy" />)}</span>
+        <span className="thumb-images">{previews(mode, selected).map(({ app, device }) =>
+          <img key={isPair(mode) ? device : app} src={media(device, "screen" + id + ".png")} alt={appName(lang, app, device)} loading="lazy" />)}</span>
         <span>{title}<ZoomIn size={16} /></span>
       </button>)}
     </div> : <button className={video ? "btn primary" : "btn"} onClick={() => open(start)}>
@@ -68,7 +70,7 @@ function Viewer({ lang, items, video = false, thumbnails = false, start = 0, mod
         if (event.key === "ArrowLeft") move(-1)
         if (event.key === "ArrowRight") move(1)
       }}>
-      <div className="viewer" data-mode={view}>
+      <div className="viewer" data-mode={view} data-device={selected.ios} data-android={selected.android}>
         <div className="viewer-nav">
           <button aria-label={l.previous} onClick={() => move(-1)}><ChevronLeft /></button>
           <select aria-label={video ? l.stories : l.screenshots} value={index ?? start} onChange={event => setIndex(Number(event.target.value))}>
