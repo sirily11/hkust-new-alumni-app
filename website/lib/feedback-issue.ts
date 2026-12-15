@@ -43,7 +43,7 @@ function issueSection(base: string | null, { storyId, lang, mode, selected, scre
   const images = screens.map(id => {
     const heading = "### " + id + " · " + screenTitles[id - 1][0]
     return [heading, ...platforms.map(({ device, name }) => {
-      const path = media(device, "screen" + id + ".png", selected.androidTheme)
+      const path = media(device, "screen" + id + ".webp", selected.androidTheme)
       if (!base) return name + " · `" + path + "`"
       const src = base + path
       return name + '\n\n<img src="' + src + '" alt="' + name + ' screenshot ' + id + '" width="300" />'
@@ -68,7 +68,7 @@ function draftSection(base: string, { storyId, lang, mode, selected, screens, fe
     names.join(", "), "", feedback.trim(), "",
     ...screens.flatMap(id => [
       id + " · " + screenTitles[id - 1][0],
-      ...platforms.map(({ device }, i) => names[i] + " " + base + media(device, "screen" + id + ".png", selected.androidTheme)),
+      ...platforms.map(({ device }, i) => names[i] + " " + base + media(device, "screen" + id + ".webp", selected.androidTheme)),
     ]),
   ].join("\n")
   return { title, body }

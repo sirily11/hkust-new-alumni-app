@@ -19,7 +19,7 @@ export function useWalkthrough(story: Story, autoplay = false) {
     // Avoid fetching every clip and poster on the long comparison page.
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return
-      video.poster = media("original", "story" + (story.originalId ?? story.id) + ".png")
+      video.poster = media("original", "story" + (story.originalId ?? story.id) + ".webp")
       video.src = media("original", "story" + (story.originalId ?? story.id) + ".mp4")
       observer.disconnect()
     }, { rootMargin: "180px 0px" })
@@ -91,7 +91,7 @@ export function Walkthrough({ story, device, label, frame, setVideo }: Props & {
 }) {
   if (device !== "original") return <NativeWalkthrough story={story} device={device} label={label} frame={frame} />
   // No recording of the original web map exists. Let the native timeline drive playback.
-  if (story.originalScreen) return <img src={media(device, "screen" + story.originalScreen + ".png")}
+  if (story.originalScreen) return <img src={media(device, "screen" + story.originalScreen + ".webp")}
     alt={label} aria-label={label} data-device={device} data-story={story.slug} loading="lazy" />
   return <video ref={setVideo} muted playsInline preload="auto" aria-label={label} data-device={device} data-story={story.slug} />
 }
@@ -187,5 +187,5 @@ function NativeWalkthrough({ story, device, label, frame }: Props & { device: Ex
   }, [device, story, theme])
 
   useEffect(() => { requestFrame.current?.(frame) }, [frame, device, story, theme])
-  return <canvas key={device + theme} ref={ref} role="img" aria-label={label} data-poster={media(device, "screen" + story.screens[0] + ".png", theme)} data-device={device} data-story={story.slug} />
+  return <canvas key={device + theme} ref={ref} role="img" aria-label={label} data-poster={media(device, "screen" + story.screens[0] + ".webp", theme)} data-device={device} data-story={story.slug} />
 }

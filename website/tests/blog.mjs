@@ -1,3 +1,4 @@
+import { savePreview } from "../scripts/preview.mjs"
 import { test } from "node:test"
 import assert from "node:assert/strict"
 import { chromium } from "playwright"
@@ -38,7 +39,7 @@ test("post, story scroll, media and responsive layouts", async t => {
     })
     if (previews) {
       await mkdir(previews, { recursive: true })
-      await page.screenshot({ path: previews + "/" + name + ".png", animations: "disabled", fullPage })
+      await savePreview(page, previews + "/" + name + ".webp", { animations: "disabled", fullPage })
     }
     assert.equal(await page.locator("header.site").count(), 1)
     assert.equal(await page.locator("header.site").evaluate(el => getComputedStyle(el).position), "sticky")
@@ -136,7 +137,7 @@ test("post, story scroll, media and responsive layouts", async t => {
   assert.equal(await device.inputValue(), "iphone-duo")
   assert.deepEqual(await device.locator("option").allTextContents(), ["iPhone", "iPhone Duo", "iPad"])
   await comparePhones(viewer)
-  const pair = ["/media/swift/screen6.png", "/media/swift/iphone-duo/screen6.png"]
+  const pair = ["/media/swift/screen6.webp", "/media/swift/iphone-duo/screen6.webp"]
   assert.deepEqual(await viewer.locator("img").evaluateAll(images => images.map(img => img.getAttribute("src"))), pair)
   assert.deepEqual(await viewer.locator("figcaption").allTextContents(), ["iPhone", "iPhone Duo"])
   for (const [width, height] of [[1280, 900], [390, 844], [320, 640]]) {
@@ -151,7 +152,7 @@ test("post, story scroll, media and responsive layouts", async t => {
     await device.selectOption(model)
     const image = viewer.locator("img")
     await image.evaluate(img => img.decode())
-    assert.equal(await image.getAttribute("src"), "/media/swift/" + (model === "iphone" ? "" : model + "/") + "screen6.png")
+    assert.equal(await image.getAttribute("src"), "/media/swift/" + (model === "iphone" ? "" : model + "/") + "screen6.webp")
     await capture(model, 1280, 900)
     await capture(model + "-mobile", 390, 844)
     assert.ok(await viewer.evaluate(el => el.scrollWidth <= el.clientWidth && el.scrollHeight <= el.clientHeight))
@@ -161,9 +162,9 @@ test("post, story scroll, media and responsive layouts", async t => {
   assert.deepEqual(await android.locator("option").allTextContents(), ["Pixel 6", "Foldable"])
   await android.selectOption("foldable")
   await capture("foldable-mobile", 390, 844)
-  assert.equal(await viewer.locator("img").getAttribute("src"), "/media/kotlin/foldable/screen6.png")
+  assert.equal(await viewer.locator("img").getAttribute("src"), "/media/kotlin/foldable/screen6.webp")
   await comparePhones(viewer, "Compare Android devices")
-  const androidPair = ["/media/kotlin/screen6.png", "/media/kotlin/foldable/screen6.png"]
+  const androidPair = ["/media/kotlin/screen6.webp", "/media/kotlin/foldable/screen6.webp"]
   assert.deepEqual(await viewer.locator("img").evaluateAll(images => images.map(img => img.getAttribute("src"))), androidPair)
   assert.deepEqual(await viewer.locator("figcaption").allTextContents(), ["Pixel 6", "Foldable"])
   for (const [width, height] of [[320, 640], [390, 844], [1280, 900]]) {
@@ -248,10 +249,10 @@ test("post, story scroll, media and responsive layouts", async t => {
   await page.locator("dialog[open] img").first().evaluate(img => img.decode())
   assert.equal(await viewer.locator("img").count(), 3)
   await viewer.getByRole("button", { name: "Android", exact: true }).click()
-  assert.equal(await viewer.locator("img").getAttribute("src"), "/media/kotlin/screen6.png")
+  assert.equal(await viewer.locator("img").getAttribute("src"), "/media/kotlin/screen6.webp")
   await viewer.locator("img").evaluate(img => img.decode())
   await viewer.getByRole("button", { name: "iOS", exact: true }).click()
-  assert.match(await viewer.locator("img").getAttribute("src"), /swift\/screen6.png$/)
+  assert.match(await viewer.locator("img").getAttribute("src"), /swift\/screen6.webp$/)
   await viewer.getByRole("button", { name: "Side by side", exact: true }).click()
   await viewer.locator("img").evaluateAll(images => Promise.all(images.map(img => img.decode())))
   await capture("comparison", 1440, 1000)
@@ -259,7 +260,7 @@ test("post, story scroll, media and responsive layouts", async t => {
   await device.selectOption("iphone-duo")
   const iosImage = viewer.locator("img").last()
   await iosImage.evaluate(img => img.decode())
-  assert.equal(await iosImage.getAttribute("src"), "/media/swift/iphone-duo/screen6.png")
+  assert.equal(await iosImage.getAttribute("src"), "/media/swift/iphone-duo/screen6.webp")
   await capture("comparison-duo-mobile", 390, 844)
   await capture("comparison-duo", 1440, 1000)
   await page.keyboard.press("Escape")
@@ -306,7 +307,7 @@ test("post, story scroll, media and responsive layouts", async t => {
     await stageDevice.selectOption(model)
     await stage.locator("canvas[data-device=" + model + "][data-ready=true]").waitFor()
     assert.equal(await thumb.locator("img").last().getAttribute("src"),
-      "/media/swift/" + model + "/screen6.png")
+      "/media/swift/" + model + "/screen6.webp")
     await capture("events-" + model, 1280, 900)
   }
   await stage.locator(".play-story").click()

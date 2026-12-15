@@ -1,3 +1,4 @@
+import { savePreview } from "../scripts/preview.mjs"
 import assert from "node:assert/strict"
 import { test } from "node:test"
 import { chromium } from "playwright"
@@ -30,19 +31,19 @@ test("Web Services and Path Advisor have separate chapters, media and galleries"
       }, [slug, step])
     }
     await scrub("webviews", 0, 2)
-    if (output && lang === "en") await page.screenshot({ path: output + "/web-services.png" })
+    if (output && lang === "en") await savePreview(page, output + "/web-services.webp")
     if (width === 390) await page.locator(".chapter-bar select").selectOption("path-advisor")
     else await page.locator('.story-nav a[href="#path-advisor"]').click()
     await page.waitForURL("**/stories#path-advisor")
     const path = page.locator("#path-advisor")
     assert.equal(await path.locator("h2").innerText(), title)
     await path.locator(".stage img[data-story]").evaluate(img => img.decode())
-    assert.equal(await path.locator(".stage img[data-story]").getAttribute("src"), "/media/screen6.png")
+    assert.equal(await path.locator(".stage img[data-story]").getAttribute("src"), "/media/screen6.webp")
     assert.deepEqual(await path.locator('.thumbnails img[data-display="iphone"]').evaluateAll(imgs => imgs.map(img => img.getAttribute("src"))),
-      [61, 64, 62, 63].map(id => "/media/swift/screen" + id + ".png"))
+      [61, 64, 62, 63].map(id => "/media/swift/screen" + id + ".webp"))
     for (let step = 0; step < 4; step++) await scrub("path-advisor", step, 4)
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
-    if (output) await page.screenshot({ path: output + "/story-" + lang + ".png" })
+    if (output) await savePreview(page, output + "/story-" + lang + ".webp")
     await path.locator('[data-app="original"] .zoom').click()
     await page.locator("dialog[open] .viewer.frame img").evaluate(img => img.decode())
     await page.keyboard.press("Escape")

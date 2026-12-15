@@ -1,8 +1,10 @@
 # Shared by the Swift and Android capture scripts. The comparison gallery uses
 # separate filenames for Wallet and Assistant, including copies of two tabs.
+command -v cwebp >/dev/null || { echo "Install cwebp for screenshots (brew install webp)" >&2; exit 1; }
+
 capture_screen() {
   screen=$1
-  target="$output/screen$1.png"
+  target="$output/screen$1.webp"
   slide=1
   stops=false
   cards=false
@@ -21,7 +23,7 @@ capture_screen() {
         53) wallet=saved; suffix=-saved ;;
         54) wallet=manage; suffix=-management ;;
       esac
-      target="docs/previews/wallet/$wallet_name$suffix.png"
+      target="docs/previews/wallet/$wallet_name$suffix.webp"
       ;;
     55|56|57|58|66|67)
       screen=6
@@ -32,7 +34,7 @@ capture_screen() {
         66) agent=bus ;;
         67) agent=booking ;;
       esac
-      target="docs/previews/ask-alumni/$agent_prefix$agent.png"
+      target="docs/previews/ask-alumni/$agent_prefix$agent.webp"
       ;;
     59) screen=13; stops=true ;;
     60) screen=35; cards=true ;;

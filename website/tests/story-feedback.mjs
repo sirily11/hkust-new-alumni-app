@@ -108,7 +108,7 @@ test("OAuth verifies the user and submits only as the confirmed account", async 
   assert.equal(body.match(/<img /g).length, 4)
   for (const screen of [8, 9]) {
     for (const dir of ["swift", "swift/iphone-duo"]) {
-      assert.ok(body.includes(site + "/media/" + dir + "/screen" + screen + ".png"))
+      assert.ok(body.includes(site + "/media/" + dir + "/screen" + screen + ".webp"))
     }
   }
   const second = { ...valid, storyId: 1, lang: "en", mode: "compare", screens: [3], feedback: "Improve contrast" }
@@ -117,8 +117,8 @@ test("OAuth verifies the user and submits only as the confirmed account", async 
   assert.match(comparison.title, /2 items/)
   assert.match(comparison.body, /US-06[\s\S]*Improve the title[\s\S]*US-01[\s\S]*Improve contrast/)
   assert.match(comparison.body, /Original.*Android · Foldable.*iOS · iPad/)
-  assert.ok(comparison.body.includes("/media/kotlin/foldable/screen3.png"))
-  assert.ok(comparison.body.includes("/media/swift/ipad/screen3.png"))
+  assert.ok(comparison.body.includes("/media/kotlin/foldable/screen3.webp"))
+  assert.ok(comparison.body.includes("/media/swift/ipad/screen3.webp"))
   fetch.mock.mockImplementation(async () => new Response("private details", { status: 403 }))
   const failure = await publish()
   assert.equal(failure.status, 403)
@@ -158,8 +158,8 @@ test("email and FlowcyCode preserve selected screenshots and literal feedback", 
   assert.equal(mail.searchParams.get("body").replaceAll("\r\n", "\n"), draft.body)
   assert.ok(draft.body.includes(text))
   assert.ok(draft.body.includes(site + "/zh-HK/stories#onboarding"))
-  assert.ok(draft.body.includes(site + "/media/swift/ipad/screen3.png"))
-  assert.doesNotMatch(draft.body, /screen1.png|kotlin/)
+  assert.ok(draft.body.includes(site + "/media/swift/ipad/screen3.webp"))
+  assert.doesNotMatch(draft.body, /screen1.webp|kotlin/)
   const chat = new URL(draft.flowcy)
   assert.equal(chat.protocol + "//" + chat.host, "rxcode://chat")
   assert.equal(chat.searchParams.get("git"), "https://github.com/sirily11/hkust-new-alumni-app.git")
@@ -177,8 +177,8 @@ test("email and FlowcyCode combine feedback with each item's own language, platf
   const second = { ...valid, storyId: 1, lang: "en", mode: "android", screens: [3], feedback: "Improve contrast" }
   const draft = feedbackDraft(site, [valid, second])
   for (const body of [new URL(draft.email).searchParams.get("body"), new URL(draft.flowcy).searchParams.get("prompt")]) {
-    assert.match(body, /zh-HK\/stories#events[\s\S]*Improve the title[\s\S]*iphone-duo\/screen9.png/)
-    assert.match(body, /en\/stories#onboarding[\s\S]*Improve contrast[\s\S]*foldable\/screen3.png/)
-    assert.doesNotMatch(body, /foldable\/screen9.png|iphone-duo\/screen3.png/)
+    assert.match(body, /zh-HK\/stories#events[\s\S]*Improve the title[\s\S]*iphone-duo\/screen9.webp/)
+    assert.match(body, /en\/stories#onboarding[\s\S]*Improve contrast[\s\S]*foldable\/screen3.webp/)
+    assert.doesNotMatch(body, /foldable\/screen9.webp|iphone-duo\/screen3.webp/)
   }
 })

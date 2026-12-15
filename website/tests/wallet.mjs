@@ -1,3 +1,4 @@
+import { savePreview } from "../scripts/preview.mjs"
 import assert from "node:assert/strict"
 import { test } from "node:test"
 import { mkdir } from "node:fs/promises"
@@ -30,14 +31,14 @@ test("Wallet comparison uses the original eCard and four native preview steps", 
         const list = [...document.querySelectorAll("#wallet canvas[data-story]")]
         return list.length === 2 && list.every(c => c.dataset.ready === "true" && Math.floor(+c.dataset.frame / 90) === i)
       }, step, { timeout: 12000 })
-      if (previews && step === 2) await page.screenshot({ path: previews + "/comparison-" + locale + ".png" })
+      if (previews && step === 2) await savePreview(page, previews + "/comparison-" + locale + ".webp")
     }
     assert.match(await section.locator("video").getAttribute("src"), /story13\.mp4$/)
     await section.locator(".zoom").last().click()
     await page.locator("dialog[open] .frame img").waitFor()
     await page.keyboard.press("Escape")
     await section.locator(".wallet-example img").evaluate(img => img.decode())
-    if (previews && locale === "en") await section.locator(".wallet-entry").screenshot({ path: previews + "/entry.png" })
+    if (previews && locale === "en") await savePreview(section.locator(".wallet-entry"), previews + "/entry.webp")
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
   }
   assert.deepEqual(errors, [])

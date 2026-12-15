@@ -13,13 +13,12 @@ theme=${3:-system}
 case "$theme" in
   system) ;;
   ocean|jade|iris|coral)
-    command -v cwebp >/dev/null || { echo "Install cwebp for themed screenshots" >&2; exit 1; }
     output="$output/$theme" ;;
   *) echo "Choose system, ocean, jade, iris or coral" >&2; exit 1 ;;
 esac
+. ./scripts/capture-screen.sh
 (cd android && ./gradlew :app:assembleDebug)
 "$adb" -s "$device" install -r android/app/build/outputs/apk/debug/app-debug.apk
-. ./scripts/capture-screen.sh
 mkdir -p "$output" docs/previews/wallet docs/previews/ask-alumni
 stage=$(mktemp -d)
 trap 'rm -rf "$stage"' EXIT
@@ -33,9 +32,5 @@ for i in ${SCREENS:-$(seq 1 67)}; do
   if [ "$cards" = true ] || [ -n "$wallet" ]; then sleep 4; elif [ "$screen" = 13 ]; then sleep 9; elif [ "$screen" = 2 ]; then sleep 3; else sleep 2.5; fi
   "$adb" -s "$device" exec-out screencap -p > "$stage/screen$i.png"
   test -s "$stage/screen$i.png"
-  if [ "$theme" = system ]; then
-    cp "$stage/screen$i.png" "$target"
-  else
-    cwebp -quiet -q 92 "$stage/screen$i.png" -o "$target"
-  fi
+  cwebp -quiet -q 92 "$stage/screen$i.png" -o "$target"
 done

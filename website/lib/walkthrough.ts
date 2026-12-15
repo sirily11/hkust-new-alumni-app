@@ -45,7 +45,7 @@ export function walkthrough(story: Story, device: Exclude<Device, "original">, t
         id, name: "Screen " + screen, composition: "Blank", duration, background: "#ffffff",
         transition: repeat ? undefined : { type: transition, duration: 12 },
         layers: [{
-          id, name: "Screen " + screen, kind: "image", src: media(device, "screen" + screen + ".png", theme),
+          id, name: "Screen " + screen, kind: "image", src: media(device, "screen" + screen + ".webp", theme),
           from: 0, duration, x: 0, y: 0, width, height, fit: "contain", expressions: {},
         }],
       }

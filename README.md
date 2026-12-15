@@ -12,7 +12,7 @@ bun install --frozen-lockfile
 bun run dev
 ```
 
-Open http://localhost:3000. Development and production builds copy MotionSwift WASM and numbered PNG screenshots from `docs/screenshots`, `docs/kotlin` and `docs/swift`. The Comparison page and article demo play the original MP4s from `docs/recordings`, preferring the optimized copies in `scrub/`. Android and iOS previews render live using `website/lib/walkthrough.ts` and follow the recording’s progress. Building the site does not require FFmpeg.
+Open http://localhost:3000. Development and production builds copy MotionSwift WASM and numbered WebP screenshots from `docs/screenshots`, `docs/kotlin` and `docs/swift`. The Comparison page and article demo play the original MP4s from `docs/recordings`, preferring the optimized copies in `scrub/`. Android and iOS previews render live using `website/lib/walkthrough.ts` and follow the recording’s progress. Building the site does not require FFmpeg.
 
 ## Story feedback
 
@@ -42,7 +42,7 @@ bun run build
 bun run start --hostname 127.0.0.1 --port 3178
 ```
 
-In a second terminal, from `website/`, run `bun run test` with Google Chrome installed. Set `BASE_URL` to test another local port. Set `PREVIEWS` to an output directory to save screenshots.
+In a second terminal, from `website/`, run `bun run test` with Google Chrome installed. Set `BASE_URL` to test another local port. Set `PREVIEWS` to an output directory to save WebP screenshots with `cwebp`.
 
 ## Content
 
@@ -56,7 +56,7 @@ Open `ios/Alumni.xcodeproj` in Xcode 26 or newer, or open `android/` in Android 
 
 In compact windows, the bottom bar switches between Home, Ecards and Me. Tap the bell in the toolbar to view notifications. The sparkle button in the sidebar or next to the tabs opens Ask Alumni on devices with Apple Intelligence ready or Gemini Nano supported through Android AICore. Android checks ML Kit availability on resume and offers an on-demand model download inside the sheet when needed. Typed questions use the local event, transit and booking examples. Unsupported devices keep the three tabs and can browse events through Happenings. Use the grid in the toolbar to open a specific screen. The first 47 examples in `design/screens.json` share the original screen numbers. The views use local sample data. Account, payment, upload and booking actions do not contact a server.
 
-Compare [desktop](docs/previews/comparison-duo.png) and [mobile](docs/previews/comparison-duo-mobile.png) views of Home. Each device has 50 base screenshots, additional comparison states and 20 scripted walkthroughs. The Android 15 (API 35) previews use a [Pixel 6](docs/kotlin) at 1080 × 2400 and an [unfolded 7.6-inch foldable](docs/kotlin/foldable) at 1768 × 2208. See them together on [desktop](docs/previews/android-pair-1280.png) or [mobile](docs/previews/android-pair-390.png). iOS uses the [iPhone](docs/swift), [iPhone Duo](docs/swift/iphone-duo) and [11-inch iPad Pro](docs/swift/ipad) simulators.
+Compare [desktop](docs/previews/comparison-duo.webp) and [mobile](docs/previews/comparison-duo-mobile.webp) views of Home. Each device has 50 base screenshots, additional comparison states and 20 scripted walkthroughs. The Android 15 (API 35) previews use a [Pixel 6](docs/kotlin) at 1080 × 2400 and an [unfolded 7.6-inch foldable](docs/kotlin/foldable) at 1768 × 2208. See them together on [desktop](docs/previews/android-pair-1280.webp) or [mobile](docs/previews/android-pair-390.webp). iOS uses the [iPhone](docs/swift), [iPhone Duo](docs/swift/iphone-duo) and [11-inch iPad Pro](docs/swift/ipad) simulators.
 
 ### App lock (US-11)
 
@@ -64,13 +64,13 @@ Open **Me → Passcode lock** and confirm a four-digit passcode. Enable Face ID,
 
 To check the lock, tap **Lock now**, cancel the biometric prompt and verify that the keypad stays visible. Try an incorrect PIN, then the correct one. Background the app and return, then repeat after a cold launch and unlock with an enrolled biometric. Changing or removing the PIN requires the current PIN. Signing out clears the lock.
 
-See the unlock screens for [Face ID](docs/swift/screen25.png), [Touch ID](docs/previews/app-lock/touch-id-unlock.png) and [Android](docs/kotlin/screen25.png).
+See the unlock screens for [Face ID](docs/swift/screen25.webp), [Touch ID](docs/previews/app-lock/touch-id-unlock.png) and [Android](docs/kotlin/screen25.webp).
 
 For US-11 phone captures, save screen 24 after enabling biometrics, then tap **Lock now** and capture screen 25. Turn the lock off before running automated capture scripts for other stories. The lock also applies to debug preview launches.
 
 ### Path Advisor
 
-Open **Home → Path Advisor** or select it in the sidebar. Tap a landmark on the [campus map](docs/swift/screen61.png) to [set an endpoint](docs/kotlin/screen64.png). You can also [search locations](docs/swift/screen62.png), swap the endpoints and [preview the walk](docs/kotlin/screen63.png). The five landmarks form one illustrative route. Use **Open live map** to choose locations in HKUST’s service for actual directions. Selections stay local.
+Open **Home → Path Advisor** or select it in the sidebar. Tap a landmark on the [campus map](docs/swift/screen61.webp) to [set an endpoint](docs/kotlin/screen64.webp). You can also [search locations](docs/swift/screen62.webp), swap the endpoints and [preview the walk](docs/kotlin/screen63.webp). The five landmarks form one illustrative route. Use **Open live map** to choose locations in HKUST’s service for actual directions. Selections stay local.
 
 Review the [iPhone](docs/previews/path-advisor/swift.jpg) and [Android](docs/previews/path-advisor/kotlin.jpg) screens. [Android interaction examples](docs/previews/path-advisor/route-changes.jpg) show a building search for “Academic”, the reverse walk to North Gate and a shorter walk to Learning Commons.
 
@@ -84,7 +84,7 @@ The ordered stops in `docs/assets/transit.json` come from the operators’ route
 
 ### Wallet comparison
 
-US-21 adds four native preview frames per device from `docs/previews/wallet`. The original column replays US-13. See the [desktop](docs/previews/wallet/comparison-en.png) and [mobile](docs/previews/wallet/comparison-zh-HK.png) captures. Run `make wallet-test` for the pilot service tests. See [configuration, compatibility and release checks](docs/wallet-pilot.md) before enabling a method.
+US-21 adds four native preview frames per device from `docs/previews/wallet`. The original column replays US-13. See the [desktop](docs/previews/wallet/comparison-en.webp) and [mobile](docs/previews/wallet/comparison-zh-HK.webp) captures. Run `make wallet-test` for the pilot service tests. See [configuration, compatibility and release checks](docs/wallet-pilot.md) before enabling a method.
 
 ### API contract
 
@@ -127,8 +127,8 @@ bun scripts/walkthroughs.ts
 
 On Android, open **Me → Color theme** or use the grid icon in the top bar and select **Color theme**. Device colors follow Android's wallpaper palette where available. Ocean, Jade, Iris and Coral follow the system's light or dark mode. The comparison website has a separate palette button when Android is visible. It remembers the choice in this browser and uses the same theme for both Android layouts.
 
-Pass `system` (the default), `ocean`, `jade`, `iris` or `coral` as the third argument to capture a theme without changing the app's saved selection. For example, `SCREENS="6 21" ./scripts/capture-android.sh emulator-5554 phone jade` captures Home and Me. Fixed palettes require `cwebp` and write numbered WebP images under `docs/kotlin/<theme>/` or `docs/kotlin/foldable/<theme>/`. Run `node scripts/media.mjs` from `website/` after recapturing to refresh the viewer.
+Pass `system` (the default), `ocean`, `jade`, `iris` or `coral` as the third argument to capture a theme without changing the app's saved selection. For example, `SCREENS="6 21" ./scripts/capture-android.sh emulator-5554 phone jade` captures Home and Me. Both capture scripts require `cwebp` (install with `brew install webp`). Fixed palettes write numbered WebP images under `docs/kotlin/<theme>/` or `docs/kotlin/foldable/<theme>/`. Run `node scripts/media.mjs` from `website/` after recapturing to refresh the viewer.
 
-The Android commands require `ANDROID_HOME`. Replace the example serials with your own. Use the 7.6-inch Fold-in profile in the unfolded position for the second capture. The last command requires FFmpeg and ffprobe and takes an optional directory name (`swift`, `swift/iphone-duo`, `swift/ipad`, `kotlin` or `kotlin/foldable`) to rebuild one device. It edits the captured PNGs into silent walkthroughs with transitions, using the length of each original clip. They are scripted sequences, so individual gestures and transitions may differ in timing. The original images are the existing reconstructions. Except for the unfolded Duo window, new iOS images come from `simctl io screenshot` and Android images must come from `adb exec-out screencap`.
+The Android commands require `ANDROID_HOME`. Replace the example serials with your own. Use the 7.6-inch Fold-in profile in the unfolded position for the second capture. The last command requires FFmpeg and ffprobe and takes an optional directory name (`swift`, `swift/iphone-duo`, `swift/ipad`, `kotlin` or `kotlin/foldable`) to rebuild one device. It edits the captured WebP images into silent walkthroughs with transitions, using the length of each original clip. They are scripted sequences, so individual gestures and transitions may differ in timing. The original images are the existing reconstructions. Except for the unfolded Duo window, new iOS images come from `simctl io screenshot` and Android images must come from `adb exec-out screencap`.
 
 Restart the website after rebuilding media. The Comparison page and the article’s demo and screenshot dialogs offer the side-by-side and single-platform views. Use the device pickers above Android and iOS to switch each preview independently. Use Fold or Unfold on the iPhone Duo and Android Foldable, or switch between Portrait and Landscape on iPad. Android uses the compact phone screenshots for its cover. The choices carry over to other screenshots and walkthroughs while browsing. In the six-dot **More comparisons** menu, choose **Compare Android devices** for Pixel 6 and Foldable or **Compare iPhones** for iPhone and iPhone Duo. Both development and production builds require the Android captures in `docs/kotlin` and all five iOS sets in `docs/swift`.

@@ -54,7 +54,7 @@ function Viewer({ lang, items, demo = false, thumbnails = false, start = 0, mode
     {thumbnails ? <div className="thumbnails strip" data-mode={mode} data-device={selected.ios} data-android={selected.android}>
       {items.map(({ id, title }, i) => <button key={id} onClick={() => open(i)}>
         <span className="thumb-images">{previews(mode, selected).map(({ app, device }) =>
-          <img data-display={device} key={isPair(mode) ? device : app} src={media(device, "screen" + id + ".png", selected.androidTheme)} alt={appName(lang, app, device)} loading="lazy" />)}</span>
+          <img data-display={device} key={isPair(mode) ? device : app} src={media(device, "screen" + id + ".webp", selected.androidTheme)} alt={appName(lang, app, device)} loading="lazy" />)}</span>
         <span>{title}<ZoomIn size={16} /></span>
       </button>)}
     </div> : <button className={demo ? "btn primary" : "btn"} onClick={() => open(start)}>
@@ -81,7 +81,7 @@ function Viewer({ lang, items, demo = false, thumbnails = false, start = 0, mode
           <div className="media-row">
             {previews(view, selected).map(({ app, model, device }) => <figure key={model} data-display={device}>
               <AppCaption lang={lang} app={app} fixedDevice={isPair(view) ? model : undefined} />
-              <img src={media(device, "screen" + current.id + ".png", selected.androidTheme)} alt={current.title + " · " + appName(lang, app, device)} />
+              <img src={media(device, "screen" + current.id + ".webp", selected.androidTheme)} alt={current.title + " · " + appName(lang, app, device)} />
             </figure>)}
           </div>)}
         <small>{l.note}</small>

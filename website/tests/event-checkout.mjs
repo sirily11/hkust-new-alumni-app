@@ -1,3 +1,4 @@
+import { savePreview } from "../scripts/preview.mjs"
 import assert from "node:assert/strict"
 import { test } from "node:test"
 import { mkdir } from "node:fs/promises"
@@ -27,9 +28,9 @@ test("Home announcement and event checkout use native screenshots in each langua
         await image.decode()
         return image.getAttribute("src")
       })))
-      assert.deepEqual(paths, ["/media/screen" + original + ".png", "/media/kotlin/screen" + native + ".png",
-        "/media/swift/screen" + native + ".png"])
-      if (output) await page.screenshot({ path: output + "/" + slug + "-" + locale + "-" + native + ".png" })
+      assert.deepEqual(paths, ["/media/screen" + original + ".webp", "/media/kotlin/screen" + native + ".webp",
+        "/media/swift/screen" + native + ".webp"])
+      if (output) await savePreview(page, output + "/" + slug + "-" + locale + "-" + native + ".webp")
       await page.keyboard.press("Escape")
     }
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))

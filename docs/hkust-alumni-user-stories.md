@@ -13,31 +13,31 @@ All recordings are silent **H.264 MP4** videos at **780×1800 (390×900 @2x), 10
 
 | # | User story | Route / recording | Duration | Video | Poster |
 |---|---|---|---|---|---|
-| US-01 | First launch & onboarding | `route-01-launch-onboarding` | 6.5s | [MP4](./recordings/route-01-launch-onboarding.mp4) | [PNG](./recordings/posters/route-01-launch-onboarding.png) |
-| US-02 | Forced version update gate | `route-02-update-gate` | 4.6s | [MP4](./recordings/route-02-update-gate.mp4) | [PNG](./recordings/posters/route-02-update-gate.png) |
-| US-03 | Maintenance mode & automatic recovery | `route-03-maintenance` | 6.3s | [MP4](./recordings/route-03-maintenance.mp4) | [PNG](./recordings/posters/route-03-maintenance.png) |
-| US-04 | Authentication & first-login privacy consent | `route-04-authentication` | 10.2s | [MP4](./recordings/route-04-authentication.mp4) | [PNG](./recordings/posters/route-04-authentication.png) |
-| US-05 | Home discovery: popups, highlights & news | `route-05-home-discovery` | 12.8s | [MP4](./recordings/route-05-home-discovery.mp4) | [PNG](./recordings/posters/route-05-home-discovery.png) |
-| US-06 | Finding an event and completing registration | `route-06-happenings-registration` | 16.6s | [MP4](./recordings/route-06-happenings-registration.mp4) | [PNG](./recordings/posters/route-06-happenings-registration.png) |
-| US-07 | Checking USTransit schedules | `route-07-ustransit` | 8.3s | [MP4](./recordings/route-07-ustransit.mp4) | [PNG](./recordings/posters/route-07-ustransit.png) |
-| US-08 | Library access & subscription application | `route-08-library-subscription` | 8.2s | [MP4](./recordings/route-08-library-subscription.mp4) | [PNG](./recordings/posters/route-08-library-subscription.png) |
-| US-09 | Job Board search, filter & job detail | `route-09-job-board` | 7.8s | [MP4](./recordings/route-09-job-board.mp4) | [PNG](./recordings/posters/route-09-job-board.png) |
-| US-10 | In-app notifications & deep routing | `route-10-notifications` | 6.1s | [MP4](./recordings/route-10-notifications.mp4) | [PNG](./recordings/posters/route-10-notifications.png) |
-| US-11 | Profile settings, push preferences & passcode app lock | `route-11-me-settings-applock` | 14.4s | [MP4](./recordings/route-11-me-settings-applock.mp4) | [PNG](./recordings/posters/route-11-me-settings-applock.png) |
-| US-12 | Legal pages, privacy policy & logout | `route-12-account-legal-logout` | 10.8s | [MP4](./recordings/route-12-account-legal-logout.mp4) | [PNG](./recordings/posters/route-12-account-legal-logout.png) |
-| US-13 | Alumni eCard, card carousel & dynamic QR code | `route-13-ecard` | 8.2s | [MP4](./recordings/route-13-ecard.mp4) | [PNG](./recordings/posters/route-13-ecard.png) |
-| US-14 | Savings: alumni offers, campus offers & coupons | `route-14-savings-offers` | 13.6s | [MP4](./recordings/route-14-savings-offers.mp4) | [PNG](./recordings/posters/route-14-savings-offers.png) |
-| US-15 | Parking privileges & QR/barcode display | `route-15-parking` | 4.5s | [MP4](./recordings/route-15-parking.mp4) | [PNG](./recordings/posters/route-15-parking.png) |
-| US-16 | Sports facilities booking | `route-16-facilities-booking` | 8.1s | [MP4](./recordings/route-16-facilities-booking.mp4) | [PNG](./recordings/posters/route-16-facilities-booking.png) |
-| US-17 | WebView utility links | `route-17-webviews` | 8.6s | [MP4](./recordings/route-17-webviews.mp4) | [PNG](./recordings/posters/route-17-webviews.png) |
-| US-18 | Forced profile photo upload | `route-18-upload-profile-photo` | 7.8s | [MP4](./recordings/route-18-upload-profile-photo.mp4) | [PNG](./recordings/posters/route-18-upload-profile-photo.png) |
-| US-19 | External event registration hand-off | `route-19-external-event` | 4.1s | [MP4](./recordings/route-19-external-event.mp4) | [PNG](./recordings/posters/route-19-external-event.png) |
-| US-20 | Applying for sports facilities access | `route-20-sports-access-apply` | 9.7s | [MP4](./recordings/route-20-sports-access-apply.mp4) | [PNG](./recordings/posters/route-20-sports-access-apply.png) |
+| US-01 | First launch & onboarding | `route-01-launch-onboarding` | 6.5s | [MP4](./recordings/route-01-launch-onboarding.mp4) | [WebP](./recordings/posters/route-01-launch-onboarding.webp) |
+| US-02 | Forced version update gate | `route-02-update-gate` | 4.6s | [MP4](./recordings/route-02-update-gate.mp4) | [WebP](./recordings/posters/route-02-update-gate.webp) |
+| US-03 | Maintenance mode & automatic recovery | `route-03-maintenance` | 6.3s | [MP4](./recordings/route-03-maintenance.mp4) | [WebP](./recordings/posters/route-03-maintenance.webp) |
+| US-04 | Authentication & first-login privacy consent | `route-04-authentication` | 10.2s | [MP4](./recordings/route-04-authentication.mp4) | [WebP](./recordings/posters/route-04-authentication.webp) |
+| US-05 | Home discovery: popups, highlights & news | `route-05-home-discovery` | 12.8s | [MP4](./recordings/route-05-home-discovery.mp4) | [WebP](./recordings/posters/route-05-home-discovery.webp) |
+| US-06 | Finding an event and completing registration | `route-06-happenings-registration` | 16.6s | [MP4](./recordings/route-06-happenings-registration.mp4) | [WebP](./recordings/posters/route-06-happenings-registration.webp) |
+| US-07 | Checking USTransit schedules | `route-07-ustransit` | 8.3s | [MP4](./recordings/route-07-ustransit.mp4) | [WebP](./recordings/posters/route-07-ustransit.webp) |
+| US-08 | Library access & subscription application | `route-08-library-subscription` | 8.2s | [MP4](./recordings/route-08-library-subscription.mp4) | [WebP](./recordings/posters/route-08-library-subscription.webp) |
+| US-09 | Job Board search, filter & job detail | `route-09-job-board` | 7.8s | [MP4](./recordings/route-09-job-board.mp4) | [WebP](./recordings/posters/route-09-job-board.webp) |
+| US-10 | In-app notifications & deep routing | `route-10-notifications` | 6.1s | [MP4](./recordings/route-10-notifications.mp4) | [WebP](./recordings/posters/route-10-notifications.webp) |
+| US-11 | Profile settings, push preferences & passcode app lock | `route-11-me-settings-applock` | 14.4s | [MP4](./recordings/route-11-me-settings-applock.mp4) | [WebP](./recordings/posters/route-11-me-settings-applock.webp) |
+| US-12 | Legal pages, privacy policy & logout | `route-12-account-legal-logout` | 10.8s | [MP4](./recordings/route-12-account-legal-logout.mp4) | [WebP](./recordings/posters/route-12-account-legal-logout.webp) |
+| US-13 | Alumni eCard, card carousel & dynamic QR code | `route-13-ecard` | 8.2s | [MP4](./recordings/route-13-ecard.mp4) | [WebP](./recordings/posters/route-13-ecard.webp) |
+| US-14 | Savings: alumni offers, campus offers & coupons | `route-14-savings-offers` | 13.6s | [MP4](./recordings/route-14-savings-offers.mp4) | [WebP](./recordings/posters/route-14-savings-offers.webp) |
+| US-15 | Parking privileges & QR/barcode display | `route-15-parking` | 4.5s | [MP4](./recordings/route-15-parking.mp4) | [WebP](./recordings/posters/route-15-parking.webp) |
+| US-16 | Sports facilities booking | `route-16-facilities-booking` | 8.1s | [MP4](./recordings/route-16-facilities-booking.mp4) | [WebP](./recordings/posters/route-16-facilities-booking.webp) |
+| US-17 | WebView utility links | `route-17-webviews` | 8.6s | [MP4](./recordings/route-17-webviews.mp4) | [WebP](./recordings/posters/route-17-webviews.webp) |
+| US-18 | Forced profile photo upload | `route-18-upload-profile-photo` | 7.8s | [MP4](./recordings/route-18-upload-profile-photo.mp4) | [WebP](./recordings/posters/route-18-upload-profile-photo.webp) |
+| US-19 | External event registration hand-off | `route-19-external-event` | 4.1s | [MP4](./recordings/route-19-external-event.mp4) | [WebP](./recordings/posters/route-19-external-event.webp) |
+| US-20 | Applying for sports facilities access | `route-20-sports-access-apply` | 9.7s | [MP4](./recordings/route-20-sports-access-apply.mp4) | [WebP](./recordings/posters/route-20-sports-access-apply.webp) |
 | US-21 | [Alumni eCard in Wallet](#us-21--alumni-ecard-in-wallet) | /stories#wallet | Four steps | US-13 baseline | [Native previews](./previews/wallet/) |
-| US-22 | [Path Advisor](#us-22--path-advisor) | /stories#path-advisor | Four steps | [Home](./screenshots/06-home.png) | [Native previews](./previews/path-advisor/) |
+| US-22 | [Path Advisor](#us-22--path-advisor) | /stories#path-advisor | Four steps | [Home](./screenshots/06-home.webp) | [Native previews](./previews/path-advisor/) |
 | US-23 | Ask Alumni | /stories#ask-alumni | Seven steps | [Happenings](./recordings/scrub/ask-alumni.mp4) | [Native previews](./previews/ask-alumni/) |
 
-**FFprobe summary:** each video is H.264 / yuv420p / 780×1800 / 10 fps, `+faststart` for streaming; posters are PNG frames with the caption bar.
+**FFprobe summary:** each video is H.264 / yuv420p / 780×1800 / 10 fps, `+faststart` for streaming; posters are WebP frames with the caption bar.
 
 ---
 
@@ -72,24 +72,24 @@ All recordings are silent **H.264 MP4** videos at **780×1800 (390×900 @2x), 10
 
 **Screen recording:**
 
-<video controls muted playsinline width="320" poster="./recordings/posters/route-01-launch-onboarding.png">
+<video controls muted playsinline width="320" poster="./recordings/posters/route-01-launch-onboarding.webp">
   <source src="./recordings/route-01-launch-onboarding.mp4" type="video/mp4">
   Your viewer does not support embedded video. <a href="./recordings/route-01-launch-onboarding.mp4">Download the MP4</a>.
 </video>
 
-[Open MP4](./recordings/route-01-launch-onboarding.mp4) · [Open poster](./recordings/posters/route-01-launch-onboarding.png)
+[Open MP4](./recordings/route-01-launch-onboarding.mp4) · [Open poster](./recordings/posters/route-01-launch-onboarding.webp)
 
 **Route steps shown in the recording:**
 
 | Step | Screen | Action / caption | Visual transition |
 |---|---|---|---|
-| 1 | [01-splash.png](./screenshots/01-splash.png) | Launch app — Splash runs version, system, onboarding & session checks | Start |
-| 2 | [03-onboarding.png](./screenshots/03-onboarding.png) | Swipe onboarding slides — tap GET STARTED on the last slide | Slide in (push) |
-| 3 | [06-home.png](./screenshots/06-home.png) | Onboarding marked done — Home opens | Slide in (push) |
+| 1 | [01-splash.webp](./screenshots/01-splash.webp) | Launch app — Splash runs version, system, onboarding & session checks | Start |
+| 2 | [03-onboarding.webp](./screenshots/03-onboarding.webp) | Swipe onboarding slides — tap GET STARTED on the last slide | Slide in (push) |
+| 3 | [06-home.webp](./screenshots/06-home.webp) | Onboarding marked done — Home opens | Slide in (push) |
 
 **Related screenshots:**
 
-| <img src="./screenshots/01-splash.png" alt="Splash" width="180"> | <img src="./screenshots/03-onboarding.png" alt="Onboarding slide 4 with GET STARTED" width="180"> | <img src="./screenshots/06-home.png" alt="Home after onboarding" width="180"> |
+| <img src="./screenshots/01-splash.webp" alt="Splash" width="180"> | <img src="./screenshots/03-onboarding.webp" alt="Onboarding slide 4 with GET STARTED" width="180"> | <img src="./screenshots/06-home.webp" alt="Home after onboarding" width="180"> |
 |---|---|---|
 | Splash | Onboarding slide 4 with GET STARTED | Home after onboarding |
 
@@ -120,23 +120,23 @@ All recordings are silent **H.264 MP4** videos at **780×1800 (390×900 @2x), 10
 
 **Screen recording:**
 
-<video controls muted playsinline width="320" poster="./recordings/posters/route-02-update-gate.png">
+<video controls muted playsinline width="320" poster="./recordings/posters/route-02-update-gate.webp">
   <source src="./recordings/route-02-update-gate.mp4" type="video/mp4">
   Your viewer does not support embedded video. <a href="./recordings/route-02-update-gate.mp4">Download the MP4</a>.
 </video>
 
-[Open MP4](./recordings/route-02-update-gate.mp4) · [Open poster](./recordings/posters/route-02-update-gate.png)
+[Open MP4](./recordings/route-02-update-gate.mp4) · [Open poster](./recordings/posters/route-02-update-gate.webp)
 
 **Route steps shown in the recording:**
 
 | Step | Screen | Action / caption | Visual transition |
 |---|---|---|---|
-| 1 | [01-splash.png](./screenshots/01-splash.png) | Splash calls /app/settings/supported-versions | Start |
-| 2 | [02-update-alert.png](./screenshots/02-update-alert.png) | Version not listed → blocking Update alert (Update / Cancel) | Fade |
+| 1 | [01-splash.webp](./screenshots/01-splash.webp) | Splash calls /app/settings/supported-versions | Start |
+| 2 | [02-update-alert.webp](./screenshots/02-update-alert.webp) | Version not listed → blocking Update alert (Update / Cancel) | Fade |
 
 **Related screenshots:**
 
-| <img src="./screenshots/01-splash.png" alt="Splash version check" width="180"> | <img src="./screenshots/02-update-alert.png" alt="Blocking update alert" width="180"> |
+| <img src="./screenshots/01-splash.webp" alt="Splash version check" width="180"> | <img src="./screenshots/02-update-alert.webp" alt="Blocking update alert" width="180"> |
 |---|---|
 | Splash version check | Blocking update alert |
 
@@ -164,24 +164,24 @@ All recordings are silent **H.264 MP4** videos at **780×1800 (390×900 @2x), 10
 
 **Screen recording:**
 
-<video controls muted playsinline width="320" poster="./recordings/posters/route-03-maintenance.png">
+<video controls muted playsinline width="320" poster="./recordings/posters/route-03-maintenance.webp">
   <source src="./recordings/route-03-maintenance.mp4" type="video/mp4">
   Your viewer does not support embedded video. <a href="./recordings/route-03-maintenance.mp4">Download the MP4</a>.
 </video>
 
-[Open MP4](./recordings/route-03-maintenance.mp4) · [Open poster](./recordings/posters/route-03-maintenance.png)
+[Open MP4](./recordings/route-03-maintenance.mp4) · [Open poster](./recordings/posters/route-03-maintenance.webp)
 
 **Route steps shown in the recording:**
 
 | Step | Screen | Action / caption | Visual transition |
 |---|---|---|---|
-| 1 | [01-splash.png](./screenshots/01-splash.png) | Splash calls /app/settings/system-status | Start |
-| 2 | [35-maintenance.png](./screenshots/35-maintenance.png) | system_status=false → Maintenance page; retries on foreground | Fade |
-| 3 | [06-home.png](./screenshots/06-home.png) | System operational → auto-redirect to Home | Fade |
+| 1 | [01-splash.webp](./screenshots/01-splash.webp) | Splash calls /app/settings/system-status | Start |
+| 2 | [35-maintenance.webp](./screenshots/35-maintenance.webp) | system_status=false → Maintenance page; retries on foreground | Fade |
+| 3 | [06-home.webp](./screenshots/06-home.webp) | System operational → auto-redirect to Home | Fade |
 
 **Related screenshots:**
 
-| <img src="./screenshots/01-splash.png" alt="Splash system-status check" width="180"> | <img src="./screenshots/35-maintenance.png" alt="Maintenance page" width="180"> | <img src="./screenshots/26-ecard.png" alt="Cached eCard remains reachable" width="180"> |
+| <img src="./screenshots/01-splash.webp" alt="Splash system-status check" width="180"> | <img src="./screenshots/35-maintenance.webp" alt="Maintenance page" width="180"> | <img src="./screenshots/26-ecard.webp" alt="Cached eCard remains reachable" width="180"> |
 |---|---|---|
 | Splash system-status check | Maintenance page | Cached eCard remains reachable |
 
@@ -210,30 +210,30 @@ All recordings are silent **H.264 MP4** videos at **780×1800 (390×900 @2x), 10
 
 **Screen recording:**
 
-<video controls muted playsinline width="320" poster="./recordings/posters/route-04-authentication.png">
+<video controls muted playsinline width="320" poster="./recordings/posters/route-04-authentication.webp">
   <source src="./recordings/route-04-authentication.mp4" type="video/mp4">
   Your viewer does not support embedded video. <a href="./recordings/route-04-authentication.mp4">Download the MP4</a>.
 </video>
 
-[Open MP4](./recordings/route-04-authentication.mp4) · [Open poster](./recordings/posters/route-04-authentication.png)
+[Open MP4](./recordings/route-04-authentication.mp4) · [Open poster](./recordings/posters/route-04-authentication.webp)
 
 **Route steps shown in the recording:**
 
 | Step | Screen | Action / caption | Visual transition |
 |---|---|---|---|
-| 1 | [06-home.png](./screenshots/06-home.png) | Open Notifications tab while logged out | Start |
-| 2 | [05-login-required.png](./screenshots/05-login-required.png) | Login-required placeholder — tap Login | Slide in (push) |
-| 3 | [04-cas-login.png](./screenshots/04-cas-login.png) | CAS / Microsoft Entra WebView — complete sign-in | Slide in (push) |
-| 4 | [33-privacy-policy.png](./screenshots/33-privacy-policy.png) | First login only: review Privacy Policy | Slide in (push) |
-| 5 | [06-home.png](./screenshots/06-home.png) | Agree & Proceed → token stored → Home | Fade |
+| 1 | [06-home.webp](./screenshots/06-home.webp) | Open Notifications tab while logged out | Start |
+| 2 | [05-login-required.webp](./screenshots/05-login-required.webp) | Login-required placeholder — tap Login | Slide in (push) |
+| 3 | [04-cas-login.webp](./screenshots/04-cas-login.webp) | CAS / Microsoft Entra WebView — complete sign-in | Slide in (push) |
+| 4 | [33-privacy-policy.webp](./screenshots/33-privacy-policy.webp) | First login only: review Privacy Policy | Slide in (push) |
+| 5 | [06-home.webp](./screenshots/06-home.webp) | Agree & Proceed → token stored → Home | Fade |
 
 **Related screenshots:**
 
-| <img src="./screenshots/06-home.png" alt="Start from Home while logged out" width="180"> | <img src="./screenshots/05-login-required.png" alt="Login-required placeholder" width="180"> | <img src="./screenshots/04-cas-login.png" alt="CAS / Entra ID WebView" width="180"> |
+| <img src="./screenshots/06-home.webp" alt="Start from Home while logged out" width="180"> | <img src="./screenshots/05-login-required.webp" alt="Login-required placeholder" width="180"> | <img src="./screenshots/04-cas-login.webp" alt="CAS / Entra ID WebView" width="180"> |
 |---|---|---|
 | Start from Home while logged out | Login-required placeholder | CAS / Entra ID WebView |
 
-| <img src="./screenshots/33-privacy-policy.png" alt="First-login privacy policy" width="180"> | <img src="./screenshots/06-home.png" alt="Signed in — Home" width="180"> |
+| <img src="./screenshots/33-privacy-policy.webp" alt="First-login privacy policy" width="180"> | <img src="./screenshots/06-home.webp" alt="Signed in — Home" width="180"> |
 |---|---|
 | First-login privacy policy | Signed in — Home |
 
@@ -264,32 +264,32 @@ All recordings are silent **H.264 MP4** videos at **780×1800 (390×900 @2x), 10
 
 **Screen recording:**
 
-<video controls muted playsinline width="320" poster="./recordings/posters/route-05-home-discovery.png">
+<video controls muted playsinline width="320" poster="./recordings/posters/route-05-home-discovery.webp">
   <source src="./recordings/route-05-home-discovery.mp4" type="video/mp4">
   Your viewer does not support embedded video. <a href="./recordings/route-05-home-discovery.mp4">Download the MP4</a>.
 </video>
 
-[Open MP4](./recordings/route-05-home-discovery.mp4) · [Open poster](./recordings/posters/route-05-home-discovery.png)
+[Open MP4](./recordings/route-05-home-discovery.mp4) · [Open poster](./recordings/posters/route-05-home-discovery.webp)
 
 **Route steps shown in the recording:**
 
 | Step | Screen | Action / caption | Visual transition |
 |---|---|---|---|
-| 1 | [06-home.png](./screenshots/06-home.png) | Home — highlights, icon grid, news & eCard FAB | Start |
-| 2 | [07-home-popup.png](./screenshots/07-home-popup.png) | Promotional popup opens automatically (logged in) | Fade |
-| 3 | [06-home.png](./screenshots/06-home.png) | Popup closed & logged as read | Fade |
-| 4 | [19-highlight-detail.png](./screenshots/19-highlight-detail.png) | Highlight card → Highlight Details | Slide in (push) |
-| 5 | [06-home.png](./screenshots/06-home.png) | Back to Home | Slide back (pop) |
-| 6 | [18-news-detail.png](./screenshots/18-news-detail.png) | News card → News Details | Slide in (push) |
-| 7 | [06-home.png](./screenshots/06-home.png) | Back to Home | Slide back (pop) |
+| 1 | [06-home.webp](./screenshots/06-home.webp) | Home — highlights, icon grid, news & eCard FAB | Start |
+| 2 | [07-home-popup.webp](./screenshots/07-home-popup.webp) | Promotional popup opens automatically (logged in) | Fade |
+| 3 | [06-home.webp](./screenshots/06-home.webp) | Popup closed & logged as read | Fade |
+| 4 | [19-highlight-detail.webp](./screenshots/19-highlight-detail.webp) | Highlight card → Highlight Details | Slide in (push) |
+| 5 | [06-home.webp](./screenshots/06-home.webp) | Back to Home | Slide back (pop) |
+| 6 | [18-news-detail.webp](./screenshots/18-news-detail.webp) | News card → News Details | Slide in (push) |
+| 7 | [06-home.webp](./screenshots/06-home.webp) | Back to Home | Slide back (pop) |
 
 **Related screenshots:**
 
-| <img src="./screenshots/06-home.png" alt="Home" width="180"> | <img src="./screenshots/07-home-popup.png" alt="Promotional popup modal" width="180"> | <img src="./screenshots/19-highlight-detail.png" alt="Highlight Details" width="180"> |
+| <img src="./screenshots/06-home.webp" alt="Home" width="180"> | <img src="./screenshots/07-home-popup.webp" alt="Promotional popup modal" width="180"> | <img src="./screenshots/19-highlight-detail.webp" alt="Highlight Details" width="180"> |
 |---|---|---|
 | Home | Promotional popup modal | Highlight Details |
 
-| <img src="./screenshots/18-news-detail.png" alt="News Details" width="180"> |
+| <img src="./screenshots/18-news-detail.webp" alt="News Details" width="180"> |
 |---|
 | News Details |
 
@@ -325,37 +325,37 @@ All recordings are silent **H.264 MP4** videos at **780×1800 (390×900 @2x), 10
 
 **Screen recording:**
 
-<video controls muted playsinline width="320" poster="./recordings/posters/route-06-happenings-registration.png">
+<video controls muted playsinline width="320" poster="./recordings/posters/route-06-happenings-registration.webp">
   <source src="./recordings/route-06-happenings-registration.mp4" type="video/mp4">
   Your viewer does not support embedded video. <a href="./recordings/route-06-happenings-registration.mp4">Download the MP4</a>.
 </video>
 
-[Open MP4](./recordings/route-06-happenings-registration.mp4) · [Open poster](./recordings/posters/route-06-happenings-registration.png)
+[Open MP4](./recordings/route-06-happenings-registration.mp4) · [Open poster](./recordings/posters/route-06-happenings-registration.webp)
 
 **Route steps shown in the recording:**
 
 | Step | Screen | Action / caption | Visual transition |
 |---|---|---|---|
-| 1 | [06-home.png](./screenshots/06-home.png) | Tap Happenings | Start |
-| 2 | [08-happenings.png](./screenshots/08-happenings.png) | Happenings list — tap an event card | Slide in (push) |
-| 3 | [09-happening-detail.png](./screenshots/09-happening-detail.png) | Happening Details — tap Register | Slide in (push) |
-| 4 | [10-registration-form.png](./screenshots/10-registration-form.png) | Registration Details — fill form, tap PREVIEW | Slide in (push) |
-| 5 | [11-registration-preview.png](./screenshots/11-registration-preview.png) | View Summary — choose payment method, tap Register | Slide in (push) |
-| 6 | [36-payment-webview.png](./screenshots/36-payment-webview.png) | Payment gateway WebView — complete payment | Slide in (push) |
-| 7 | [12-registration-success.png](./screenshots/12-registration-success.png) | Callback verified → Registration Status | Slide in (push) |
-| 8 | [08-happenings.png](./screenshots/08-happenings.png) | OK → back to Happenings | Slide in (push) |
+| 1 | [06-home.webp](./screenshots/06-home.webp) | Tap Happenings | Start |
+| 2 | [08-happenings.webp](./screenshots/08-happenings.webp) | Happenings list — tap an event card | Slide in (push) |
+| 3 | [09-happening-detail.webp](./screenshots/09-happening-detail.webp) | Happening Details — tap Register | Slide in (push) |
+| 4 | [10-registration-form.webp](./screenshots/10-registration-form.webp) | Registration Details — fill form, tap PREVIEW | Slide in (push) |
+| 5 | [11-registration-preview.webp](./screenshots/11-registration-preview.webp) | View Summary — choose payment method, tap Register | Slide in (push) |
+| 6 | [36-payment-webview.webp](./screenshots/36-payment-webview.webp) | Payment gateway WebView — complete payment | Slide in (push) |
+| 7 | [12-registration-success.webp](./screenshots/12-registration-success.webp) | Callback verified → Registration Status | Slide in (push) |
+| 8 | [08-happenings.webp](./screenshots/08-happenings.webp) | OK → back to Happenings | Slide in (push) |
 
 **Related screenshots:**
 
-| <img src="./screenshots/06-home.png" alt="Home — tap Happenings" width="180"> | <img src="./screenshots/08-happenings.png" alt="Happenings grid" width="180"> | <img src="./screenshots/09-happening-detail.png" alt="Happening Details" width="180"> |
+| <img src="./screenshots/06-home.webp" alt="Home — tap Happenings" width="180"> | <img src="./screenshots/08-happenings.webp" alt="Happenings grid" width="180"> | <img src="./screenshots/09-happening-detail.webp" alt="Happening Details" width="180"> |
 |---|---|---|
 | Home — tap Happenings | Happenings grid | Happening Details |
 
-| <img src="./screenshots/10-registration-form.png" alt="Registration Details form" width="180"> | <img src="./screenshots/11-registration-preview.png" alt="View Summary" width="180"> | <img src="./screenshots/36-payment-webview.png" alt="Payment gateway WebView" width="180"> |
+| <img src="./screenshots/10-registration-form.webp" alt="Registration Details form" width="180"> | <img src="./screenshots/11-registration-preview.webp" alt="View Summary" width="180"> | <img src="./screenshots/36-payment-webview.webp" alt="Payment gateway WebView" width="180"> |
 |---|---|---|
 | Registration Details form | View Summary | Payment gateway WebView |
 
-| <img src="./screenshots/12-registration-success.png" alt="Registration Status" width="180"> |
+| <img src="./screenshots/12-registration-success.webp" alt="Registration Status" width="180"> |
 |---|
 | Registration Status |
 
@@ -394,25 +394,25 @@ All recordings are silent **H.264 MP4** videos at **780×1800 (390×900 @2x), 10
 
 **Screen recording:**
 
-<video controls muted playsinline width="320" poster="./recordings/posters/route-07-ustransit.png">
+<video controls muted playsinline width="320" poster="./recordings/posters/route-07-ustransit.webp">
   <source src="./recordings/route-07-ustransit.mp4" type="video/mp4">
   Your viewer does not support embedded video. <a href="./recordings/route-07-ustransit.mp4">Download the MP4</a>.
 </video>
 
-[Open MP4](./recordings/route-07-ustransit.mp4) · [Open poster](./recordings/posters/route-07-ustransit.png)
+[Open MP4](./recordings/route-07-ustransit.mp4) · [Open poster](./recordings/posters/route-07-ustransit.webp)
 
 **Route steps shown in the recording:**
 
 | Step | Screen | Action / caption | Visual transition |
 |---|---|---|---|
-| 1 | [06-home.png](./screenshots/06-home.png) | Tap USTransit | Start |
-| 2 | [13-ustransit.png](./screenshots/13-ustransit.png) | USTransit — route schedule loads | Slide in (push) |
-| 3 | [13-ustransit.png](./screenshots/13-ustransit.png) | ETA table auto-refreshes every 10 seconds | Hold |
-| 4 | [06-home.png](./screenshots/06-home.png) | Back to Home | Slide back (pop) |
+| 1 | [06-home.webp](./screenshots/06-home.webp) | Tap USTransit | Start |
+| 2 | [13-ustransit.webp](./screenshots/13-ustransit.webp) | USTransit — route schedule loads | Slide in (push) |
+| 3 | [13-ustransit.webp](./screenshots/13-ustransit.webp) | ETA table auto-refreshes every 10 seconds | Hold |
+| 4 | [06-home.webp](./screenshots/06-home.webp) | Back to Home | Slide back (pop) |
 
 **Related screenshots:**
 
-| <img src="./screenshots/06-home.png" alt="USTransit icon on Home" width="180"> | <img src="./screenshots/13-ustransit.png" alt="USTransit schedule table" width="180"> |
+| <img src="./screenshots/06-home.webp" alt="USTransit icon on Home" width="180"> | <img src="./screenshots/13-ustransit.webp" alt="USTransit schedule table" width="180"> |
 |---|---|
 | USTransit icon on Home | USTransit schedule table |
 
@@ -441,25 +441,25 @@ All recordings are silent **H.264 MP4** videos at **780×1800 (390×900 @2x), 10
 
 **Screen recording:**
 
-<video controls muted playsinline width="320" poster="./recordings/posters/route-08-library-subscription.png">
+<video controls muted playsinline width="320" poster="./recordings/posters/route-08-library-subscription.webp">
   <source src="./recordings/route-08-library-subscription.mp4" type="video/mp4">
   Your viewer does not support embedded video. <a href="./recordings/route-08-library-subscription.mp4">Download the MP4</a>.
 </video>
 
-[Open MP4](./recordings/route-08-library-subscription.mp4) · [Open poster](./recordings/posters/route-08-library-subscription.png)
+[Open MP4](./recordings/route-08-library-subscription.mp4) · [Open poster](./recordings/posters/route-08-library-subscription.webp)
 
 **Route steps shown in the recording:**
 
 | Step | Screen | Action / caption | Visual transition |
 |---|---|---|---|
-| 1 | [06-home.png](./screenshots/06-home.png) | Tap Library | Start |
-| 2 | [14-library.png](./screenshots/14-library.png) | Library — tap a subscription card | Slide in (push) |
-| 3 | [15-subscription.png](./screenshots/15-subscription.png) | Subscription — email prefilled, tap SUBMIT | Slide in (push) |
-| 4 | [14-library.png](./screenshots/14-library.png) | Confirm → payment / verify → returns to Library | Slide back (pop) |
+| 1 | [06-home.webp](./screenshots/06-home.webp) | Tap Library | Start |
+| 2 | [14-library.webp](./screenshots/14-library.webp) | Library — tap a subscription card | Slide in (push) |
+| 3 | [15-subscription.webp](./screenshots/15-subscription.webp) | Subscription — email prefilled, tap SUBMIT | Slide in (push) |
+| 4 | [14-library.webp](./screenshots/14-library.webp) | Confirm → payment / verify → returns to Library | Slide back (pop) |
 
 **Related screenshots:**
 
-| <img src="./screenshots/06-home.png" alt="Home — tap Library" width="180"> | <img src="./screenshots/14-library.png" alt="Library subscription cards" width="180"> | <img src="./screenshots/15-subscription.png" alt="Subscription detail & SUBMIT" width="180"> |
+| <img src="./screenshots/06-home.webp" alt="Home — tap Library" width="180"> | <img src="./screenshots/14-library.webp" alt="Library subscription cards" width="180"> | <img src="./screenshots/15-subscription.webp" alt="Subscription detail & SUBMIT" width="180"> |
 |---|---|---|
 | Home — tap Library | Library subscription cards | Subscription detail & SUBMIT |
 
@@ -492,25 +492,25 @@ All recordings are silent **H.264 MP4** videos at **780×1800 (390×900 @2x), 10
 
 **Screen recording:**
 
-<video controls muted playsinline width="320" poster="./recordings/posters/route-09-job-board.png">
+<video controls muted playsinline width="320" poster="./recordings/posters/route-09-job-board.webp">
   <source src="./recordings/route-09-job-board.mp4" type="video/mp4">
   Your viewer does not support embedded video. <a href="./recordings/route-09-job-board.mp4">Download the MP4</a>.
 </video>
 
-[Open MP4](./recordings/route-09-job-board.mp4) · [Open poster](./recordings/posters/route-09-job-board.png)
+[Open MP4](./recordings/route-09-job-board.mp4) · [Open poster](./recordings/posters/route-09-job-board.webp)
 
 **Route steps shown in the recording:**
 
 | Step | Screen | Action / caption | Visual transition |
 |---|---|---|---|
-| 1 | [06-home.png](./screenshots/06-home.png) | Tap Job Board | Start |
-| 2 | [16-jobs.png](./screenshots/16-jobs.png) | Job Board — search, filter & disclaimer | Slide in (push) |
-| 3 | [17-job-detail.png](./screenshots/17-job-detail.png) | Job Description — HTML sections | Slide in (push) |
-| 4 | [16-jobs.png](./screenshots/16-jobs.png) | Back to Job Board | Slide back (pop) |
+| 1 | [06-home.webp](./screenshots/06-home.webp) | Tap Job Board | Start |
+| 2 | [16-jobs.webp](./screenshots/16-jobs.webp) | Job Board — search, filter & disclaimer | Slide in (push) |
+| 3 | [17-job-detail.webp](./screenshots/17-job-detail.webp) | Job Description — HTML sections | Slide in (push) |
+| 4 | [16-jobs.webp](./screenshots/16-jobs.webp) | Back to Job Board | Slide back (pop) |
 
 **Related screenshots:**
 
-| <img src="./screenshots/06-home.png" alt="Home — tap Job Board" width="180"> | <img src="./screenshots/16-jobs.png" alt="Job Board list, search & filter" width="180"> | <img src="./screenshots/17-job-detail.png" alt="Job Description detail" width="180"> |
+| <img src="./screenshots/06-home.webp" alt="Home — tap Job Board" width="180"> | <img src="./screenshots/16-jobs.webp" alt="Job Board list, search & filter" width="180"> | <img src="./screenshots/17-job-detail.webp" alt="Job Description detail" width="180"> |
 |---|---|---|
 | Home — tap Job Board | Job Board list, search & filter | Job Description detail |
 
@@ -539,24 +539,24 @@ All recordings are silent **H.264 MP4** videos at **780×1800 (390×900 @2x), 10
 
 **Screen recording:**
 
-<video controls muted playsinline width="320" poster="./recordings/posters/route-10-notifications.png">
+<video controls muted playsinline width="320" poster="./recordings/posters/route-10-notifications.webp">
   <source src="./recordings/route-10-notifications.mp4" type="video/mp4">
   Your viewer does not support embedded video. <a href="./recordings/route-10-notifications.mp4">Download the MP4</a>.
 </video>
 
-[Open MP4](./recordings/route-10-notifications.mp4) · [Open poster](./recordings/posters/route-10-notifications.png)
+[Open MP4](./recordings/route-10-notifications.mp4) · [Open poster](./recordings/posters/route-10-notifications.webp)
 
 **Route steps shown in the recording:**
 
 | Step | Screen | Action / caption | Visual transition |
 |---|---|---|---|
-| 1 | [06-home.png](./screenshots/06-home.png) | Tap Notifications tab | Start |
-| 2 | [20-notifications.png](./screenshots/20-notifications.png) | Notification list — tap an unread item | Slide in (push) |
-| 3 | [09-happening-detail.png](./screenshots/09-happening-detail.png) | Marked read → routes to Happening Details by event_id | Slide in (push) |
+| 1 | [06-home.webp](./screenshots/06-home.webp) | Tap Notifications tab | Start |
+| 2 | [20-notifications.webp](./screenshots/20-notifications.webp) | Notification list — tap an unread item | Slide in (push) |
+| 3 | [09-happening-detail.webp](./screenshots/09-happening-detail.webp) | Marked read → routes to Happening Details by event_id | Slide in (push) |
 
 **Related screenshots:**
 
-| <img src="./screenshots/06-home.png" alt="Home — Notifications tab" width="180"> | <img src="./screenshots/20-notifications.png" alt="Notification inbox" width="180"> | <img src="./screenshots/09-happening-detail.png" alt="Routed to Happening Details" width="180"> |
+| <img src="./screenshots/06-home.webp" alt="Home — Notifications tab" width="180"> | <img src="./screenshots/20-notifications.webp" alt="Notification inbox" width="180"> | <img src="./screenshots/09-happening-detail.webp" alt="Routed to Happening Details" width="180"> |
 |---|---|---|
 | Home — Notifications tab | Notification inbox | Routed to Happening Details |
 
@@ -586,33 +586,33 @@ All recordings are silent **H.264 MP4** videos at **780×1800 (390×900 @2x), 10
 
 **Screen recording:**
 
-<video controls muted playsinline width="320" poster="./recordings/posters/route-11-me-settings-applock.png">
+<video controls muted playsinline width="320" poster="./recordings/posters/route-11-me-settings-applock.webp">
   <source src="./recordings/route-11-me-settings-applock.mp4" type="video/mp4">
   Your viewer does not support embedded video. <a href="./recordings/route-11-me-settings-applock.mp4">Download the MP4</a>.
 </video>
 
-[Open MP4](./recordings/route-11-me-settings-applock.mp4) · [Open poster](./recordings/posters/route-11-me-settings-applock.png)
+[Open MP4](./recordings/route-11-me-settings-applock.mp4) · [Open poster](./recordings/posters/route-11-me-settings-applock.webp)
 
 **Route steps shown in the recording:**
 
 | Step | Screen | Action / caption | Visual transition |
 |---|---|---|---|
-| 1 | [06-home.png](./screenshots/06-home.png) | Tap Me tab | Start |
-| 2 | [21-me.png](./screenshots/21-me.png) | Me — tap Edit Profile | Slide in (push) |
-| 3 | [22-edit-profile.png](./screenshots/22-edit-profile.png) | Edit Profile — update contact / address, Confirm | Slide in (push) |
-| 4 | [21-me.png](./screenshots/21-me.png) | Back to Me — tap Push Notification | Slide back (pop) |
-| 5 | [23-push-notifications.png](./screenshots/23-push-notifications.png) | Push Notification — toggle categories | Slide in (push) |
-| 6 | [21-me.png](./screenshots/21-me.png) | Back to Me — tap Passcode App Lock | Slide back (pop) |
-| 7 | [24-app-lock-settings.png](./screenshots/24-app-lock-settings.png) | Passcode App Lock — tap Turn Passcode On | Slide in (push) |
-| 8 | [25-pin-lock.png](./screenshots/25-pin-lock.png) | Choose 4-digit PIN → confirm → lock screen on launch | Slide in (push) |
+| 1 | [06-home.webp](./screenshots/06-home.webp) | Tap Me tab | Start |
+| 2 | [21-me.webp](./screenshots/21-me.webp) | Me — tap Edit Profile | Slide in (push) |
+| 3 | [22-edit-profile.webp](./screenshots/22-edit-profile.webp) | Edit Profile — update contact / address, Confirm | Slide in (push) |
+| 4 | [21-me.webp](./screenshots/21-me.webp) | Back to Me — tap Push Notification | Slide back (pop) |
+| 5 | [23-push-notifications.webp](./screenshots/23-push-notifications.webp) | Push Notification — toggle categories | Slide in (push) |
+| 6 | [21-me.webp](./screenshots/21-me.webp) | Back to Me — tap Passcode App Lock | Slide back (pop) |
+| 7 | [24-app-lock-settings.webp](./screenshots/24-app-lock-settings.webp) | Passcode App Lock — tap Turn Passcode On | Slide in (push) |
+| 8 | [25-pin-lock.webp](./screenshots/25-pin-lock.webp) | Choose 4-digit PIN → confirm → lock screen on launch | Slide in (push) |
 
 **Related screenshots:**
 
-| <img src="./screenshots/06-home.png" alt="Home — Me tab" width="180"> | <img src="./screenshots/21-me.png" alt="Me menu" width="180"> | <img src="./screenshots/22-edit-profile.png" alt="Edit Profile" width="180"> |
+| <img src="./screenshots/06-home.webp" alt="Home — Me tab" width="180"> | <img src="./screenshots/21-me.webp" alt="Me menu" width="180"> | <img src="./screenshots/22-edit-profile.webp" alt="Edit Profile" width="180"> |
 |---|---|---|
 | Home — Me tab | Me menu | Edit Profile |
 
-| <img src="./screenshots/23-push-notifications.png" alt="Push Notification settings" width="180"> | <img src="./screenshots/24-app-lock-settings.png" alt="Passcode App Lock settings" width="180"> | <img src="./screenshots/25-pin-lock.png" alt="PIN unlock screen" width="180"> |
+| <img src="./screenshots/23-push-notifications.webp" alt="Push Notification settings" width="180"> | <img src="./screenshots/24-app-lock-settings.webp" alt="Passcode App Lock settings" width="180"> | <img src="./screenshots/25-pin-lock.webp" alt="PIN unlock screen" width="180"> |
 |---|---|---|
 | Push Notification settings | Passcode App Lock settings | PIN unlock screen |
 
@@ -643,27 +643,27 @@ All recordings are silent **H.264 MP4** videos at **780×1800 (390×900 @2x), 10
 
 **Screen recording:**
 
-<video controls muted playsinline width="320" poster="./recordings/posters/route-12-account-legal-logout.png">
+<video controls muted playsinline width="320" poster="./recordings/posters/route-12-account-legal-logout.webp">
   <source src="./recordings/route-12-account-legal-logout.mp4" type="video/mp4">
   Your viewer does not support embedded video. <a href="./recordings/route-12-account-legal-logout.mp4">Download the MP4</a>.
 </video>
 
-[Open MP4](./recordings/route-12-account-legal-logout.mp4) · [Open poster](./recordings/posters/route-12-account-legal-logout.png)
+[Open MP4](./recordings/route-12-account-legal-logout.mp4) · [Open poster](./recordings/posters/route-12-account-legal-logout.webp)
 
 **Route steps shown in the recording:**
 
 | Step | Screen | Action / caption | Visual transition |
 |---|---|---|---|
-| 1 | [21-me.png](./screenshots/21-me.png) | Me — tap Terms of Service | Start |
-| 2 | [33-privacy-policy.png](./screenshots/33-privacy-policy.png) | Terms WebView (same university privacy statement URL) | Slide in (push) |
-| 3 | [21-me.png](./screenshots/21-me.png) | Back to Me — tap Privacy Policy | Slide back (pop) |
-| 4 | [33-privacy-policy.png](./screenshots/33-privacy-policy.png) | Privacy Policy WebView | Slide in (push) |
-| 5 | [21-me.png](./screenshots/21-me.png) | Back to Me — tap Logout | Slide back (pop) |
-| 6 | [03-onboarding.png](./screenshots/03-onboarding.png) | Logout clears keys & restarts → onboarding shows again | Fade |
+| 1 | [21-me.webp](./screenshots/21-me.webp) | Me — tap Terms of Service | Start |
+| 2 | [33-privacy-policy.webp](./screenshots/33-privacy-policy.webp) | Terms WebView (same university privacy statement URL) | Slide in (push) |
+| 3 | [21-me.webp](./screenshots/21-me.webp) | Back to Me — tap Privacy Policy | Slide back (pop) |
+| 4 | [33-privacy-policy.webp](./screenshots/33-privacy-policy.webp) | Privacy Policy WebView | Slide in (push) |
+| 5 | [21-me.webp](./screenshots/21-me.webp) | Back to Me — tap Logout | Slide back (pop) |
+| 6 | [03-onboarding.webp](./screenshots/03-onboarding.webp) | Logout clears keys & restarts → onboarding shows again | Fade |
 
 **Related screenshots:**
 
-| <img src="./screenshots/21-me.png" alt="Me — Terms, Privacy, Logout" width="180"> | <img src="./screenshots/33-privacy-policy.png" alt="University privacy policy WebView" width="180"> | <img src="./screenshots/03-onboarding.png" alt="Onboarding returns after logout restart" width="180"> |
+| <img src="./screenshots/21-me.webp" alt="Me — Terms, Privacy, Logout" width="180"> | <img src="./screenshots/33-privacy-policy.webp" alt="University privacy policy WebView" width="180"> | <img src="./screenshots/03-onboarding.webp" alt="Onboarding returns after logout restart" width="180"> |
 |---|---|---|
 | Me — Terms, Privacy, Logout | University privacy policy WebView | Onboarding returns after logout restart |
 
@@ -692,25 +692,25 @@ All recordings are silent **H.264 MP4** videos at **780×1800 (390×900 @2x), 10
 
 **Screen recording:**
 
-<video controls muted playsinline width="320" poster="./recordings/posters/route-13-ecard.png">
+<video controls muted playsinline width="320" poster="./recordings/posters/route-13-ecard.webp">
   <source src="./recordings/route-13-ecard.mp4" type="video/mp4">
   Your viewer does not support embedded video. <a href="./recordings/route-13-ecard.mp4">Download the MP4</a>.
 </video>
 
-[Open MP4](./recordings/route-13-ecard.mp4) · [Open poster](./recordings/posters/route-13-ecard.png)
+[Open MP4](./recordings/route-13-ecard.mp4) · [Open poster](./recordings/posters/route-13-ecard.webp)
 
 **Route steps shown in the recording:**
 
 | Step | Screen | Action / caption | Visual transition |
 |---|---|---|---|
-| 1 | [06-home.png](./screenshots/06-home.png) | Tap eCard FAB | Start |
-| 2 | [26-ecard.png](./screenshots/26-ecard.png) | Alum eCard — carousel, info modal & dynamic QR | Slide in (push) |
-| 3 | [41-ecard-full.png](./screenshots/41-ecard-full.png) | Card tap → full-screen eCard WebView | Slide in (push) |
-| 4 | [26-ecard.png](./screenshots/26-ecard.png) | Back — QR refreshes every 30s, eCards every 15 min | Slide back (pop) |
+| 1 | [06-home.webp](./screenshots/06-home.webp) | Tap eCard FAB | Start |
+| 2 | [26-ecard.webp](./screenshots/26-ecard.webp) | Alum eCard — carousel, info modal & dynamic QR | Slide in (push) |
+| 3 | [41-ecard-full.webp](./screenshots/41-ecard-full.webp) | Card tap → full-screen eCard WebView | Slide in (push) |
+| 4 | [26-ecard.webp](./screenshots/26-ecard.webp) | Back — QR refreshes every 30s, eCards every 15 min | Slide back (pop) |
 
 **Related screenshots:**
 
-| <img src="./screenshots/06-home.png" alt="Home eCard FAB" width="180"> | <img src="./screenshots/26-ecard.png" alt="Alum eCard with dynamic QR" width="180"> | <img src="./screenshots/41-ecard-full.png" alt="Full-screen card image WebView" width="180"> |
+| <img src="./screenshots/06-home.webp" alt="Home eCard FAB" width="180"> | <img src="./screenshots/26-ecard.webp" alt="Alum eCard with dynamic QR" width="180"> | <img src="./screenshots/41-ecard-full.webp" alt="Full-screen card image WebView" width="180"> |
 |---|---|---|
 | Home eCard FAB | Alum eCard with dynamic QR | Full-screen card image WebView |
 
@@ -741,32 +741,32 @@ All recordings are silent **H.264 MP4** videos at **780×1800 (390×900 @2x), 10
 
 **Screen recording:**
 
-<video controls muted playsinline width="320" poster="./recordings/posters/route-14-savings-offers.png">
+<video controls muted playsinline width="320" poster="./recordings/posters/route-14-savings-offers.webp">
   <source src="./recordings/route-14-savings-offers.mp4" type="video/mp4">
   Your viewer does not support embedded video. <a href="./recordings/route-14-savings-offers.mp4">Download the MP4</a>.
 </video>
 
-[Open MP4](./recordings/route-14-savings-offers.mp4) · [Open poster](./recordings/posters/route-14-savings-offers.png)
+[Open MP4](./recordings/route-14-savings-offers.mp4) · [Open poster](./recordings/posters/route-14-savings-offers.webp)
 
 **Route steps shown in the recording:**
 
 | Step | Screen | Action / caption | Visual transition |
 |---|---|---|---|
-| 1 | [06-home.png](./screenshots/06-home.png) | Tap Savings | Start |
-| 2 | [27-savings.png](./screenshots/27-savings.png) | Savings — Alumni Offers tab, tap an offer | Slide in (push) |
-| 3 | [28-offers-detail.png](./screenshots/28-offers-detail.png) | Offer detail — HTML description, hours & contact | Slide in (push) |
-| 4 | [27-savings.png](./screenshots/27-savings.png) | Back to Savings — open Coupons tab | Slide back (pop) |
-| 5 | [42-savings-coupons.png](./screenshots/42-savings-coupons.png) | Coupons tab (logged in) — tap a coupon card | Fade |
-| 6 | [43-coupon-modal.png](./screenshots/43-coupon-modal.png) | Coupon modal — tap Redeem, confirm | Fade |
-| 7 | [47-coupon-qr.png](./screenshots/47-coupon-qr.png) | Redeemed → View QR Code modal | Fade |
+| 1 | [06-home.webp](./screenshots/06-home.webp) | Tap Savings | Start |
+| 2 | [27-savings.webp](./screenshots/27-savings.webp) | Savings — Alumni Offers tab, tap an offer | Slide in (push) |
+| 3 | [28-offers-detail.webp](./screenshots/28-offers-detail.webp) | Offer detail — HTML description, hours & contact | Slide in (push) |
+| 4 | [27-savings.webp](./screenshots/27-savings.webp) | Back to Savings — open Coupons tab | Slide back (pop) |
+| 5 | [42-savings-coupons.webp](./screenshots/42-savings-coupons.webp) | Coupons tab (logged in) — tap a coupon card | Fade |
+| 6 | [43-coupon-modal.webp](./screenshots/43-coupon-modal.webp) | Coupon modal — tap Redeem, confirm | Fade |
+| 7 | [47-coupon-qr.webp](./screenshots/47-coupon-qr.webp) | Redeemed → View QR Code modal | Fade |
 
 **Related screenshots:**
 
-| <img src="./screenshots/06-home.png" alt="Home — tap Savings" width="180"> | <img src="./screenshots/27-savings.png" alt="Alumni Offers tab" width="180"> | <img src="./screenshots/28-offers-detail.png" alt="Offer detail" width="180"> |
+| <img src="./screenshots/06-home.webp" alt="Home — tap Savings" width="180"> | <img src="./screenshots/27-savings.webp" alt="Alumni Offers tab" width="180"> | <img src="./screenshots/28-offers-detail.webp" alt="Offer detail" width="180"> |
 |---|---|---|
 | Home — tap Savings | Alumni Offers tab | Offer detail |
 
-| <img src="./screenshots/42-savings-coupons.png" alt="Coupons tab" width="180"> | <img src="./screenshots/43-coupon-modal.png" alt="Coupon redeem modal" width="180"> | <img src="./screenshots/47-coupon-qr.png" alt="Redeemed coupon QR modal" width="180"> |
+| <img src="./screenshots/42-savings-coupons.webp" alt="Coupons tab" width="180"> | <img src="./screenshots/43-coupon-modal.webp" alt="Coupon redeem modal" width="180"> | <img src="./screenshots/47-coupon-qr.webp" alt="Redeemed coupon QR modal" width="180"> |
 |---|---|---|
 | Coupons tab | Coupon redeem modal | Redeemed coupon QR modal |
 
@@ -797,23 +797,23 @@ All recordings are silent **H.264 MP4** videos at **780×1800 (390×900 @2x), 10
 
 **Screen recording:**
 
-<video controls muted playsinline width="320" poster="./recordings/posters/route-15-parking.png">
+<video controls muted playsinline width="320" poster="./recordings/posters/route-15-parking.webp">
   <source src="./recordings/route-15-parking.mp4" type="video/mp4">
   Your viewer does not support embedded video. <a href="./recordings/route-15-parking.mp4">Download the MP4</a>.
 </video>
 
-[Open MP4](./recordings/route-15-parking.mp4) · [Open poster](./recordings/posters/route-15-parking.png)
+[Open MP4](./recordings/route-15-parking.mp4) · [Open poster](./recordings/posters/route-15-parking.webp)
 
 **Route steps shown in the recording:**
 
 | Step | Screen | Action / caption | Visual transition |
 |---|---|---|---|
-| 1 | [44-parking-list.png](./screenshots/44-parking-list.png) | Parking — privileges load from /app/parking-privileges | Start |
-| 2 | [29-parking.png](./screenshots/29-parking.png) | Details → QR / barcode modal with validity | Fade |
+| 1 | [44-parking-list.webp](./screenshots/44-parking-list.webp) | Parking — privileges load from /app/parking-privileges | Start |
+| 2 | [29-parking.webp](./screenshots/29-parking.webp) | Details → QR / barcode modal with validity | Fade |
 
 **Related screenshots:**
 
-| <img src="./screenshots/44-parking-list.png" alt="Parking privileges list" width="180"> | <img src="./screenshots/29-parking.png" alt="QR / barcode details modal" width="180"> |
+| <img src="./screenshots/44-parking-list.webp" alt="Parking privileges list" width="180"> | <img src="./screenshots/29-parking.webp" alt="QR / barcode details modal" width="180"> |
 |---|---|
 | Parking privileges list | QR / barcode details modal |
 
@@ -842,25 +842,25 @@ All recordings are silent **H.264 MP4** videos at **780×1800 (390×900 @2x), 10
 
 **Screen recording:**
 
-<video controls muted playsinline width="320" poster="./recordings/posters/route-16-facilities-booking.png">
+<video controls muted playsinline width="320" poster="./recordings/posters/route-16-facilities-booking.webp">
   <source src="./recordings/route-16-facilities-booking.mp4" type="video/mp4">
   Your viewer does not support embedded video. <a href="./recordings/route-16-facilities-booking.mp4">Download the MP4</a>.
 </video>
 
-[Open MP4](./recordings/route-16-facilities-booking.mp4) · [Open poster](./recordings/posters/route-16-facilities-booking.png)
+[Open MP4](./recordings/route-16-facilities-booking.mp4) · [Open poster](./recordings/posters/route-16-facilities-booking.webp)
 
 **Route steps shown in the recording:**
 
 | Step | Screen | Action / caption | Visual transition |
 |---|---|---|---|
-| 1 | [06-home.png](./screenshots/06-home.png) | Tap Sports | Start |
-| 2 | [30-facility-booking.png](./screenshots/30-facility-booking.png) | Facilities Booking — pick a facility type | Slide in (push) |
-| 3 | [31-calendar-booking.png](./screenshots/31-calendar-booking.png) | Calendar & timeslots — pick slot, Reserve Timeslot | Slide in (push) |
-| 4 | [30-facility-booking.png](./screenshots/30-facility-booking.png) | Successfully reserved → returns to Coming Reservations | Slide back (pop) |
+| 1 | [06-home.webp](./screenshots/06-home.webp) | Tap Sports | Start |
+| 2 | [30-facility-booking.webp](./screenshots/30-facility-booking.webp) | Facilities Booking — pick a facility type | Slide in (push) |
+| 3 | [31-calendar-booking.webp](./screenshots/31-calendar-booking.webp) | Calendar & timeslots — pick slot, Reserve Timeslot | Slide in (push) |
+| 4 | [30-facility-booking.webp](./screenshots/30-facility-booking.webp) | Successfully reserved → returns to Coming Reservations | Slide back (pop) |
 
 **Related screenshots:**
 
-| <img src="./screenshots/06-home.png" alt="Home — tap Sports" width="180"> | <img src="./screenshots/30-facility-booking.png" alt="Facilities Booking" width="180"> | <img src="./screenshots/31-calendar-booking.png" alt="Calendar, timeslots & booking form" width="180"> |
+| <img src="./screenshots/06-home.webp" alt="Home — tap Sports" width="180"> | <img src="./screenshots/30-facility-booking.webp" alt="Facilities Booking" width="180"> | <img src="./screenshots/31-calendar-booking.webp" alt="Calendar, timeslots & booking form" width="180"> |
 |---|---|---|
 | Home — tap Sports | Facilities Booking | Calendar, timeslots & booking form |
 
@@ -895,30 +895,30 @@ All recordings are silent **H.264 MP4** videos at **780×1800 (390×900 @2x), 10
 
 **Screen recording:**
 
-<video controls muted playsinline width="320" poster="./recordings/posters/route-17-webviews.png">
+<video controls muted playsinline width="320" poster="./recordings/posters/route-17-webviews.webp">
   <source src="./recordings/route-17-webviews.mp4" type="video/mp4">
   Your viewer does not support embedded video. <a href="./recordings/route-17-webviews.mp4">Download the MP4</a>.
 </video>
 
-[Open MP4](./recordings/route-17-webviews.mp4) · [Open poster](./recordings/posters/route-17-webviews.png)
+[Open MP4](./recordings/route-17-webviews.mp4) · [Open poster](./recordings/posters/route-17-webviews.webp)
 
 **Route steps shown in the recording:**
 
 | Step | Screen | Action / caption | Visual transition |
 |---|---|---|---|
-| 1 | [06-home.png](./screenshots/06-home.png) | Tap Give to UST | Start |
-| 2 | [37-webview-give-to-ust.png](./screenshots/37-webview-give-to-ust.png) | Give to UST WebView | Slide in (push) |
-| 3 | [06-home.png](./screenshots/06-home.png) | Back — tap Transcript | Slide back (pop) |
-| 4 | [39-webview-transcript.png](./screenshots/39-webview-transcript.png) | Transcript WebView | Slide in (push) |
-| 5 | [06-home.png](./screenshots/06-home.png) | Back — Help, Souvenir & Path Advisor are similar WebViews | Slide back (pop) |
+| 1 | [06-home.webp](./screenshots/06-home.webp) | Tap Give to UST | Start |
+| 2 | [37-webview-give-to-ust.webp](./screenshots/37-webview-give-to-ust.webp) | Give to UST WebView | Slide in (push) |
+| 3 | [06-home.webp](./screenshots/06-home.webp) | Back — tap Transcript | Slide back (pop) |
+| 4 | [39-webview-transcript.webp](./screenshots/39-webview-transcript.webp) | Transcript WebView | Slide in (push) |
+| 5 | [06-home.webp](./screenshots/06-home.webp) | Back — Help, Souvenir & Path Advisor are similar WebViews | Slide back (pop) |
 
 **Related screenshots:**
 
-| <img src="./screenshots/06-home.png" alt="Home utility icons" width="180"> | <img src="./screenshots/37-webview-give-to-ust.png" alt="Give to UST WebView" width="180"> | <img src="./screenshots/39-webview-transcript.png" alt="Transcript WebView" width="180"> |
+| <img src="./screenshots/06-home.webp" alt="Home utility icons" width="180"> | <img src="./screenshots/37-webview-give-to-ust.webp" alt="Give to UST WebView" width="180"> | <img src="./screenshots/39-webview-transcript.webp" alt="Transcript WebView" width="180"> |
 |---|---|---|
 | Home utility icons | Give to UST WebView | Transcript WebView |
 
-| <img src="./screenshots/38-webview-help.png" alt="Help WebView" width="180"> |
+| <img src="./screenshots/38-webview-help.webp" alt="Help WebView" width="180"> |
 |---|
 | Help WebView |
 
@@ -946,29 +946,29 @@ All recordings are silent **H.264 MP4** videos at **780×1800 (390×900 @2x), 10
 
 **Screen recording:**
 
-<video controls muted playsinline width="320" poster="./recordings/posters/route-18-upload-profile-photo.png">
+<video controls muted playsinline width="320" poster="./recordings/posters/route-18-upload-profile-photo.webp">
   <source src="./recordings/route-18-upload-profile-photo.mp4" type="video/mp4">
   Your viewer does not support embedded video. <a href="./recordings/route-18-upload-profile-photo.mp4">Download the MP4</a>.
 </video>
 
-[Open MP4](./recordings/route-18-upload-profile-photo.mp4) · [Open poster](./recordings/posters/route-18-upload-profile-photo.png)
+[Open MP4](./recordings/route-18-upload-profile-photo.mp4) · [Open poster](./recordings/posters/route-18-upload-profile-photo.webp)
 
 **Route steps shown in the recording:**
 
 | Step | Screen | Action / caption | Visual transition |
 |---|---|---|---|
-| 1 | [01-splash.png](./screenshots/01-splash.png) | Splash: user.barcode empty → Upload Profile Image | Start |
-| 2 | [34-upload-profile.png](./screenshots/34-upload-profile.png) | My Profile — tap photo, choose camera/gallery | Slide in (push) |
-| 3 | [46-upload-photo-ready.png](./screenshots/46-upload-photo-ready.png) | Photo cropped 750×1000 → Upload enabled | Fade |
-| 4 | [06-home.png](./screenshots/06-home.png) | Confirm alerts → PUT /users/me/photo → restart → Home | Fade |
+| 1 | [01-splash.webp](./screenshots/01-splash.webp) | Splash: user.barcode empty → Upload Profile Image | Start |
+| 2 | [34-upload-profile.webp](./screenshots/34-upload-profile.webp) | My Profile — tap photo, choose camera/gallery | Slide in (push) |
+| 3 | [46-upload-photo-ready.webp](./screenshots/46-upload-photo-ready.webp) | Photo cropped 750×1000 → Upload enabled | Fade |
+| 4 | [06-home.webp](./screenshots/06-home.webp) | Confirm alerts → PUT /users/me/photo → restart → Home | Fade |
 
 **Related screenshots:**
 
-| <img src="./screenshots/01-splash.png" alt="Splash detects missing barcode" width="180"> | <img src="./screenshots/34-upload-profile.png" alt="My Profile — no photo yet" width="180"> | <img src="./screenshots/46-upload-photo-ready.png" alt="Photo selected — Upload enabled" width="180"> |
+| <img src="./screenshots/01-splash.webp" alt="Splash detects missing barcode" width="180"> | <img src="./screenshots/34-upload-profile.webp" alt="My Profile — no photo yet" width="180"> | <img src="./screenshots/46-upload-photo-ready.webp" alt="Photo selected — Upload enabled" width="180"> |
 |---|---|---|
 | Splash detects missing barcode | My Profile — no photo yet | Photo selected — Upload enabled |
 
-| <img src="./screenshots/06-home.png" alt="Uploaded — Home" width="180"> |
+| <img src="./screenshots/06-home.webp" alt="Uploaded — Home" width="180"> |
 |---|
 | Uploaded — Home |
 
@@ -997,23 +997,23 @@ All recordings are silent **H.264 MP4** videos at **780×1800 (390×900 @2x), 10
 
 **Screen recording:**
 
-<video controls muted playsinline width="320" poster="./recordings/posters/route-19-external-event.png">
+<video controls muted playsinline width="320" poster="./recordings/posters/route-19-external-event.webp">
   <source src="./recordings/route-19-external-event.mp4" type="video/mp4">
   Your viewer does not support embedded video. <a href="./recordings/route-19-external-event.mp4">Download the MP4</a>.
 </video>
 
-[Open MP4](./recordings/route-19-external-event.mp4) · [Open poster](./recordings/posters/route-19-external-event.png)
+[Open MP4](./recordings/route-19-external-event.mp4) · [Open poster](./recordings/posters/route-19-external-event.webp)
 
 **Route steps shown in the recording:**
 
 | Step | Screen | Action / caption | Visual transition |
 |---|---|---|---|
-| 1 | [09-happening-detail.png](./screenshots/09-happening-detail.png) | External event → Register | Start |
-| 2 | [40-webview-external-event.png](./screenshots/40-webview-external-event.png) | externalEventPage({url}) opens organizer site | Slide in (push) |
+| 1 | [09-happening-detail.webp](./screenshots/09-happening-detail.webp) | External event → Register | Start |
+| 2 | [40-webview-external-event.webp](./screenshots/40-webview-external-event.webp) | externalEventPage({url}) opens organizer site | Slide in (push) |
 
 **Related screenshots:**
 
-| <img src="./screenshots/09-happening-detail.png" alt="External event detail" width="180"> | <img src="./screenshots/40-webview-external-event.png" alt="External event WebView" width="180"> |
+| <img src="./screenshots/09-happening-detail.webp" alt="External event detail" width="180"> | <img src="./screenshots/40-webview-external-event.webp" alt="External event WebView" width="180"> |
 |---|---|
 | External event detail | External event WebView |
 
@@ -1041,30 +1041,30 @@ All recordings are silent **H.264 MP4** videos at **780×1800 (390×900 @2x), 10
 
 **Screen recording:**
 
-<video controls muted playsinline width="320" poster="./recordings/posters/route-20-sports-access-apply.png">
+<video controls muted playsinline width="320" poster="./recordings/posters/route-20-sports-access-apply.webp">
   <source src="./recordings/route-20-sports-access-apply.mp4" type="video/mp4">
   Your viewer does not support embedded video. <a href="./recordings/route-20-sports-access-apply.mp4">Download the MP4</a>.
 </video>
 
-[Open MP4](./recordings/route-20-sports-access-apply.mp4) · [Open poster](./recordings/posters/route-20-sports-access-apply.png)
+[Open MP4](./recordings/route-20-sports-access-apply.mp4) · [Open poster](./recordings/posters/route-20-sports-access-apply.webp)
 
 **Route steps shown in the recording:**
 
 | Step | Screen | Action / caption | Visual transition |
 |---|---|---|---|
-| 1 | [06-home.png](./screenshots/06-home.png) | Tap Sports | Start |
-| 2 | [30-facility-booking.png](./screenshots/30-facility-booking.png) | Facilities Booking checks sports subscription | Slide in (push) |
-| 3 | [45-facility-apply-modal.png](./screenshots/45-facility-apply-modal.png) | No valid subscription → Apply for access | Fade |
-| 4 | [15-subscription.png](./screenshots/15-subscription.png) | Subscribe → payment / verify → returns to booking | Slide in (push) |
-| 5 | [30-facility-booking.png](./screenshots/30-facility-booking.png) | Access right active — facility booking unlocked | Slide back (pop) |
+| 1 | [06-home.webp](./screenshots/06-home.webp) | Tap Sports | Start |
+| 2 | [30-facility-booking.webp](./screenshots/30-facility-booking.webp) | Facilities Booking checks sports subscription | Slide in (push) |
+| 3 | [45-facility-apply-modal.webp](./screenshots/45-facility-apply-modal.webp) | No valid subscription → Apply for access | Fade |
+| 4 | [15-subscription.webp](./screenshots/15-subscription.webp) | Subscribe → payment / verify → returns to booking | Slide in (push) |
+| 5 | [30-facility-booking.webp](./screenshots/30-facility-booking.webp) | Access right active — facility booking unlocked | Slide back (pop) |
 
 **Related screenshots:**
 
-| <img src="./screenshots/06-home.png" alt="Home — tap Sports" width="180"> | <img src="./screenshots/30-facility-booking.png" alt="Facilities Booking" width="180"> | <img src="./screenshots/45-facility-apply-modal.png" alt="Apply for access modal" width="180"> |
+| <img src="./screenshots/06-home.webp" alt="Home — tap Sports" width="180"> | <img src="./screenshots/30-facility-booking.webp" alt="Facilities Booking" width="180"> | <img src="./screenshots/45-facility-apply-modal.webp" alt="Apply for access modal" width="180"> |
 |---|---|---|
 | Home — tap Sports | Facilities Booking | Apply for access modal |
 
-| <img src="./screenshots/15-subscription.png" alt="Subscription application" width="180"> |
+| <img src="./screenshots/15-subscription.webp" alt="Subscription application" width="180"> |
 |---|
 | Subscription application |
 
@@ -1100,63 +1100,63 @@ The four screens are simulated sample flows in the native apps. Comparison uses 
 
 As an alumnus, I want to preview the walk from North Gate to the Library before I arrive on campus.
 
-The original recording does not show the web map, so the comparison keeps [Home](./screenshots/06-home.png) visible alongside the two native walkthroughs.
+The original recording does not show the web map, so the comparison keeps [Home](./screenshots/06-home.webp) visible alongside the two native walkthroughs.
 
-From Home or the services sidebar, open [Path Advisor](./swift/screen61.png). Tap the Atrium marker to inspect [location details](./kotlin/screen64.png) and set either endpoint. [Search for the destination](./swift/screen62.png), swap the endpoints or show the [walking route](./kotlin/screen63.png). The diagram and route are illustrative. Open the live map in-app for university directions.
+From Home or the services sidebar, open [Path Advisor](./swift/screen61.webp). Tap the Atrium marker to inspect [location details](./kotlin/screen64.webp) and set either endpoint. [Search for the destination](./swift/screen62.webp), swap the endpoints or show the [walking route](./kotlin/screen63.webp). The diagram and route are illustrative. Open the live map in-app for university directions.
 
 ## Coverage Map — Screens ↔ Stories
 
 | Screenshot | Screen | Stories |
 |---|---|---|
-| [01-splash.png](./screenshots/01-splash.png) | Splash | US-01, US-02, US-03, US-18 |
-| [02-update-alert.png](./screenshots/02-update-alert.png) | Forced update alert | US-02 |
-| [03-onboarding.png](./screenshots/03-onboarding.png) | Onboarding | US-01, US-12 |
-| [04-cas-login.png](./screenshots/04-cas-login.png) | CAS / Entra login WebView | US-04 |
-| [05-login-required.png](./screenshots/05-login-required.png) | Login required placeholder | US-04 |
-| [06-home.png](./screenshots/06-home.png) | Home | US-01, US-04, US-04, US-05, US-06, US-07, US-08, US-09, US-10, US-11, US-13, US-14, US-16, US-17, US-18, US-20 |
-| [07-home-popup.png](./screenshots/07-home-popup.png) | Home popup modal | US-05 |
-| [08-happenings.png](./screenshots/08-happenings.png) | Happenings list | US-06 |
-| [09-happening-detail.png](./screenshots/09-happening-detail.png) | Happening Details | US-06, US-10, US-19 |
-| [10-registration-form.png](./screenshots/10-registration-form.png) | Registration Details form | US-06 |
-| [11-registration-preview.png](./screenshots/11-registration-preview.png) | View Summary | US-06 |
-| [12-registration-success.png](./screenshots/12-registration-success.png) | Registration Status | US-06 |
-| [13-ustransit.png](./screenshots/13-ustransit.png) | USTransit | US-07 |
-| [14-library.png](./screenshots/14-library.png) | Library | US-08 |
-| [15-subscription.png](./screenshots/15-subscription.png) | Subscription | US-08, US-20 |
-| [16-jobs.png](./screenshots/16-jobs.png) | Job Board | US-09 |
-| [17-job-detail.png](./screenshots/17-job-detail.png) | Job Description | US-09 |
-| [18-news-detail.png](./screenshots/18-news-detail.png) | News Details | US-05 |
-| [19-highlight-detail.png](./screenshots/19-highlight-detail.png) | Highlight Details | US-05 |
-| [20-notifications.png](./screenshots/20-notifications.png) | Notification inbox | US-10 |
-| [21-me.png](./screenshots/21-me.png) | Me | US-11, US-12 |
-| [22-edit-profile.png](./screenshots/22-edit-profile.png) | Edit Profile | US-11 |
-| [23-push-notifications.png](./screenshots/23-push-notifications.png) | Push Notification settings | US-11 |
-| [24-app-lock-settings.png](./screenshots/24-app-lock-settings.png) | Passcode App Lock settings | US-11 |
-| [25-pin-lock.png](./screenshots/25-pin-lock.png) | PIN unlock screen | US-11 |
-| [26-ecard.png](./screenshots/26-ecard.png) | Alum eCard | US-03, US-13, US-21 |
-| [27-savings.png](./screenshots/27-savings.png) | Savings — Alumni Offers | US-14 |
-| [28-offers-detail.png](./screenshots/28-offers-detail.png) | Offer detail | US-14 |
-| [29-parking.png](./screenshots/29-parking.png) | Parking QR/barcode modal | US-15 |
-| [30-facility-booking.png](./screenshots/30-facility-booking.png) | Facilities Booking | US-16, US-20 |
-| [31-calendar-booking.png](./screenshots/31-calendar-booking.png) | Facility calendar/booking | US-16 |
-| [32-sports-apply.png](./screenshots/32-sports-apply.png) | Sports apply stub (legacy) | Reference only |
-| [33-privacy-policy.png](./screenshots/33-privacy-policy.png) | Privacy Policy page | US-04, US-12 |
-| [34-upload-profile.png](./screenshots/34-upload-profile.png) | Upload Profile Image | US-18 |
-| [35-maintenance.png](./screenshots/35-maintenance.png) | Maintenance | US-03 |
-| [36-payment-webview.png](./screenshots/36-payment-webview.png) | Payment WebView | US-06 |
-| [37-webview-give-to-ust.png](./screenshots/37-webview-give-to-ust.png) | Give to UST WebView | US-17 |
-| [38-webview-help.png](./screenshots/38-webview-help.png) | Help WebView | US-17 |
-| [39-webview-transcript.png](./screenshots/39-webview-transcript.png) | Transcript WebView | US-17 |
-| [40-webview-external-event.png](./screenshots/40-webview-external-event.png) | External event WebView | US-19 |
-| [41-ecard-full.png](./screenshots/41-ecard-full.png) | eCard full-screen image | US-13, US-21 |
-| [42-savings-coupons.png](./screenshots/42-savings-coupons.png) | Savings — Coupons tab | US-14 |
-| [43-coupon-modal.png](./screenshots/43-coupon-modal.png) | Coupon redeem modal | US-14 |
-| [44-parking-list.png](./screenshots/44-parking-list.png) | Parking privileges list | US-15 |
-| [45-facility-apply-modal.png](./screenshots/45-facility-apply-modal.png) | Sports apply modal | US-20 |
-| [46-upload-photo-ready.png](./screenshots/46-upload-photo-ready.png) | Upload photo ready | US-18 |
-| [47-coupon-qr.png](./screenshots/47-coupon-qr.png) | Coupon QR modal | US-14 |
+| [01-splash.webp](./screenshots/01-splash.webp) | Splash | US-01, US-02, US-03, US-18 |
+| [02-update-alert.webp](./screenshots/02-update-alert.webp) | Forced update alert | US-02 |
+| [03-onboarding.webp](./screenshots/03-onboarding.webp) | Onboarding | US-01, US-12 |
+| [04-cas-login.webp](./screenshots/04-cas-login.webp) | CAS / Entra login WebView | US-04 |
+| [05-login-required.webp](./screenshots/05-login-required.webp) | Login required placeholder | US-04 |
+| [06-home.webp](./screenshots/06-home.webp) | Home | US-01, US-04, US-04, US-05, US-06, US-07, US-08, US-09, US-10, US-11, US-13, US-14, US-16, US-17, US-18, US-20 |
+| [07-home-popup.webp](./screenshots/07-home-popup.webp) | Home popup modal | US-05 |
+| [08-happenings.webp](./screenshots/08-happenings.webp) | Happenings list | US-06 |
+| [09-happening-detail.webp](./screenshots/09-happening-detail.webp) | Happening Details | US-06, US-10, US-19 |
+| [10-registration-form.webp](./screenshots/10-registration-form.webp) | Registration Details form | US-06 |
+| [11-registration-preview.webp](./screenshots/11-registration-preview.webp) | View Summary | US-06 |
+| [12-registration-success.webp](./screenshots/12-registration-success.webp) | Registration Status | US-06 |
+| [13-ustransit.webp](./screenshots/13-ustransit.webp) | USTransit | US-07 |
+| [14-library.webp](./screenshots/14-library.webp) | Library | US-08 |
+| [15-subscription.webp](./screenshots/15-subscription.webp) | Subscription | US-08, US-20 |
+| [16-jobs.webp](./screenshots/16-jobs.webp) | Job Board | US-09 |
+| [17-job-detail.webp](./screenshots/17-job-detail.webp) | Job Description | US-09 |
+| [18-news-detail.webp](./screenshots/18-news-detail.webp) | News Details | US-05 |
+| [19-highlight-detail.webp](./screenshots/19-highlight-detail.webp) | Highlight Details | US-05 |
+| [20-notifications.webp](./screenshots/20-notifications.webp) | Notification inbox | US-10 |
+| [21-me.webp](./screenshots/21-me.webp) | Me | US-11, US-12 |
+| [22-edit-profile.webp](./screenshots/22-edit-profile.webp) | Edit Profile | US-11 |
+| [23-push-notifications.webp](./screenshots/23-push-notifications.webp) | Push Notification settings | US-11 |
+| [24-app-lock-settings.webp](./screenshots/24-app-lock-settings.webp) | Passcode App Lock settings | US-11 |
+| [25-pin-lock.webp](./screenshots/25-pin-lock.webp) | PIN unlock screen | US-11 |
+| [26-ecard.webp](./screenshots/26-ecard.webp) | Alum eCard | US-03, US-13, US-21 |
+| [27-savings.webp](./screenshots/27-savings.webp) | Savings — Alumni Offers | US-14 |
+| [28-offers-detail.webp](./screenshots/28-offers-detail.webp) | Offer detail | US-14 |
+| [29-parking.webp](./screenshots/29-parking.webp) | Parking QR/barcode modal | US-15 |
+| [30-facility-booking.webp](./screenshots/30-facility-booking.webp) | Facilities Booking | US-16, US-20 |
+| [31-calendar-booking.webp](./screenshots/31-calendar-booking.webp) | Facility calendar/booking | US-16 |
+| [32-sports-apply.webp](./screenshots/32-sports-apply.webp) | Sports apply stub (legacy) | Reference only |
+| [33-privacy-policy.webp](./screenshots/33-privacy-policy.webp) | Privacy Policy page | US-04, US-12 |
+| [34-upload-profile.webp](./screenshots/34-upload-profile.webp) | Upload Profile Image | US-18 |
+| [35-maintenance.webp](./screenshots/35-maintenance.webp) | Maintenance | US-03 |
+| [36-payment-webview.webp](./screenshots/36-payment-webview.webp) | Payment WebView | US-06 |
+| [37-webview-give-to-ust.webp](./screenshots/37-webview-give-to-ust.webp) | Give to UST WebView | US-17 |
+| [38-webview-help.webp](./screenshots/38-webview-help.webp) | Help WebView | US-17 |
+| [39-webview-transcript.webp](./screenshots/39-webview-transcript.webp) | Transcript WebView | US-17 |
+| [40-webview-external-event.webp](./screenshots/40-webview-external-event.webp) | External event WebView | US-19 |
+| [41-ecard-full.webp](./screenshots/41-ecard-full.webp) | eCard full-screen image | US-13, US-21 |
+| [42-savings-coupons.webp](./screenshots/42-savings-coupons.webp) | Savings — Coupons tab | US-14 |
+| [43-coupon-modal.webp](./screenshots/43-coupon-modal.webp) | Coupon redeem modal | US-14 |
+| [44-parking-list.webp](./screenshots/44-parking-list.webp) | Parking privileges list | US-15 |
+| [45-facility-apply-modal.webp](./screenshots/45-facility-apply-modal.webp) | Sports apply modal | US-20 |
+| [46-upload-photo-ready.webp](./screenshots/46-upload-photo-ready.webp) | Upload photo ready | US-18 |
+| [47-coupon-qr.webp](./screenshots/47-coupon-qr.webp) | Coupon QR modal | US-14 |
 
-> Note: `32-sports-apply.png` documents the legacy `sportsFacilitiesApplyNowPage` scene that exists in the binary but is not reachable in this build; the real sports access route is US-20.
+> Note: `32-sports-apply.webp` documents the legacy `sportsFacilitiesApplyNowPage` scene that exists in the binary but is not reachable in this build; the real sports access route is US-20.
 
 ## Recording / Documentation Notes
 

@@ -1,3 +1,4 @@
+import { savePreview } from "../scripts/preview.mjs"
 import assert from "node:assert/strict"
 import { test } from "node:test"
 import { mkdir } from "node:fs/promises"
@@ -36,21 +37,21 @@ test("Ask Alumni shows the voice review, result and event destination in all loc
           canvases.every(c => c.dataset.ready === "true" && Math.floor(+c.dataset.frame / 90) === i)
       }, step, { timeout: 15000 })
       if (output && (step === 5 || ([2, 3, 4].includes(step) && locale === "en"))) {
-        await page.screenshot({ path: output + "/ask-" + locale + "-" + step + ".png" })
+        await savePreview(page, output + "/ask-" + locale + "-" + step + ".webp")
       }
     }
     assert.match(await section.locator("video").getAttribute("src"), /story23\.mp4$/)
     for (const [i, id] of [55, 56, 66, 67, 57, 58].entries()) {
       await section.locator(".thumbnails button").nth(i).click()
       const paths = await page.locator("dialog[open] .media-row img").evaluateAll(images => images.map(img => img.getAttribute("src")))
-      assert.deepEqual(paths.slice(1), ["/media/kotlin/screen" + id + ".png", "/media/swift/screen" + id + ".png"])
+      assert.deepEqual(paths.slice(1), ["/media/kotlin/screen" + id + ".webp", "/media/swift/screen" + id + ".webp"])
       await page.keyboard.press("Escape")
     }
     await section.locator(".thumbnails button").last().click()
     const images = page.locator("dialog[open] .media-row img")
     assert.equal(await images.count(), 3)
     for (const img of await images.all()) {
-      assert.match(await img.getAttribute("src"), /screen9\.png$/)
+      assert.match(await img.getAttribute("src"), /screen9\.webp$/)
       await img.evaluate(el => el.decode())
     }
     await page.keyboard.press("Escape")
