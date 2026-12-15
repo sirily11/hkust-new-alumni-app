@@ -124,7 +124,6 @@ pre { overflow-x: auto; font: 14px/1.7 var(--mono); background: #14182a; color: 
 .related { display: flex; flex-wrap: wrap; gap: 6px 22px }
 
 /* Stories: one page, tutorial style */
-:root:has(.story-feed) { scroll-behavior: smooth }
 .story-layout { width: min(1240px,92%); margin: auto; display: grid; grid-template-columns: 230px minmax(0,1fr); gap: 0 64px; border-top: 1px solid var(--line) }
 .story-nav { position: sticky; top: var(--header); align-self: start; max-height: calc(100vh - var(--header)); overflow-y: auto; padding: 40px 4px 40px 0; scrollbar-width: thin }
 .story-nav .section-label { margin-bottom: 14px }
@@ -135,15 +134,19 @@ pre { overflow-x: auto; font: 14px/1.7 var(--mono); background: #14182a; color: 
 .story-nav a:hover { color: var(--ink) }
 .story-nav a[aria-current] { color: var(--ink); font-weight: 600 }
 .story-nav a[aria-current] span { color: var(--blue) }
-.chapter-bar { display: none }
-.story { --intro-title: clamp(30px,3.2vw,42px); --intro-goal: 19px; padding: 64px 0 56px; border-bottom: 1px solid var(--line) }
+@media(width > 1100px) {
+  .chapter-bar { display: contents }
+  .chapter-bar :is(label, i) { display: none }
+}
+/* The section padding already clears the dock. Keep the chapter bar inset. */
+.story { scroll-margin-top: calc(-1 * var(--header)); --intro-title: clamp(30px,3.2vw,42px); --intro-goal: 19px; padding: 64px 0; border-bottom: 1px solid var(--line) }
 .story:last-child { border-bottom: 0 }
 .story-head { margin-bottom: 12px }
 .story-head h2 { font-size: var(--intro-title); line-height: 1.2; margin: 10px 0 14px }
 .goal { font: var(--intro-goal)/1.45 var(--sans); color: var(--body) }
 .story[data-pinned] .story-head :is(h2,.goal) { opacity: 0 }
 /* One extra step of scroll keeps the finished comparison pinned. */
-.story-body::after { content: ""; display: block; height: calc((var(--n) + 1) * 40vh) }
+.story-body::after { content: ""; display: block; height: calc((var(--n) + 1) * 55svh) }
 /* Reserve space for the text and controls first. The previews use the remaining row. */
 .stage {
   --stage-top: calc(var(--header) + 20px);
@@ -205,10 +208,11 @@ pre { overflow-x: auto; font: 14px/1.7 var(--mono); background: #14182a; color: 
 @container (max-width: 320px) {
   .stage-actions { gap: 4px }
   .stage-actions button { font-size: 12px }
-  .story-feedback { padding-inline: 12px }
+  .story-feedback { padding-inline: 10px }
+  .story-feedback svg:first-child { display: none }
 }
 .device { background: #0b0c0f; position: relative }
-.device :is(canvas,video) { width: 100%; height: 100%; object-fit: cover; border-radius: 32px / 14px; background: #0b0e18 }
+.device :is(canvas,video,img[data-story]) { width: 100%; height: 100%; object-fit: cover; border-radius: 32px / 14px; background: #0b0e18 }
 .zoom { position: absolute; inset: 7px; z-index: 1; border-radius: 32px / 14px; cursor: zoom-in; justify-content: end; align-items: start; padding: 14px; color: #fff }
 .zoom svg { padding: 8px; width: 34px; height: 34px; border-radius: 50%; background: #0009; opacity: 0; transition: opacity .2s }
 .device:hover .zoom svg,.zoom:focus-visible svg { opacity: 1 }
@@ -236,11 +240,11 @@ dialog::backdrop { background: #060d1be8; backdrop-filter: blur(8px) }
 .viewer-nav button { width: 40px; height: 40px; flex: none; border-radius: 50% }
 .viewer-nav button:hover { background: #ffffff22 }
 .viewer-nav select { flex: 1; min-width: 0; font-size: 15px; padding: 8px; background: #212b3f; border-radius: 8px; border: 1px solid #ffffff24 }
-:is(canvas,video)[data-story] { display: block; max-width: 100%; background-position: center; background-size: contain; background-repeat: no-repeat }
+:is(canvas,video,img)[data-story] { display: block; max-width: 100%; background-position: center; background-size: contain; background-repeat: no-repeat }
 .demo-controls { display: flex; align-items: center; gap: 12px; width: min(90%,420px) }
 .demo-controls button { width: 36px; height: 36px; border-radius: 50%; background: #ffffff20 }
 .demo-controls input { flex: 1; min-width: 0; accent-color: #92bbff }
-.viewer:has(.demo-controls) .media-row :is(canvas,video) { max-height: calc(100dvh - 300px) }
+.viewer:has(.demo-controls) .media-row :is(canvas,video,img) { max-height: calc(100dvh - 300px) }
 .viewer :is(canvas,video,img) { height: min(81dvh,calc(100dvh - 160px),184vw); width: auto; object-fit: contain; border-radius: 10px; background: #080e1c }
 .frame-title { flex: 1; min-width: 0; display: grid; gap: 2px; padding-left: 4px; font-size: 15px; line-height: 1.35 }
 .frame-title span { color: #c7d3e9; font-size: 13px }
@@ -249,8 +253,8 @@ dialog::backdrop { background: #060d1be8; backdrop-filter: blur(8px) }
 @media(max-width:1100px) {
   .story-layout { grid-template-columns: minmax(0,1fr); border-top: 0 }
   .story-nav { display: none }
-  .chapter-bar { display: block; position: sticky; top: var(--header); z-index: 2; margin: 0 -4%; padding: 0 4%; background: color-mix(in srgb,var(--paper) 88%,transparent); backdrop-filter: blur(12px); border-block: 1px solid var(--line) }
-  .chapter-bar label { display: flex; align-items: center; gap: 12px; height: 54px; position: relative; font-size: 15px }
+  .chapter-bar { display: flex; align-items: center; gap: 10px; position: sticky; top: var(--header); z-index: 2; margin: 0 -4%; padding: 0 4%; background: color-mix(in srgb,var(--paper) 88%,transparent); backdrop-filter: blur(12px); border-block: 1px solid var(--line) }
+  .chapter-bar label { flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px; height: 54px; position: relative; font-size: 15px }
   .chapter-bar strong { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600 }
   .chapter-bar .count { font: 600 12px var(--mono); color: var(--blue) }
   .chapter-bar select { position: absolute; inset: 0; opacity: 0; width: 100% }
@@ -296,14 +300,13 @@ dialog::backdrop { background: #060d1be8; backdrop-filter: blur(8px) }
   .post-header { padding: 44px 0 30px; gap: 18px }
   .post-header .dek { font-size: 18px }
   .post-cover { margin-bottom: 40px; border-radius: 14px }
-  .story { padding: 44px 0 40px }
   .story-head { margin-bottom: 8px }
   .story { --intro-goal: 17px }
   .stage-title { --goal-size: 15px }
   .stage { --stage-top: calc(var(--header) + 68px); gap: clamp(8px,calc(8svh - 46px),22px) }
   .step .step-n { font-size: 11px }
   .device { padding: 4px; border-radius: 22px / 10px }
-  .device :is(canvas,video),.zoom { border-radius: 19px / 8.5px }
+  .device :is(canvas,video,img[data-story]),.zoom { border-radius: 19px / 8.5px }
   .zoom { inset: 4px }
   .thumbnails button { width: 100px }
   .thumbnails img { height: 128px }
@@ -324,7 +327,6 @@ dialog::backdrop { background: #060d1be8; backdrop-filter: blur(8px) }
 }
 @media(prefers-reduced-motion:reduce) {
   * { transition: none !important }
-  :root:has(.story-feed) { scroll-behavior: auto }
 }
 
 /* Compare the same story on each platform. Keep a fixed stage when switching. */
@@ -337,7 +339,7 @@ dialog::backdrop { background: #060d1be8; backdrop-filter: blur(8px) }
 .mode-picker button[aria-pressed=true] { color: var(--ink); background: var(--card); box-shadow: 0 2px 4px #0001 }
 .media-row { width: 100%; display: flex; align-items: start; justify-content: center; gap: clamp(10px,2vw,32px) }
 .media-row figure { min-width: 0; display: grid; justify-items: center; gap: 8px }
-.media-row figcaption { display: flex; align-items: center; min-height: 28px; font: 550 13px/1.2 var(--sans); color: var(--muted) }
+.media-row figcaption { display: flex; align-items: center; min-height: 30px; font: 550 13px/1.2 var(--sans); color: var(--muted) }
 .story-feed { min-width: 0; overflow-x: clip }
 .stage .media-row { container-type: size; --limit: 122cqw }
 .stage .media-row figure { grid-template-rows: 30px auto; align-items: center }
@@ -352,8 +354,23 @@ dialog::backdrop { background: #060d1be8; backdrop-filter: blur(8px) }
   border-radius: 26px; padding: 5px; box-shadow: 0 10px 26px #10204a20;
 }
 .device[data-app=original] { width: calc(var(--height) * .433 + 5px) }
-.device :is(canvas,video) { object-fit: contain; border-radius: 21px }
+.device :is(canvas,video,img[data-story]) { object-fit: contain; border-radius: 21px }
 .device .zoom { inset: 5px; border-radius: 21px }
+/* The first route and return arrow in the native captures control both previews. */
+.device :is(.transit-route,.transit-back) { position: absolute; z-index: 2; left: 5%; border-radius: 8px }
+.device .transit-route { top: 65%; width: 90%; height: 7% }
+.device[data-app=android] .transit-route { top: 72% }
+.device[data-device=ipad] .transit-route { top: 63%; height: 6% }
+.device[data-device=iphone-duo] .transit-route { top: 72%; width: 73%; height: 9% }
+.device .transit-back { top: 40%; width: 12%; height: 9% }
+.device[data-device=iphone] .transit-back { top: 37%; height: 6% }
+.device[data-app=android] .transit-back { top: 42% }
+.device[data-device=ipad] .transit-back { top: 37%; left: 2% }
+.device[data-device=ipad-landscape] .transit-route { left: 23%; width: 76%; top: 68% }
+.device[data-device=ipad-landscape] .transit-back { left: 23%; top: 41%; width: 7% }
+.device[data-device=iphone-duo-unfolded] .transit-route { left: 2%; width: 88%; top: 65%; height: 9% }
+.device[data-device=iphone-duo-unfolded] .transit-back { left: 1%; top: 32%; width: 7% }
+.device :is(.transit-route,.transit-back):is(:hover,:focus-visible) { background: #2653e015; outline: 2px solid var(--blue) }
 .device-picker b { font-weight: inherit }
 .stage .device-picker { width: 164px; justify-content: center; height: 30px }
 .compare-devices {
@@ -385,7 +402,7 @@ dialog::backdrop { background: #060d1be8; backdrop-filter: blur(8px) }
 @media(max-width:740px) {
   .mode-picker button { padding: 9px clamp(5px,calc(5vw - 10px),15px); font-size: clamp(12px,3.4vw,13px) }
   .stage :is([data-mode=compare],[data-mode=iphones],[data-mode=android-pair]) .device { padding: 3px; border-radius: 12px }
-  .stage :is([data-mode=compare],[data-mode=iphones],[data-mode=android-pair]) :is(canvas,video) { border-radius: 9px }
+  .stage :is([data-mode=compare],[data-mode=iphones],[data-mode=android-pair]) :is(canvas,video,img[data-story]) { border-radius: 9px }
   .stage .media-row { gap: 8px; align-items: start }
   .stage .media-row[data-mode=compare] { padding-top: clamp(0px,calc(12svh - 84px),18px) }
   .media-row figcaption { font-size: 12px }
@@ -446,26 +463,29 @@ dialog::backdrop { background: #060d1be8; backdrop-filter: blur(8px) }
 .viewer[data-mode=ios]:not([data-device=iphone]) { width: min(96vw,720px) }
 .viewer[data-mode=ios]:not([data-device=iphone]) .media-row :is(canvas,video,img) { max-height: min(136vw,calc(100dvh - 240px)) }
 .viewer[data-mode=compare][data-android=phone]:not([data-device=iphone]) .media-row :is(canvas,video,img) { height: min(71dvh,55vw,650px) }
-.stage .device[data-app=ios]:not([data-device=iphone]) { width: calc(var(--height) * .69) }
+.stage .device:is([data-device=iphone-duo],[data-device=ipad]) { width: calc(var(--height) * .69) }
 .thumbnails[data-mode=compare][data-android=phone]:not([data-device=iphone]) img:last-child { object-fit: contain }
 @media(max-width:900px) {
   [data-mode=compare] .device-picker { padding: 5px 4px; gap: 1px }
   [data-mode=compare] .device-picker > span { display: none }
 }
 
-.comparison-menu { position: relative; border-radius: inherit; display: flex }
-.mode-picker .comparison-menu > button { padding: 0; width: 38px; height: 34px }
-.comparison-options {
+.toolbar-dropdown { position: relative; border-radius: inherit; display: flex }
+.mode-picker .toolbar-dropdown > button { padding: 0; width: 38px; height: 34px }
+.toolbar-options {
   display: grid; gap: 6px; width: max-content;
   position: absolute; right: 0; top: calc(100% + 8px); z-index: 3; padding: 5px;
   background: var(--card); border: 1px solid var(--line); border-radius: 14px;
   box-shadow: 0 8px 30px #080e182b; color: var(--ink);
 }
-.mode-picker .comparison-options button { justify-content: space-between; width: 100%; gap: 9px; padding: 12px; border-radius: 9px; font-size: 14px }
-.mode-picker .comparison-options button:is(:hover,[aria-pressed=true]) { color: var(--blue); background: var(--pale); box-shadow: none }
+.toolbar-options[data-above] { top: auto; bottom: calc(100% + 8px) }
+.stage-actions .toolbar-options button { justify-content: start; padding: 10px 14px; border-radius: 9px; gap: 10px }
+.stage-actions .toolbar-options { min-width: 180px }
+.mode-picker .toolbar-options button { justify-content: space-between; width: 100%; gap: 9px; padding: 12px; border-radius: 9px; font-size: 14px }
+.toolbar-options button:is(:hover,[aria-pressed=true]) { color: var(--blue); background: var(--pale); box-shadow: none }
 @media(max-width:380px) {
   .mode-picker button { padding-inline: 5px }
-  .mode-picker .comparison-menu > button { width: 32px }
+  .mode-picker .toolbar-dropdown > button { width: 32px }
 }
 
 /* Story feedback */
@@ -498,6 +518,7 @@ dialog::backdrop { background: #060d1be8; backdrop-filter: blur(8px) }
 .feedback-strip img { width: auto; height: clamp(85px,14dvh,122px); border-radius: 5px }
 .feedback-strip svg { position: absolute; top: 4px; right: 4px; background: var(--blue); color: var(--card); padding: 3px; border-radius: 50% }
 .feedback-account > div { display: flex; gap: 12px; align-items: center; margin-bottom: 4px }
+.feedback-account > strong { display: block; margin-bottom: 4px }
 .feedback-account strong { overflow-wrap: anywhere }
 .feedback-account button { flex: none; font-size: 13px; color: var(--blue) }
 .feedback-actions { justify-content: end; flex-wrap: wrap }
@@ -558,4 +579,136 @@ dialog::backdrop { background: #060d1be8; backdrop-filter: blur(8px) }
   .story-intro h1:lang(zh) { font-size: clamp(24px,7vw,36px) }
   .story-motion,.campus-film { border-radius: 14px }
   .story-motion button { width: 32px; height: 32px; right: 4px; bottom: 4px }
+}
+
+.wallet-entry { margin-top: 48px; color: var(--body) }
+.wallet-entry h3 { color: var(--ink); font-size: clamp(22px, 3vw, 32px); letter-spacing: -.035em }
+.wallet-entry > p { margin: 8px 0 22px }
+.wallet-entry > div { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px }
+.wallet-entry figure { margin: 0 }
+.wallet-example { display: grid; place-items: center; background: var(--pale); border-radius: 20px; height: 300px }
+.wallet-example img { height: 258px; border-radius: 16px; box-shadow: 0 10px 24px #12295f22 }
+.wallet-example svg { width: min(96%, 360px) }
+.wallet-entry figcaption { display: block; margin-top: 14px; line-height: 1.55; font-size: 16px; text-align: start }
+.wallet-entry strong { display: block; color: var(--ink); margin-bottom: 4px; font-size: 19px }
+@media (max-width: 640px) {
+  .wallet-entry > div { grid-template-columns: 1fr }
+}
+
+/* Feedback saved across comparisons in this tab */
+.feedback-cart, .feedback-toast {
+  position: fixed; z-index: 20; right: max(20px, env(safe-area-inset-right));
+  bottom: calc(20px + env(safe-area-inset-bottom)); border-radius: 99px;
+  background: var(--blue); color: var(--card); box-shadow: 0 5px 20px #071c5433;
+}
+.feedback-cart { width: 52px; height: 52px; border: 2px solid var(--card) }
+.feedback-cart:hover { box-shadow: 0 6px 24px #071c5466 }
+.feedback-cart span {
+  position: absolute; top: -6px; right: -6px; background: var(--ink); color: var(--card);
+  border: 2px solid var(--card); border-radius: 99px; min-width: 24px; padding: 2px 5px; font: 650 12px/16px var(--sans);
+}
+.feedback-toast {
+  display: flex; align-items: center; gap: 8px; right: 82px; margin-bottom: 5px; background: var(--ink);
+  padding: 12px 16px; font-size: 14px; pointer-events: none;
+}
+@media(max-width:1100px) {
+  .feedback-cart { position: relative; inset: auto; width: 40px; height: 40px; box-shadow: none }
+  .feedback-cart svg { width: 18px }
+  .feedback-cart span { top: -4px; right: -7px; font-size: 11px; line-height: 14px; min-width: 20px; padding: 1px 4px }
+  .feedback-toast { right: 20px }
+}
+.feedback-list { list-style: none; padding: 0; max-height: 44dvh; overflow-y: auto; overscroll-behavior: contain }
+.feedback-list li { display: flex; align-items: center; border-bottom: 1px solid var(--line) }
+.feedback-list button { min-height: 44px; min-width: 44px; border-radius: 10px; color: var(--muted) }
+.feedback-list button:hover { color: var(--blue); background: var(--pale) }
+.feedback-list button:focus-visible { outline-offset: -2px }
+.feedback-list button:first-child { flex: 1; gap: 12px; padding: 12px 8px; text-align: left }
+.feedback-list img { width: 40px; height: 68px; object-fit: contain; border-radius: 5px }
+.feedback-list button > span { flex: 1; min-width: 0; overflow-wrap: anywhere; color: var(--ink) }
+.feedback-list small { margin: 3px 0 }
+.feedback-list span span {
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  overflow: hidden; font-weight: 400; line-height: 1.45; color: var(--body);
+}
+@media(max-width:480px) {
+  .feedback-actions .btn { flex: 1 0 auto }
+  .feedback-list button:first-child { padding-inline: 2px; gap: 8px }
+  .feedback-list img { width: 32px; height: 58px }
+}
+
+/* The device picker, display action, and comparison shortcut share a caption. */
+.media-row figure { position: relative }
+.layout-button {
+  flex: none; gap: 5px; margin-left: 5px; height: 30px; padding: 0 10px;
+  border-radius: 99px; border: 1px solid var(--grid); background: var(--pale); color: var(--blue);
+}
+.viewer .layout-button { color: #edf3ff; background: #26395c; border-color: #51688e }
+.layout-button:hover { border-color: currentColor }
+[data-mode=compare] .layout-button, .layout-button:not(:has(span)) { padding: 0; width: 30px }
+[data-mode=compare] .layout-button span { display: none }
+.stage [data-mode=compare] figcaption:has(.layout-button) .device-picker { width: auto }
+@container (max-width: 780px) {
+  .stage [data-mode=compare] .device-picker > span { display: none }
+  .stage [data-mode=compare] .device-picker b span { display: none }
+}
+@container (max-width: 540px) {
+  .stage [data-mode=compare] figcaption:has(.layout-button) .compare-devices { display: none }
+  .stage [data-mode=compare] .layout-button { height: 26px; width: 26px; margin-left: 3px }
+  .stage [data-mode=compare] figcaption:has(.layout-button) .device-picker { min-width: 0; font-size: 11px }
+}
+@media(max-width: 560px) {
+  .viewer[data-mode=compare] .device-picker b span { display: none }
+  .viewer[data-mode=compare] .media-row { gap: 4px }
+  .viewer[data-mode=compare] figcaption { font-size: 11px }
+  .viewer[data-mode=compare] .layout-button { width: 26px; height: 26px; margin-left: 2px }
+}
+.stage .device[data-device=foldable-folded] { width: calc(var(--height) * .45 + 5px) }
+.stage .device[data-device=iphone-duo-unfolded], .stage .device[data-device=ipad-landscape] {
+  width: calc((var(--height) - 10px) * var(--ratio) + 10px);
+}
+[data-display=iphone-duo] { --ratio: .687 }
+[data-display=ipad] { --ratio: .689 }
+[data-display=foldable] { --ratio: .801 }
+[data-display=foldable-folded] { --ratio: .45 }
+[data-display=iphone-duo-unfolded] { --ratio: 1.422 }
+[data-display=ipad-landscape] { --ratio: 1.451 }
+.stage .media-row:has([data-display=iphone-duo-unfolded],[data-display=ipad-landscape]) { --limit: 68cqw }
+.stage [data-mode=iphones]:has([data-display=iphone-duo-unfolded]) { --limit: 50cqw }
+.stage [data-mode=compare]:has([data-display=iphone-duo-unfolded],[data-display=ipad-landscape]) { --limit: 35cqw }
+.stage [data-mode=compare]:has([data-display=foldable]):has([data-display=iphone-duo-unfolded],[data-display=ipad-landscape]) { --limit: 33cqw }
+.viewer .media-row figure[data-display] :is(canvas,img) { aspect-ratio: var(--ratio,auto) }
+.viewer[data-mode=ios]:has([data-display=iphone-duo-unfolded],[data-display=ipad-landscape]) { width: min(96vw,1120px) }
+.viewer[data-mode=ios] :is([data-display=iphone-duo-unfolded],[data-display=ipad-landscape]) :is(canvas,img) { height: min(64vw,71dvh,750px) }
+.viewer[data-mode=iphones]:has([data-display=iphone-duo-unfolded]) .media-row :is(canvas,img) { height: min(49vw,71dvh,490px) }
+.viewer[data-mode=compare]:is([data-android=phone],[data-android=foldable]):has([data-display=iphone-duo-unfolded],[data-display=ipad-landscape]) .media-row :is(canvas,video,img) { height: min(33vw,71dvh,400px) }
+.thumbnails img:is([data-display=iphone-duo-unfolded],[data-display=ipad-landscape],[data-display=foldable-folded]) { object-fit: contain; object-position: center }
+.media-row figure:has(.fold-animation) > :is(.device,canvas,img) { opacity: 0 }
+.fold-animation { position: absolute; z-index: 3; pointer-events: none; perspective: 3200px; transform-origin: top left }
+.fold-animation > div {
+  position: absolute; inset: 0 50% 0 0; background: white left center / 200% 100% no-repeat;
+  border-radius: 5% 0 0 5%; backface-visibility: hidden; box-shadow: 0 8px 20px #10204a22;
+}
+.stage .fold-animation > div { border: 4px solid #0b0c0f; border-right: none }
+.fold-animation .inside { inset: 0 0 0 50%; border-radius: 0 5% 5% 0; background-position: right; transform-origin: left }
+.stage .fold-animation .inside { border-right: 4px solid #0b0c0f; border-left: none }
+.fold-animation .cover { transform-origin: right; background-size: 100% 100%; border-radius: 5% }
+.stage .fold-animation .cover { border-right: 4px solid #0b0c0f }
+
+/* Keep Android screenshot colors independent of the site's light/dark setting. */
+[data-palette=system] { --main: #485d92; --accent: #795470 }
+[data-palette=ocean] { --main: #164f88; --accent: #147b79 }
+[data-palette=jade] { --main: #147b5e; --accent: #597b14 }
+[data-palette=iris] { --main: #49158b; --accent: #881564 }
+[data-palette=coral] { --main: #881622; --accent: #884b16 }
+.palette-trigger span { display: flex; position: relative }
+.palette-trigger span::after {
+  content: ""; position: absolute; bottom: -1px; right: -2px; width: 9px; height: 9px;
+  background: var(--main); border: 1px solid var(--card); border-radius: 50%;
+}
+.palette-swatch { width: 22px; height: 22px; border-radius: 50%; background: linear-gradient(120deg,var(--main) 50%,var(--accent) 50%) }
+.palette-trigger + .toolbar-options strong { font-size: 12px; color: var(--muted); padding: 8px 12px 2px }
+.mode-picker .palette-trigger + .toolbar-options button { justify-content: start; min-width: 170px; padding: 9px 12px }
+@media(max-width: 420px) {
+  .mode-picker:has(.palette-trigger) > button { padding-inline: 4px; font-size: 12px }
+  .mode-picker:has(.palette-trigger) .toolbar-dropdown > button { width: 30px }
 }

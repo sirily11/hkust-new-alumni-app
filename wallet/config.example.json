@@ -1,0 +1,23 @@
+{
+  "freshUntil": 0,
+  "period": 30,
+  "skew": 0,
+  "singleUse": ["Library"],
+  "enabled": {"apple": false, "google": false, "appleTap": false, "androidTap": false},
+  "issuers": {},
+  "bindings": {},
+  "entrances": [
+    {"service": "Library", "entrance": "Demo library", "allowReusable": false,
+     "methods": {"apple": "QR only · 只限二維碼", "google": "Rotating QR · 動態二維碼"}},
+    {"service": "Sports", "entrance": "Demo court", "allowReusable": false,
+     "methods": {"appleTap": "Provider setup · 供應商設定", "androidTap": "Provider setup · 供應商設定"}}
+  ],
+  "sessions": {},
+  "readers": {},
+  "members": {
+    "demo": {"active": true, "cards": {
+      "alumni": {"name": "Sample member", "category": "Alumni · 校友", "validUntil": "2028-06-30T16:00:00Z",
+                 "privileges": {"Library": "2027-12-31T16:00:00Z", "Sports": "2027-06-30T16:00:00Z"}}
+    }}
+  }
+}

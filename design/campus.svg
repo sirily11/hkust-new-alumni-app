@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 220" width="1440" height="880">
+  <!-- Illustrative campus plan. Labels and the selected path are native controls. -->
+  <defs>
+    <linearGradient id="bay" x2="0.9" y2="1">
+      <stop stop-color="#a5dff4"/><stop offset="1" stop-color="#69c7ec"/>
+    </linearGradient>
+    <g id="tree"><circle cy="2" r="5" fill="#88c59c"/><circle r="5" fill="#a1d9ab"/></g>
+    <g id="grove">
+      <use href="#tree"/><use href="#tree" x="11" y="-4"/><use href="#tree" x="22" y="1"/>
+      <use href="#tree" x="4" y="11"/><use href="#tree" x="16" y="10"/>
+    </g>
+    <path id="road" d="M-10 179H54Q84 179 84 149V76Q84 49 56 49H-10M84 95H-10M84 136H205Q228 136 228 158V230M84 85H205V-10M205 85H305M271 85V213M141 85V-10M142 136V220"/>
+    <g id="halls" stroke-linejoin="round" stroke-width="3">
+      <path d="M108 -2h22v66h-22zM153 0h39v34h-39zM158 44h34v22h-34zM217 -6h79v26h-79z"/>
+      <path d="M218 34h77v32h-77zM218 102h36v18h-36zM284 103h24v46h-24zM243 136h13v45h-13z"/>
+      <path d="M103 101h83v16h-83zM104 164h20v33h-20zM157 156h50v19h-50zM158 185h41v44h-41zM14 111h48v28H14zM-2 15h49v19H-2z"/>
+    </g>
+  </defs>
+  <rect width="360" height="220" fill="url(#bay)"/>
+  <path d="M0 0H321Q303 47 326 76T322 154Q297 190 298 220H0Z" stroke="#d6f4f5" stroke-width="6" fill="#d3edda"/>
+  <path d="M0 0H86V220H0ZM292 0H320L308 75H292Z" fill="#b9e5c5"/>
+  <path d="M91 0H206V86H298V126H206V220H95ZM231 0H309V98H231Z" fill="#e2e9e7"/>
+  <use href="#road" stroke-width="17" stroke="#cdded6" fill="none"/>
+  <use href="#road" stroke-width="14" stroke="white" fill="none"/>
+  <circle cx="142" cy="136" r="15" fill="white" stroke="#becfc9"/>
+  <circle cx="142" cy="136" r="10" fill="#e3eeef"/>
+  <use href="#halls" fill="#a8bac7" stroke="#a8bac7" y="4"/>
+  <use href="#halls" fill="#ccd8e3" stroke="#d9e2eb"/>
+  <g fill="none" stroke="white" stroke-width="1.5" opacity=".72">
+    <path d="M222 61V39H290M110 113V105H178M162 16H184M18 135V116H58M161 169V160H201"/>
+    <path d="M331 42q5 5 10 0t10 0M337 48q5 5 10 0M318 189q5 5 10 0t10 0M324 195q5 5 10 0"/>
+  </g>
+  <use href="#grove" x="12" y="65"/><use href="#grove" x="50" y="8"/><use href="#tree" x="60" y="74"/>
+  <use href="#grove" x="13" y="201"/><use href="#grove" x="57" y="195"/><use href="#tree" x="68" y="210"/>
+  <use href="#grove" x="237" y="205"/><use href="#tree" x="309" y="19"/><use href="#tree" x="309" y="47"/>
+  <use href="#tree" x="302" y="164"/><use href="#tree" x="291" y="184"/>
+</svg>

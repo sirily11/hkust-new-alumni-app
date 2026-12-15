@@ -1,8 +1,5 @@
-import { languages, type Lang } from "../../../lib/locale.ts"
-import { apps, models } from "../../../lib/comparison.ts"
-import { stories } from "../../../lib/stories.ts"
 import { config, cookie, publicSite, readCookie, sameOrigin } from "../../../lib/feedback-auth.ts"
-import { feedbackIssue, repository } from "../../../lib/feedback-issue.ts"
+import { feedbackIssue, repository, validFeedback } from "../../../lib/feedback-issue.ts"
 
 const recent = new Map<string, number[]>()
 
@@ -26,17 +23,11 @@ function error(status: number) {
 export async function POST(request: Request) {
   if (!sameOrigin(request)) return error(403)
   if (request.headers.get("content-type")?.split(";")[0] !== "application/json") return error(415)
-  if (Number(request.headers.get("content-length")) > 20000) return error(413)
+  if (Number(request.headers.get("content-length")) > 256000) return error(413)
 
   const data = await request.json().catch(() => null)
-  const { storyId, mode, selected, screens, feedback, lang } = data ?? {}
-  const story = stories.find(s => s.id === storyId)
-  if (!story || ![...apps, "compare", "iphones", "android-pair"].includes(mode) ||
-      !models.android.includes(selected?.android) || !models.ios.includes(selected?.ios) ||
-      !Array.isArray(screens) || !screens.length || screens.length > story.screens.length ||
-      !screens.every(id => story.screens.includes(id)) || new Set(screens).size !== screens.length ||
-      typeof feedback !== "string" || !feedback.trim() || feedback.length > 3000 ||
-      typeof lang !== "string" || !Object.hasOwn(languages, lang)) return error(400)
+  const items = Object.hasOwn(data ?? {}, "items") ? data.items : [data]
+  if (!Array.isArray(items) || !items.length || !items.every(validFeedback)) return error(400)
 
   const app = config(request)
   if (!app) return error(503)
@@ -45,7 +36,8 @@ export async function POST(request: Request) {
   if (!session || session.login !== data.login) return error(401)
   if (limited(request)) return error(429)
 
-  const issue = feedbackIssue(publicSite(), story, lang as Lang, mode, selected, screens, feedback)
+  const issue = feedbackIssue(publicSite(), items)
+  if (issue.body.length > 65535) return error(413)
   try {
     const response = await fetch("https://api.github.com/repos/" + repository + "/issues", {
       method: "POST",

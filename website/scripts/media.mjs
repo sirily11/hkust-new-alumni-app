@@ -1,4 +1,5 @@
 import { copyFile, mkdir, readdir } from 'node:fs/promises'
+import { androidThemes } from '../lib/comparison.ts'
 import { copyAssets } from '@motionswift/wasm/assets'
 
 await copyAssets('public')
@@ -11,9 +12,14 @@ for (const file of await readdir(recordings)) {
   const match = file.match(/^route-(\d+)-.*\.mp4$/)
   if (!match) continue
   const target = 'public/media/story' + Number(match[1])
-  await copyFile(recordings + (scrub.has(file) ? '/scrub/' : '/') + file, target + '.mp4')
+  const clip = match[1] === '01' ? '/scrub/onboarding.mp4' : (scrub.has(file) ? '/scrub/' : '/') + file
+  await copyFile(recordings + clip, target + '.mp4')
   await copyFile(recordings + '/posters/' + file.replace(/\.mp4$/, '.png'), target + '.png')
 }
+
+// Stop at Event details, before the registration and payment steps in route 6.
+await copyFile(recordings + '/scrub/ask-alumni.mp4', 'public/media/story23.mp4')
+await copyFile('../docs/screenshots/06-home.png', 'public/media/story23.png')
 
 // MotionSwift uses the same numbered screenshots as the gallery.
 for (const file of await readdir('../docs/screenshots')) {
@@ -23,8 +29,40 @@ for (const file of await readdir('../docs/screenshots')) {
 for (const app of ['kotlin', 'kotlin/foldable', 'swift', 'swift/ipad', 'swift/iphone-duo']) {
   const target = 'public/media/' + app
   await mkdir(target, { recursive: true })
-  for (let id = 1; id <= 47; id++) {
+  if (app.startsWith('kotlin')) {
+    for (const theme of androidThemes) {
+      if (theme === 'system') continue
+      await mkdir(target + '/' + theme, { recursive: true })
+      for (let id = 1; id <= 67; id++) {
+        const name = theme + '/screen' + id + '.webp'
+        await copyFile('../docs/' + app + '/' + name, target + '/' + name)
+      }
+    }
+  }
+  const wallet = { kotlin: 'android', 'kotlin/foldable': 'fold-android', swift: 'iphone',
+    'swift/ipad': 'ipad-iphone', 'swift/iphone-duo': 'duo-iphone' }[app]
+  for (const [index, suffix] of ['', '-confirm', '-saved', '-management'].entries()) {
+    await copyFile('../docs/previews/wallet/' + wallet + suffix + '.png', target + '/screen' + (51 + index) + '.png')
+  }
+  const ask = { kotlin: 'android-', 'kotlin/foldable': 'fold-', swift: '', 'swift/ipad': 'ipad-', 'swift/iphone-duo': 'duo-' }[app]
+  for (const [id, state] of Object.entries({ 55: 'home', 56: 'start', 57: 'voice', 58: 'chat', 66: 'bus', 67: 'booking' })) {
+    await copyFile(`../docs/previews/ask-alumni/${ask}${state}.png`, `${target}/screen${id}.png`)
+  }
+  for (const id of [59, 60, 61, 62, 63, 64, 65]) {
+    await copyFile(`../docs/${app}/screen${id}.png`, `${target}/screen${id}.png`)
+  }
+  for (let id = 1; id <= 50; id++) {
     const name = 'screen' + id + '.png'
     await copyFile('../docs/' + app + '/' + name, target + '/' + name)
+  }
+}
+
+// The two additional display layouts use numbered files for every state.
+for (const layout of ['iphone-duo-unfolded', 'ipad-landscape']) {
+  const target = 'public/media/swift/' + layout
+  await mkdir(target, { recursive: true })
+  for (let id = 1; id <= 67; id++) {
+    const name = 'screen' + id + '.png'
+    await copyFile('../docs/swift/' + layout + '/' + name, target + '/' + name)
   }
 }

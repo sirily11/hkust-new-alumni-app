@@ -341,6 +341,8 @@ On Home, `checkEventRedirect()` reads `@EVENT_ID_REDIRECT` (saved by Login/CAS w
 ---
 ## 6. API Reference & Data Models
 
+See [API flow and authentication](api-flow.md) for a Mermaid overview of the request lifecycle and login flow.
+
 ### 6.1 Conventions
 
 - **Base URL:** `https://w5.ab.ust.hk/msalum/api` (production). All paths below are relative to this base (e.g. `/app/events`).

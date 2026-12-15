@@ -22,6 +22,7 @@ test("rejects cross-site requests, invalid devices and screenshots outside the s
   const fetch = t.mock.method(globalThis, "fetch", () => { throw new Error() })
   assert.equal((await submit({}, "https://other.example.org")).status, 403)
   for (const fields of [
+    { items: [] }, { items: null }, { items: [valid, { ...valid, screens: [2] }] },
     { storyId: 100 }, { mode: "unknown" }, { selected: { ios: "ipad", android: "other" } },
     { screens: [] }, { screens: [2] }, { screens: [9, 9] }, { feedback: "  " }, { feedback: "x".repeat(3001) },
   ]) assert.equal((await submit(fields)).status, 400)
@@ -110,11 +111,14 @@ test("OAuth verifies the user and submits only as the confirmed account", async 
       assert.ok(body.includes(site + "/media/" + dir + "/screen" + screen + ".png"))
     }
   }
-  await publish({ mode: "compare" })
+  const second = { ...valid, storyId: 1, lang: "en", mode: "compare", screens: [3], feedback: "Improve contrast" }
+  assert.equal((await publish({ items: [valid, second] })).status, 201)
   const comparison = JSON.parse(fetch.mock.calls[1].arguments[1].body)
-  assert.match(comparison.title, /Original.*Android · Foldable.*iOS · iPad/)
-  assert.ok(comparison.body.includes("/media/kotlin/foldable/screen8.png"))
-  assert.ok(comparison.body.includes("/media/swift/ipad/screen9.png"))
+  assert.match(comparison.title, /2 items/)
+  assert.match(comparison.body, /US-06[\s\S]*Improve the title[\s\S]*US-01[\s\S]*Improve contrast/)
+  assert.match(comparison.body, /Original.*Android · Foldable.*iOS · iPad/)
+  assert.ok(comparison.body.includes("/media/kotlin/foldable/screen3.png"))
+  assert.ok(comparison.body.includes("/media/swift/ipad/screen3.png"))
   fetch.mock.mockImplementation(async () => new Response("private details", { status: 403 }))
   const failure = await publish()
   assert.equal(failure.status, 403)
@@ -125,4 +129,56 @@ test("OAuth verifies the user and submits only as the confirmed account", async 
   const now = Date.now()
   t.mock.method(Date, "now", () => now + 3601000)
   assert.equal((await publish()).status, 401)
+})
+
+test("short and long email drafts default to the support inbox", async t => {
+  const original = process.env
+  process.env = { ...original }
+  t.after(() => { process.env = original })
+  delete process.env.NEXT_PUBLIC_FEEDBACK_EMAIL
+  const { feedbackDraft } = await import("../lib/feedback-issue.ts")
+  for (const text of ["Feedback", "好".repeat(3000)]) {
+    const draft = feedbackDraft(site, [{ ...valid, storyId: 1, lang: "en", mode: "ios", screens: [3], feedback: text }])
+    assert.equal(draft.recipient, "support@rxlab.app")
+    assert.equal(new URL(draft.email).pathname, draft.recipient)
+  }
+})
+
+test("email and FlowcyCode preserve selected screenshots and literal feedback", async t => {
+  const original = process.env
+  process.env = { ...original, NEXT_PUBLIC_FEEDBACK_EMAIL: "feedback+app@example.org" }
+  t.after(() => { process.env = original })
+  const { feedbackDraft } = await import("../lib/feedback-issue.ts")
+  const text = "C++ & 100% #1?\n意見 + emoji 🙂"
+  const draft = feedbackDraft(site, [{ ...valid, storyId: 1, lang: "zh-HK", mode: "ios", screens: [3], feedback: text }])
+  const mail = new URL(draft.email)
+  assert.equal(mail.protocol, "mailto:")
+  assert.equal(mail.pathname, "feedback+app@example.org")
+  assert.match(mail.searchParams.get("subject"), /US-01/)
+  assert.equal(mail.searchParams.get("body").replaceAll("\r\n", "\n"), draft.body)
+  assert.ok(draft.body.includes(text))
+  assert.ok(draft.body.includes(site + "/zh-HK/stories#onboarding"))
+  assert.ok(draft.body.includes(site + "/media/swift/ipad/screen3.png"))
+  assert.doesNotMatch(draft.body, /screen1.png|kotlin/)
+  const chat = new URL(draft.flowcy)
+  assert.equal(chat.protocol + "//" + chat.host, "rxcode://chat")
+  assert.equal(chat.searchParams.get("git"), "https://github.com/sirily11/hkust-new-alumni-app.git")
+  assert.ok(chat.searchParams.get("prompt").endsWith(draft.body))
+  assert.ok(!chat.search.includes("+"))
+  const long = feedbackDraft(site, [{ ...valid, storyId: 1, lang: "en", mode: "compare", screens: [3], feedback: "好".repeat(3000) }])
+  assert.ok(long.copyBody)
+  assert.ok(!new URL(long.email).searchParams.has("body"))
+  assert.ok(new URL(long.flowcy).searchParams.get("prompt").includes("好".repeat(3000)))
+})
+
+
+test("email and FlowcyCode combine feedback with each item's own language, platform and screens", async () => {
+  const { feedbackDraft } = await import("../lib/feedback-issue.ts")
+  const second = { ...valid, storyId: 1, lang: "en", mode: "android", screens: [3], feedback: "Improve contrast" }
+  const draft = feedbackDraft(site, [valid, second])
+  for (const body of [new URL(draft.email).searchParams.get("body"), new URL(draft.flowcy).searchParams.get("prompt")]) {
+    assert.match(body, /zh-HK\/stories#events[\s\S]*Improve the title[\s\S]*iphone-duo\/screen9.png/)
+    assert.match(body, /en\/stories#onboarding[\s\S]*Improve contrast[\s\S]*foldable\/screen3.png/)
+    assert.doesNotMatch(body, /foldable\/screen9.png|iphone-duo\/screen3.png/)
+  }
 })
