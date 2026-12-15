@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react"
 import { ChevronDown, Play, X, ZoomIn } from "lucide-react"
 import { translate, type Lang } from "@/lib/locale"
 import { stories } from "@/lib/stories"
+import { ModePicker, appName, media, visibleApps, type Mode } from "./Comparison"
 import { Gallery } from "./Media"
 
 const pad = (n: number) => String(n).padStart(2, "0")
@@ -51,6 +52,7 @@ function magicMove(section: HTMLElement, stage: HTMLElement, top: number) {
 export function StoryScroll({ lang }: { lang: Lang }) {
   const t = translate(lang)
   const root = useRef<HTMLDivElement>(null)
+  const [mode, setMode] = useState<Mode>("compare")
   const [active, setActive] = useState(0)
   const dialog = useRef<HTMLDialogElement>(null)
   const [frame, setFrame] = useState<{ src: string, title: string, step: string } | null>(null)
@@ -59,7 +61,7 @@ export function StoryScroll({ lang }: { lang: Lang }) {
     const sections = Array.from(root.current!.querySelectorAll<HTMLElement>(".story"))
     const links = Array.from(root.current!.querySelectorAll<HTMLElement>(".story-nav a"))
     const near = new Set<number>()
-    const shown = sections.map(() => 0)
+    const shown = new Map<HTMLVideoElement, number>()
     const playing = new Map<HTMLVideoElement, number>()
     let frame = 0
     let current = -1
@@ -68,13 +70,14 @@ export function StoryScroll({ lang }: { lang: Lang }) {
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
         const i = sections.indexOf(entry.target as HTMLElement)
-        const video = entry.target.querySelector("video")!
         if (entry.isIntersecting) {
           near.add(i)
-          if (!video.getAttribute("src")) {
+          entry.target.querySelectorAll(".stage video").forEach(node => {
+            const video = node as HTMLVideoElement
+            if (video.getAttribute("src")) return
             video.preload = "auto"
             video.src = video.dataset.src!
-          }
+          })
         } else near.delete(i)
       }
       schedule()
@@ -109,18 +112,19 @@ export function StoryScroll({ lang }: { lang: Lang }) {
         const step = Math.min(steps.length - 1, Math.floor(progress * steps.length))
         steps.forEach((el, j) => el.classList.toggle("on", j === step))
 
-        const video = section.querySelector("video")!
-        if (playing.has(video)) {
-          // A manual replay keeps going until the reader scrolls on.
-          if (Math.abs(scrollY - playing.get(video)!) < 120) return
-          video.pause()
-        }
-        if (!video.duration || video.readyState < 1) return
-        const target = progress * (video.duration - .05)
-        shown[i] += (target - shown[i]) * .3
-        if (Math.abs(target - shown[i]) < .02) shown[i] = target
-        else again = true
-        if (!video.seeking && Math.abs(video.currentTime - shown[i]) > .04) video.currentTime = shown[i]
+        section.querySelectorAll<HTMLVideoElement>(".stage video").forEach(video => {
+          if (playing.has(video)) {
+            if (Math.abs(scrollY - playing.get(video)!) < 120) return
+            video.pause()
+          }
+          if (!video.duration || video.readyState < 1) return
+          const target = progress * (video.duration - .05)
+          const previous = shown.get(video) ?? target
+          const time = Math.abs(target - previous) < .02 ? target : previous + (target - previous) * .3
+          shown.set(video, time)
+          if (time !== target) again = true
+          if (!video.seeking && Math.abs(video.currentTime - time) > .04) video.currentTime = time
+        })
       })
       links.forEach((link, i) => { if (!near.has(i)) link.style.setProperty("--p", i < focus ? "1" : "0") })
       if (focus !== current) {
@@ -138,8 +142,7 @@ export function StoryScroll({ lang }: { lang: Lang }) {
       const video = event.target as HTMLVideoElement
       if (video.tagName !== "VIDEO") return
       playing.delete(video)
-      const i = sections.findIndex(section => section.contains(video))
-      if (i >= 0) shown[i] = video.currentTime
+      shown.set(video, video.currentTime)
       schedule()
     }
     const node = root.current!
@@ -147,11 +150,14 @@ export function StoryScroll({ lang }: { lang: Lang }) {
     node.addEventListener("pause", onStop, true)
     node.addEventListener("ended", onStop, true)
     node.addEventListener("loadedmetadata", schedule, true)
+    node.addEventListener("seeked", schedule, true)
     addEventListener("scroll", schedule, { passive: true })
     addEventListener("resize", schedule)
     schedule()
     return () => {
       observer.disconnect()
+      node.removeEventListener("seeked", schedule, true)
+      playing.forEach((_, video) => video.pause())
       cancelAnimationFrame(frame)
       node.removeEventListener("play", onPlay, true)
       node.removeEventListener("pause", onStop, true)
@@ -160,7 +166,7 @@ export function StoryScroll({ lang }: { lang: Lang }) {
       removeEventListener("scroll", schedule)
       removeEventListener("resize", schedule)
     }
-  }, [])
+  }, [mode])
 
   function jump(slug: string) {
     document.getElementById(slug)?.scrollIntoView({ behavior: "smooth" })
@@ -168,17 +174,18 @@ export function StoryScroll({ lang }: { lang: Lang }) {
   }
 
   function replay(event: React.MouseEvent<HTMLButtonElement>) {
-    const video = event.currentTarget.parentElement!.querySelector("video")!
-    if (!video.getAttribute("src")) video.src = video.dataset.src!
-    video.currentTime = 0
-    video.play().catch(() => {})
+    event.currentTarget.closest(".stage")!.querySelectorAll("video").forEach(video => {
+      if (!video.getAttribute("src")) video.src = video.dataset.src!
+      video.currentTime = 0
+      video.play().catch(() => {})
+    })
   }
 
   // Capture the visible frame so the reader can inspect it at full size.
   function inspect(event: React.MouseEvent<HTMLButtonElement>) {
     const section = event.currentTarget.closest(".story")!
-    const video = section.querySelector("video")!
-    video.pause()
+    const video = event.currentTarget.parentElement!.querySelector("video")!
+    section.querySelectorAll(".stage video").forEach(node => (node as HTMLVideoElement).pause())
     let src = video.poster
     if (video.readyState >= 2 && video.videoWidth) {
       const canvas = document.createElement("canvas")
@@ -190,7 +197,7 @@ export function StoryScroll({ lang }: { lang: Lang }) {
     const step = section.querySelector(".step.on")
     setFrame({
       src,
-      title: section.querySelector("h2")!.textContent!,
+      title: video.getAttribute("aria-label")!,
       step: (step?.querySelector(".step-n")?.textContent ?? "") + " · " + (step?.querySelector("p")?.textContent ?? ""),
     })
     dialog.current!.showModal()
@@ -238,18 +245,27 @@ export function StoryScroll({ lang }: { lang: Lang }) {
                 <p>{t(...step)}</p>
               </li>)}
             </ol>
-            <div className="device">
-              <button className="zoom" aria-label={t("View this screen", "查看此畫面")} onClick={inspect}><ZoomIn size={18} /></button>
-              <video muted playsInline preload="none" aria-label={t(...s.title)}
-                poster={"/media/story" + s.id + ".png"} data-src={"/media/story" + s.id + ".mp4"} />
-              <button className="replay" aria-label={t("Play recording", "播放示範")} onClick={replay}><Play size={15} fill="currentColor" /></button>
+            <ModePicker lang={lang} mode={mode} change={setMode} />
+            <div className="media-row" data-mode={mode}>
+              {visibleApps(mode).map(app => <figure key={app}>
+                <figcaption>{appName(lang, app)}</figcaption>
+                <div className="device" data-app={app}>
+                  <button className="zoom" aria-label={t("View this screen", "查看此畫面") + " · " + appName(lang, app)} onClick={inspect}><ZoomIn size={18} /></button>
+                  <video muted playsInline preload="none" aria-label={t(...s.title) + " · " + appName(lang, app)}
+                    poster={media(app, app === "original" ? "story" + s.id + ".png" : "screen" + s.screens[0] + ".png")}
+                    data-src={media(app, "story" + s.id + ".mp4")} />
+                </div>
+              </figure>)}
             </div>
+            <button className="play-story" onClick={replay}><Play size={13} fill="currentColor" />
+              {mode === "compare" ? t("Play together", "同步播放") : t("Play recording", "播放示範")}
+            </button>
             <div className="scrub" aria-hidden><i /></div>
           </div>
         </div>
         <div className="story-screens">
           <span className="section-label">{t("Screens in this story", "相關畫面")}</span>
-          <Gallery lang={lang} screens={s.screens} />
+          <Gallery lang={lang} screens={s.screens} mode={mode} />
         </div>
       </section>)}
     </div>

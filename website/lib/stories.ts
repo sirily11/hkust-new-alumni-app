@@ -197,7 +197,7 @@ export const stories: Story[] = [
     ],
   },
   {
-    id: 20, slug: "sports-access", cover: 45, screens: [6, 30, 45, 15],
+    id: 20, slug: "sports-access", cover: 45, screens: [6, 30, 45, 32, 15],
     title: ["Applying for sports access", "申請體育設施使用權"],
     goal: ["I want to activate my sports membership so I can book a facility.", "我想啟用體育會籍以預訂場地。"],
     steps: [

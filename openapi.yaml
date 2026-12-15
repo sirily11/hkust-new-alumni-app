@@ -1,0 +1,2516 @@
+openapi: 3.0.3
+info:
+  title: HKUST Alumni
+  version: 3.0.20
+  description: Mobile request catalog based on docs/hkust-alumni-android-analysis.md §6. Authenticated
+    data fields are provisional. Check meta.code for application errors even on HTTP 200.
+servers:
+- url: https://w5.ab.ust.hk/msalum/api
+- url: http://localhost:3100
+- url: http://10.0.2.2:3100
+security:
+- bearerAuth: []
+paths:
+  /app/auth/login:
+    post:
+      tags:
+      - Auth
+      operationId: login
+      security:
+      - {}
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PasswordLogin'
+      responses:
+        '200':
+          description: Check meta.code for success (200).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoginResponse'
+        default:
+          description: API error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /app/auth/logout:
+    post:
+      tags:
+      - Auth
+      operationId: logout
+      responses:
+        '200':
+          description: Check meta.code for success (200).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+        default:
+          description: API error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /app/auth/legacy-cas/url:
+    get:
+      tags:
+      - Auth
+      operationId: getLoginURL
+      security:
+      - {}
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Check meta.code for success (200).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetLoginURLResponse'
+        default:
+          description: API error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /app/auth/legacy-cas/auth:
+    post:
+      tags:
+      - Auth
+      operationId: exchangeCAS
+      security:
+      - {}
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CASLogin'
+      responses:
+        '200':
+          description: Check meta.code for success (200).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ExchangeCASResponse'
+        default:
+          description: API error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /app/onboarding-screens:
+    get:
+      tags:
+      - Discovery
+      operationId: listOnboarding
+      security:
+      - {}
+      - bearerAuth: []
+      parameters:
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+      responses:
+        '200':
+          description: Check meta.code for success (200).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListOnboardingResponse'
+        default:
+          description: API error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /app/assets/id:
+    get:
+      tags:
+      - Discovery
+      operationId: getAsset
+      security:
+      - {}
+      - bearerAuth: []
+      parameters:
+      - name: asset_id
+        in: query
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Check meta.code for success (200).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetAssetResponse'
+        default:
+          description: API error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /app/news:
+    get:
+      tags:
+      - Discovery
+      operationId: listNews
+      security:
+      - {}
+      - bearerAuth: []
+      parameters:
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+      responses:
+        '200':
+          description: Check meta.code for success (200).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListNewsResponse'
+        default:
+          description: API error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /app/news/id:
+    get:
+      tags:
+      - Discovery
+      operationId: getNews
+      security:
+      - {}
+      - bearerAuth: []
+      parameters:
+      - name: id
+        in: query
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Check meta.code for success (200).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetNewsResponse'
+        default:
+          description: API error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /app/highlights:
+    get:
+      tags:
+      - Discovery
+      operationId: listHighlights
+      security:
+      - {}
+      - bearerAuth: []
+      parameters:
+      - name: location
+        in: query
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Check meta.code for success (200).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListHighlightsResponse'
+        default:
+          description: API error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /app/transit-schedules:
+    get:
+      tags:
+      - Discovery
+      operationId: listTransit
+      security:
+      - {}
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Check meta.code for success (200).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListTransitResponse'
+        default:
+          description: API error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /app/static/privacy:
+    get:
+      tags:
+      - Discovery
+      operationId: getPrivacy
+      security:
+      - {}
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Check meta.code for success (200).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetPrivacyResponse'
+        default:
+          description: API error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /app/events:
+    get:
+      tags:
+      - Events
+      operationId: listEvents
+      security:
+      - {}
+      - bearerAuth: []
+      parameters:
+      - name: user_id
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+      responses:
+        '200':
+          description: Check meta.code for success (200).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListEventsResponse'
+        default:
+          description: API error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /app/events/id:
+    get:
+      tags:
+      - Events
+      operationId: getEvent
+      security:
+      - {}
+      - bearerAuth: []
+      parameters:
+      - name: id
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: user_id
+        in: query
+        required: false
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Check meta.code for success (200).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetEventResponse'
+        default:
+          description: API error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /app/events/join/id:
+    post:
+      tags:
+      - Events
+      operationId: joinEvent
+      parameters:
+      - name: id
+        in: query
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/JoinEvent'
+      responses:
+        '200':
+          description: Check meta.code for success (200).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/JoinEventResponse'
+        default:
+          description: API error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /app/events/payment-methods:
+    get:
+      tags:
+      - Events
+      operationId: eventPaymentMethods
+      responses:
+        '200':
+          description: Check meta.code for success (200).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EventPaymentMethodsResponse'
+        default:
+          description: API error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /app/event-price-groups:
+    get:
+      tags:
+      - Events
+      operationId: eventPrices
+      parameters:
+      - name: event_id
+        in: query
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Check meta.code for success (200).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EventPricesResponse'
+        default:
+          description: API error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /app/event-registrations/id:
+    patch:
+      tags:
+      - Events
+      operationId: changePayment
+      parameters:
+      - name: id
+        in: query
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChangePayment'
+      responses:
+        '200':
+          description: Check meta.code for success (200).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChangePaymentResponse'
+        default:
+          description: API error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /app/event-registrations/cancel/id:
+    patch:
+      tags:
+      - Events
+      operationId: cancelRegistration
+      parameters:
+      - name: id
+        in: query
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Check meta.code for success (200).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+        default:
+          description: API error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /app/transactions/id:
+    get:
+      tags:
+      - Payments
+      operationId: getTransaction
+      parameters:
+      - name: id
+        in: query
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Check meta.code for success (200).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetTransactionResponse'
+        default:
+          description: API error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+    post:
+      tags:
+      - Payments
+      operationId: retryPayment
+      parameters:
+      - name: id
+        in: query
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Check meta.code for success (200).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RetryPaymentResponse'
+        default:
+          description: API error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /app/transactions/id/status:
+    post:
+      tags:
+      - Payments
+      operationId: verifyPayment
+      parameters:
+      - name: id
+        in: query
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Check meta.code for success (200).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+        default:
+          description: API error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /app/payment-methods:
+    get:
+      tags:
+      - Payments
+      operationId: listPaymentMethods
+      responses:
+        '200':
+          description: Check meta.code for success (200).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+        default:
+          description: API error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /app/savings/coupons:
+    get:
+      tags:
+      - Savings
+      operationId: listCoupons
+      responses:
+        '200':
+          description: Check meta.code for success (200).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListCouponsResponse'
+        default:
+          description: API error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /app/savings/coupons/id:
+    get:
+      tags:
+      - Savings
+      operationId: getCoupon
+      parameters:
+      - name: id
+        in: query
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Check meta.code for success (200).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+        default:
+          description: API error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /app/savings/coupons/redeem:
+    post:
+      tags:
+      - Savings
+      operationId: redeemCoupon
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RedeemCoupon'
+      responses:
+        '200':
+          description: Check meta.code for success (200).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+        default:
+          description: API error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /app/alumni-offers:
+    get:
+      tags:
+      - Savings
+      operationId: listAlumniOffers
+      security:
+      - {}
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Check meta.code for success (200).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListAlumniOffersResponse'
+        default:
+          description: API error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /app/campus-offers:
+    get:
+      tags:
+      - Savings
+      operationId: listCampusOffers
+      security:
+      - {}
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Check meta.code for success (200).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListCampusOffersResponse'
+        default:
+          description: API error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /app/users/me:
+    get:
+      tags:
+      - Profile
+      operationId: getProfile
+      parameters:
+      - name: photo
+        in: query
+        required: false
+        schema:
+          type: boolean
+      responses:
+        '200':
+          description: Check meta.code for success (200).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetProfileResponse'
+        default:
+          description: API error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+    patch:
+      tags:
+      - Profile
+      operationId: editProfile
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EditProfile'
+      responses:
+        '200':
+          description: Check meta.code for success (200).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+        default:
+          description: API error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /app/users/me/preferred-email:
+    patch:
+      tags:
+      - Profile
+      operationId: updateEmail
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateEmail'
+      responses:
+        '200':
+          description: Check meta.code for success (200).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+        default:
+          description: API error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /app/users/me/photo:
+    put:
+      tags:
+      - Profile
+      operationId: updatePhoto
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ProfilePhoto'
+      responses:
+        '200':
+          description: Check meta.code for success (200).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+        default:
+          description: API error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /app/users/me/push-token:
+    put:
+      tags:
+      - Profile
+      operationId: updatePushToken
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Device'
+      responses:
+        '200':
+          description: Check meta.code for success (200).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+        default:
+          description: API error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /app/users/me/ecards:
+    get:
+      tags:
+      - Profile
+      operationId: listCards
+      responses:
+        '200':
+          description: Check meta.code for success (200).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListCardsResponse'
+        default:
+          description: API error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /app/users/me/qrcode:
+    get:
+      tags:
+      - Profile
+      operationId: getCardCode
+      responses:
+        '200':
+          description: Check meta.code for success (200).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetCardCodeResponse'
+        default:
+          description: API error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /app/sis/countries:
+    get:
+      tags:
+      - Profile
+      operationId: listCountries
+      responses:
+        '200':
+          description: Check meta.code for success (200).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListCountriesResponse'
+        default:
+          description: API error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /app/jobs:
+    get:
+      tags:
+      - Jobs
+      operationId: listJobs
+      parameters:
+      - name: page
+        in: query
+        required: false
+        schema:
+          type: integer
+      - name: limit
+        in: query
+        required: false
+        schema:
+          type: integer
+      responses:
+        '200':
+          description: Check meta.code for success (200).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListJobsResponse'
+        default:
+          description: API error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /app/jobs/id:
+    get:
+      tags:
+      - Jobs
+      operationId: getJob
+      parameters:
+      - name: id
+        in: query
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Check meta.code for success (200).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetJobResponse'
+        default:
+          description: API error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /app/fbs/status:
+    get:
+      tags:
+      - Facilities
+      operationId: facilityStatus
+      responses:
+        '200':
+          description: Check meta.code for success (200).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FacilityStatusResponse'
+        default:
+          description: API error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /app/fbs/facility-types:
+    get:
+      tags:
+      - Facilities
+      operationId: listFacilityTypes
+      responses:
+        '200':
+          description: Check meta.code for success (200).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListFacilityTypesResponse'
+        default:
+          description: API error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /app/fbs/facilities:
+    get:
+      tags:
+      - Facilities
+      operationId: listFacilities
+      parameters:
+      - name: facility_type_id
+        in: query
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Check meta.code for success (200).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListFacilitiesResponse'
+        default:
+          description: API error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /app/fbs/facility-timeslots:
+    get:
+      tags:
+      - Facilities
+      operationId: listTimeslots
+      parameters:
+      - name: facility_id
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: start_date
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: end_date
+        in: query
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Check meta.code for success (200).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListTimeslotsResponse'
+        default:
+          description: API error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /app/fbs/bookings:
+    get:
+      tags:
+      - Facilities
+      operationId: listBookings
+      parameters:
+      - name: start_date
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: end_date
+        in: query
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Check meta.code for success (200).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListBookingsResponse'
+        default:
+          description: API error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+    post:
+      tags:
+      - Facilities
+      operationId: createBooking
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateBooking'
+      responses:
+        '200':
+          description: Check meta.code for success (200).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+        default:
+          description: API error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /app/fbs/bookings/id/cancel:
+    post:
+      tags:
+      - Facilities
+      operationId: cancelBooking
+      parameters:
+      - name: id
+        in: query
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Check meta.code for success (200).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+        default:
+          description: API error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /app/notifications:
+    get:
+      tags:
+      - Notifications
+      operationId: listNotifications
+      parameters:
+      - name: status
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: type
+        in: query
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Check meta.code for success (200).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListNotificationsResponse'
+        default:
+          description: API error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /app/notifications/id:
+    get:
+      tags:
+      - Notifications
+      operationId: getNotification
+      parameters:
+      - name: id
+        in: query
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Check meta.code for success (200).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetNotificationResponse'
+        default:
+          description: API error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /app/notifications/id/read:
+    post:
+      tags:
+      - Notifications
+      operationId: readNotification
+      parameters:
+      - name: id
+        in: query
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Check meta.code for success (200).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+        default:
+          description: API error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /app/settings/home-screen:
+    get:
+      tags:
+      - Settings
+      operationId: getHome
+      security:
+      - {}
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Check meta.code for success (200).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetHomeResponse'
+        default:
+          description: API error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /app/settings/system-status:
+    get:
+      tags:
+      - Settings
+      operationId: systemStatus
+      security:
+      - {}
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Check meta.code for success (200).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SystemStatusResponse'
+        default:
+          description: API error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /app/settings/supported-versions:
+    get:
+      tags:
+      - Settings
+      operationId: supportedVersions
+      security:
+      - {}
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Check meta.code for success (200).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SupportedVersionsResponse'
+        default:
+          description: API error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /app/pop-ups:
+    get:
+      tags:
+      - Notifications
+      operationId: listPopups
+      responses:
+        '200':
+          description: Check meta.code for success (200).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListPopupsResponse'
+        default:
+          description: API error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /app/pop-ups/id/read:
+    post:
+      tags:
+      - Notifications
+      operationId: readPopup
+      parameters:
+      - name: id
+        in: query
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Check meta.code for success (200).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+        default:
+          description: API error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /app/subscriptions:
+    get:
+      tags:
+      - Subscriptions
+      operationId: listSubscriptions
+      parameters:
+      - name: type
+        in: query
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Check meta.code for success (200).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListSubscriptionsResponse'
+        default:
+          description: API error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /app/subscriptions/id:
+    get:
+      tags:
+      - Subscriptions
+      operationId: getSubscription
+      parameters:
+      - name: id
+        in: query
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Check meta.code for success (200).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetSubscriptionResponse'
+        default:
+          description: API error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /app/subscriptions/subscribe:
+    post:
+      tags:
+      - Subscriptions
+      operationId: subscribe
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Subscribe'
+      responses:
+        '200':
+          description: Check meta.code for success (200).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SubscribeResponse'
+        default:
+          description: API error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /app/subscriptions/verify:
+    post:
+      tags:
+      - Subscriptions
+      operationId: verifyInvoice
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/VerifyInvoice'
+      responses:
+        '200':
+          description: Check meta.code for success (200).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+        default:
+          description: API error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /app/subscriptions/payment-methods:
+    get:
+      tags:
+      - Subscriptions
+      operationId: subscriptionPaymentMethods
+      responses:
+        '200':
+          description: Check meta.code for success (200).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+        default:
+          description: API error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /app/push-notification-settings:
+    get:
+      tags:
+      - Notifications
+      operationId: getPushSettings
+      responses:
+        '200':
+          description: Check meta.code for success (200).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetPushSettingsResponse'
+        default:
+          description: API error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /app/push-notification-settings/id:
+    patch:
+      tags:
+      - Notifications
+      operationId: changePushSetting
+      parameters:
+      - name: id
+        in: query
+        required: true
+        schema:
+          type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChangePushPreference'
+      responses:
+        '200':
+          description: Check meta.code for success (200).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+        default:
+          description: API error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /app/donation-projects:
+    get:
+      tags:
+      - Donations
+      operationId: listProjects
+      security:
+      - {}
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Check meta.code for success (200).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+        default:
+          description: API error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /app/donation-projects/id:
+    get:
+      tags:
+      - Donations
+      operationId: getProject
+      security:
+      - {}
+      - bearerAuth: []
+      parameters:
+      - name: id
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: lang
+        in: query
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Check meta.code for success (200).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+        default:
+          description: API error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /app/donation-projects/id/html:
+    get:
+      tags:
+      - Donations
+      operationId: projectHTML
+      security:
+      - {}
+      - bearerAuth: []
+      parameters:
+      - name: id
+        in: query
+        required: true
+        schema:
+          type: string
+      - name: lang
+        in: query
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Check meta.code for success (200).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+        default:
+          description: API error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+  /app/parking-privileges:
+    get:
+      tags:
+      - Parking
+      operationId: listParking
+      responses:
+        '200':
+          description: Check meta.code for success (200).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListParkingResponse'
+        default:
+          description: API error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+    post:
+      tags:
+      - Parking
+      operationId: useParking
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ParkingRequest'
+      responses:
+        '200':
+          description: Check meta.code for success (200).
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+        default:
+          description: API error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Envelope'
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+  schemas:
+    Meta:
+      type: object
+      properties:
+        code:
+          type: integer
+        message:
+          type: string
+      required:
+      - code
+    Envelope:
+      type: object
+      properties:
+        meta:
+          $ref: '#/components/schemas/Meta'
+        data:
+          type: object
+      required:
+      - meta
+    Device:
+      type: object
+      properties:
+        push_token:
+          type: string
+        device_id:
+          type: string
+        device_name:
+          type: string
+        platform:
+          type: string
+      required:
+      - push_token
+      - device_id
+      - device_name
+      - platform
+    PasswordLogin:
+      type: object
+      properties:
+        email:
+          type: string
+        password:
+          type: string
+        push_token:
+          type: string
+        device_id:
+          type: string
+        device_name:
+          type: string
+        platform:
+          type: string
+      required:
+      - email
+      - password
+      - push_token
+      - device_id
+      - device_name
+      - platform
+    CASLogin:
+      type: object
+      properties:
+        url:
+          type: string
+        push_token:
+          type: string
+        device_id:
+          type: string
+        device_name:
+          type: string
+        platform:
+          type: string
+      required:
+      - url
+      - push_token
+      - device_id
+      - device_name
+      - platform
+    EventTicket:
+      type: object
+      properties:
+        user_type_value:
+          type: object
+        form_fields:
+          type: array
+          items:
+            type: object
+      required:
+      - user_type_value
+      - form_fields
+    Registration:
+      type: object
+      properties:
+        tickets:
+          type: array
+          items:
+            $ref: '#/components/schemas/EventTicket'
+        payment_method:
+          type: string
+        update_email:
+          type: boolean
+      required:
+      - tickets
+      - payment_method
+      - update_email
+    JoinEvent:
+      type: object
+      properties:
+        event:
+          $ref: '#/components/schemas/Registration'
+      required:
+      - event
+    PaymentChoice:
+      type: object
+      properties:
+        payment_method:
+          type: string
+      required:
+      - payment_method
+    ChangePayment:
+      type: object
+      properties:
+        event_registration:
+          $ref: '#/components/schemas/PaymentChoice'
+      required:
+      - event_registration
+    Redemption:
+      type: object
+      properties:
+        coupon_id:
+          type: string
+        expiry_date:
+          type: string
+        status:
+          type: string
+        used_at:
+          type: string
+      required:
+      - coupon_id
+      - expiry_date
+      - status
+      - used_at
+    RedeemCoupon:
+      type: object
+      properties:
+        redeem_coupon:
+          $ref: '#/components/schemas/Redemption'
+      required:
+      - redeem_coupon
+    ProfileFields:
+      type: object
+      properties:
+        preferred_email:
+          type: string
+        mobile_country:
+          type: string
+        mobile_number:
+          type: string
+        mailing_address_1:
+          type: string
+        mailing_address_2:
+          type: string
+        mailing_address_3:
+          type: string
+        mailing_address_4:
+          type: string
+        mailing_address_country:
+          type: string
+        mailing_address_state:
+          type: string
+        postal_code:
+          type: string
+        current_location_country:
+          type: string
+        current_location_state:
+          type: string
+        current_location_city:
+          type: string
+    EditProfile:
+      type: object
+      properties:
+        user:
+          $ref: '#/components/schemas/ProfileFields'
+      required:
+      - user
+    EmailFields:
+      type: object
+      properties:
+        preferred_email:
+          type: string
+      required:
+      - preferred_email
+    UpdateEmail:
+      type: object
+      properties:
+        user:
+          $ref: '#/components/schemas/EmailFields'
+      required:
+      - user
+    ProfilePhoto:
+      type: object
+      properties:
+        photo:
+          type: string
+      required:
+      - photo
+    TimeSlot:
+      type: object
+      properties:
+        facility_id:
+          type: string
+        date:
+          type: string
+        start_time:
+          type: string
+        end_time:
+          type: string
+      required:
+      - facility_id
+      - date
+      - start_time
+      - end_time
+    CreateBooking:
+      type: object
+      properties:
+        booking:
+          $ref: '#/components/schemas/TimeSlot'
+      required:
+      - booking
+    Subscribe:
+      type: object
+      properties:
+        subscription_id:
+          type: string
+        payment_method:
+          type: string
+      required:
+      - subscription_id
+      - payment_method
+    VerifyInvoice:
+      type: object
+      properties:
+        invoice_number:
+          type: string
+      required:
+      - invoice_number
+    PushPreference:
+      type: object
+      properties:
+        enabled:
+          type: boolean
+      required:
+      - enabled
+    ChangePushPreference:
+      type: object
+      properties:
+        push_notification_setting:
+          $ref: '#/components/schemas/PushPreference'
+      required:
+      - push_notification_setting
+    ParkingRequest:
+      type: object
+      properties:
+        privilege:
+          type: object
+      required:
+      - privilege
+    Article:
+      type: object
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        description:
+          type: string
+        display_date:
+          type: string
+        asset_id:
+          type: string
+    ServiceIcon:
+      type: object
+      properties:
+        type:
+          type: string
+        name:
+          type: string
+        enabled:
+          type: boolean
+    AppVersion:
+      type: object
+      properties:
+        platform:
+          type: string
+        version:
+          type: string
+        host:
+          type: string
+    LoginData:
+      type: object
+      properties:
+        auth:
+          type: object
+        alumni:
+          type: object
+    LoginResponse:
+      type: object
+      properties:
+        meta:
+          $ref: '#/components/schemas/Meta'
+        data:
+          $ref: '#/components/schemas/LoginData'
+      required:
+      - meta
+    GetLoginURLData:
+      type: object
+      properties:
+        url:
+          type: string
+    GetLoginURLResponse:
+      type: object
+      properties:
+        meta:
+          $ref: '#/components/schemas/Meta'
+        data:
+          $ref: '#/components/schemas/GetLoginURLData'
+      required:
+      - meta
+    ExchangeCASData:
+      type: object
+      properties:
+        auth:
+          type: object
+        alumni:
+          type: object
+    ExchangeCASResponse:
+      type: object
+      properties:
+        meta:
+          $ref: '#/components/schemas/Meta'
+        data:
+          $ref: '#/components/schemas/ExchangeCASData'
+      required:
+      - meta
+    ListOnboardingData:
+      type: object
+      properties:
+        onboarding_screens:
+          type: array
+          items:
+            type: object
+    ListOnboardingResponse:
+      type: object
+      properties:
+        meta:
+          $ref: '#/components/schemas/Meta'
+        data:
+          $ref: '#/components/schemas/ListOnboardingData'
+      required:
+      - meta
+    GetAssetData:
+      type: object
+      properties:
+        asset:
+          type: object
+    GetAssetResponse:
+      type: object
+      properties:
+        meta:
+          $ref: '#/components/schemas/Meta'
+        data:
+          $ref: '#/components/schemas/GetAssetData'
+      required:
+      - meta
+    ListNewsData:
+      type: object
+      properties:
+        news:
+          type: array
+          items:
+            $ref: '#/components/schemas/Article'
+        total:
+          type: integer
+    ListNewsResponse:
+      type: object
+      properties:
+        meta:
+          $ref: '#/components/schemas/Meta'
+        data:
+          $ref: '#/components/schemas/ListNewsData'
+      required:
+      - meta
+    GetNewsData:
+      type: object
+      properties:
+        news:
+          $ref: '#/components/schemas/Article'
+    GetNewsResponse:
+      type: object
+      properties:
+        meta:
+          $ref: '#/components/schemas/Meta'
+        data:
+          $ref: '#/components/schemas/GetNewsData'
+      required:
+      - meta
+    ListHighlightsData:
+      type: object
+      properties:
+        highlights:
+          type: array
+          items:
+            $ref: '#/components/schemas/Article'
+    ListHighlightsResponse:
+      type: object
+      properties:
+        meta:
+          $ref: '#/components/schemas/Meta'
+        data:
+          $ref: '#/components/schemas/ListHighlightsData'
+      required:
+      - meta
+    ListTransitData:
+      type: object
+      properties:
+        transit_schedules:
+          type: array
+          items:
+            type: object
+    ListTransitResponse:
+      type: object
+      properties:
+        meta:
+          $ref: '#/components/schemas/Meta'
+        data:
+          $ref: '#/components/schemas/ListTransitData'
+      required:
+      - meta
+    GetPrivacyData:
+      type: object
+      properties:
+        html:
+          type: string
+    GetPrivacyResponse:
+      type: object
+      properties:
+        meta:
+          $ref: '#/components/schemas/Meta'
+        data:
+          $ref: '#/components/schemas/GetPrivacyData'
+      required:
+      - meta
+    ListEventsData:
+      type: object
+      properties:
+        events:
+          type: array
+          items:
+            type: object
+        total:
+          type: integer
+    ListEventsResponse:
+      type: object
+      properties:
+        meta:
+          $ref: '#/components/schemas/Meta'
+        data:
+          $ref: '#/components/schemas/ListEventsData'
+      required:
+      - meta
+    GetEventData:
+      type: object
+      properties:
+        event:
+          type: object
+    GetEventResponse:
+      type: object
+      properties:
+        meta:
+          $ref: '#/components/schemas/Meta'
+        data:
+          $ref: '#/components/schemas/GetEventData'
+      required:
+      - meta
+    JoinEventData:
+      type: object
+      properties:
+        event:
+          type: object
+    JoinEventResponse:
+      type: object
+      properties:
+        meta:
+          $ref: '#/components/schemas/Meta'
+        data:
+          $ref: '#/components/schemas/JoinEventData'
+      required:
+      - meta
+    EventPaymentMethodsData:
+      type: object
+      properties:
+        payment_methods:
+          type: array
+          items:
+            type: object
+    EventPaymentMethodsResponse:
+      type: object
+      properties:
+        meta:
+          $ref: '#/components/schemas/Meta'
+        data:
+          $ref: '#/components/schemas/EventPaymentMethodsData'
+      required:
+      - meta
+    EventPricesData:
+      type: object
+      properties:
+        event_price_groups:
+          type: array
+          items:
+            type: object
+    EventPricesResponse:
+      type: object
+      properties:
+        meta:
+          $ref: '#/components/schemas/Meta'
+        data:
+          $ref: '#/components/schemas/EventPricesData'
+      required:
+      - meta
+    ChangePaymentData:
+      type: object
+      properties:
+        event_registration:
+          type: object
+    ChangePaymentResponse:
+      type: object
+      properties:
+        meta:
+          $ref: '#/components/schemas/Meta'
+        data:
+          $ref: '#/components/schemas/ChangePaymentData'
+      required:
+      - meta
+    GetTransactionData:
+      type: object
+      properties:
+        transaction:
+          type: object
+    GetTransactionResponse:
+      type: object
+      properties:
+        meta:
+          $ref: '#/components/schemas/Meta'
+        data:
+          $ref: '#/components/schemas/GetTransactionData'
+      required:
+      - meta
+    RetryPaymentData:
+      type: object
+      properties:
+        event_registration:
+          type: object
+    RetryPaymentResponse:
+      type: object
+      properties:
+        meta:
+          $ref: '#/components/schemas/Meta'
+        data:
+          $ref: '#/components/schemas/RetryPaymentData'
+      required:
+      - meta
+    ListCouponsData:
+      type: object
+      properties:
+        coupons:
+          type: array
+          items:
+            type: object
+    ListCouponsResponse:
+      type: object
+      properties:
+        meta:
+          $ref: '#/components/schemas/Meta'
+        data:
+          $ref: '#/components/schemas/ListCouponsData'
+      required:
+      - meta
+    ListAlumniOffersData:
+      type: object
+      properties:
+        alumni_offers:
+          type: array
+          items:
+            type: object
+    ListAlumniOffersResponse:
+      type: object
+      properties:
+        meta:
+          $ref: '#/components/schemas/Meta'
+        data:
+          $ref: '#/components/schemas/ListAlumniOffersData'
+      required:
+      - meta
+    ListCampusOffersData:
+      type: object
+      properties:
+        campus_offers:
+          type: array
+          items:
+            type: object
+    ListCampusOffersResponse:
+      type: object
+      properties:
+        meta:
+          $ref: '#/components/schemas/Meta'
+        data:
+          $ref: '#/components/schemas/ListCampusOffersData'
+      required:
+      - meta
+    GetProfileData:
+      type: object
+      properties:
+        user:
+          type: object
+    GetProfileResponse:
+      type: object
+      properties:
+        meta:
+          $ref: '#/components/schemas/Meta'
+        data:
+          $ref: '#/components/schemas/GetProfileData'
+      required:
+      - meta
+    ListCardsData:
+      type: object
+      properties:
+        ecards:
+          type: array
+          items:
+            type: object
+    ListCardsResponse:
+      type: object
+      properties:
+        meta:
+          $ref: '#/components/schemas/Meta'
+        data:
+          $ref: '#/components/schemas/ListCardsData'
+      required:
+      - meta
+    GetCardCodeData:
+      type: object
+      properties:
+        qr_code:
+          type: object
+    GetCardCodeResponse:
+      type: object
+      properties:
+        meta:
+          $ref: '#/components/schemas/Meta'
+        data:
+          $ref: '#/components/schemas/GetCardCodeData'
+      required:
+      - meta
+    ListCountriesData:
+      type: object
+      properties:
+        countries:
+          type: array
+          items:
+            type: object
+    ListCountriesResponse:
+      type: object
+      properties:
+        meta:
+          $ref: '#/components/schemas/Meta'
+        data:
+          $ref: '#/components/schemas/ListCountriesData'
+      required:
+      - meta
+    ListJobsData:
+      type: object
+      properties:
+        jobs:
+          type: array
+          items:
+            type: object
+        total:
+          type: integer
+    ListJobsResponse:
+      type: object
+      properties:
+        meta:
+          $ref: '#/components/schemas/Meta'
+        data:
+          $ref: '#/components/schemas/ListJobsData'
+      required:
+      - meta
+    GetJobData:
+      type: object
+      properties:
+        job:
+          type: object
+    GetJobResponse:
+      type: object
+      properties:
+        meta:
+          $ref: '#/components/schemas/Meta'
+        data:
+          $ref: '#/components/schemas/GetJobData'
+      required:
+      - meta
+    FacilityStatusData:
+      type: object
+      properties:
+        status:
+          type: string
+        message:
+          type: string
+    FacilityStatusResponse:
+      type: object
+      properties:
+        meta:
+          $ref: '#/components/schemas/Meta'
+        data:
+          $ref: '#/components/schemas/FacilityStatusData'
+      required:
+      - meta
+    ListFacilityTypesData:
+      type: object
+      properties:
+        facility_types:
+          type: array
+          items:
+            type: object
+    ListFacilityTypesResponse:
+      type: object
+      properties:
+        meta:
+          $ref: '#/components/schemas/Meta'
+        data:
+          $ref: '#/components/schemas/ListFacilityTypesData'
+      required:
+      - meta
+    ListFacilitiesData:
+      type: object
+      properties:
+        facilities:
+          type: array
+          items:
+            type: object
+    ListFacilitiesResponse:
+      type: object
+      properties:
+        meta:
+          $ref: '#/components/schemas/Meta'
+        data:
+          $ref: '#/components/schemas/ListFacilitiesData'
+      required:
+      - meta
+    ListTimeslotsData:
+      type: object
+      properties:
+        facility_timeslots:
+          type: array
+          items:
+            type: object
+    ListTimeslotsResponse:
+      type: object
+      properties:
+        meta:
+          $ref: '#/components/schemas/Meta'
+        data:
+          $ref: '#/components/schemas/ListTimeslotsData'
+      required:
+      - meta
+    ListBookingsData:
+      type: object
+      properties:
+        bookings:
+          type: array
+          items:
+            type: object
+    ListBookingsResponse:
+      type: object
+      properties:
+        meta:
+          $ref: '#/components/schemas/Meta'
+        data:
+          $ref: '#/components/schemas/ListBookingsData'
+      required:
+      - meta
+    ListNotificationsData:
+      type: object
+      properties:
+        notifications:
+          type: array
+          items:
+            type: object
+    ListNotificationsResponse:
+      type: object
+      properties:
+        meta:
+          $ref: '#/components/schemas/Meta'
+        data:
+          $ref: '#/components/schemas/ListNotificationsData'
+      required:
+      - meta
+    GetNotificationData:
+      type: object
+      properties:
+        notification:
+          type: object
+    GetNotificationResponse:
+      type: object
+      properties:
+        meta:
+          $ref: '#/components/schemas/Meta'
+        data:
+          $ref: '#/components/schemas/GetNotificationData'
+      required:
+      - meta
+    GetHomeData:
+      type: object
+      properties:
+        icons:
+          type: array
+          items:
+            $ref: '#/components/schemas/ServiceIcon'
+    GetHomeResponse:
+      type: object
+      properties:
+        meta:
+          $ref: '#/components/schemas/Meta'
+        data:
+          $ref: '#/components/schemas/GetHomeData'
+      required:
+      - meta
+    SystemStatusData:
+      type: object
+      properties:
+        system_status:
+          type: boolean
+    SystemStatusResponse:
+      type: object
+      properties:
+        meta:
+          $ref: '#/components/schemas/Meta'
+        data:
+          $ref: '#/components/schemas/SystemStatusData'
+      required:
+      - meta
+    SupportedVersionsData:
+      type: object
+      properties:
+        supported_versions:
+          type: array
+          items:
+            $ref: '#/components/schemas/AppVersion'
+    SupportedVersionsResponse:
+      type: object
+      properties:
+        meta:
+          $ref: '#/components/schemas/Meta'
+        data:
+          $ref: '#/components/schemas/SupportedVersionsData'
+      required:
+      - meta
+    ListPopupsData:
+      type: object
+      properties:
+        popups:
+          type: array
+          items:
+            type: object
+    ListPopupsResponse:
+      type: object
+      properties:
+        meta:
+          $ref: '#/components/schemas/Meta'
+        data:
+          $ref: '#/components/schemas/ListPopupsData'
+      required:
+      - meta
+    ListSubscriptionsData:
+      type: object
+      properties:
+        subscriptions:
+          type: array
+          items:
+            type: object
+    ListSubscriptionsResponse:
+      type: object
+      properties:
+        meta:
+          $ref: '#/components/schemas/Meta'
+        data:
+          $ref: '#/components/schemas/ListSubscriptionsData'
+      required:
+      - meta
+    GetSubscriptionData:
+      type: object
+      properties:
+        subscription:
+          type: object
+    GetSubscriptionResponse:
+      type: object
+      properties:
+        meta:
+          $ref: '#/components/schemas/Meta'
+        data:
+          $ref: '#/components/schemas/GetSubscriptionData'
+      required:
+      - meta
+    SubscribeData:
+      type: object
+      properties:
+        invoice_number:
+          type: string
+        redirect_url:
+          type: string
+    SubscribeResponse:
+      type: object
+      properties:
+        meta:
+          $ref: '#/components/schemas/Meta'
+        data:
+          $ref: '#/components/schemas/SubscribeData'
+      required:
+      - meta
+    GetPushSettingsData:
+      type: object
+      properties:
+        push_notification_settings:
+          type: array
+          items:
+            type: object
+    GetPushSettingsResponse:
+      type: object
+      properties:
+        meta:
+          $ref: '#/components/schemas/Meta'
+        data:
+          $ref: '#/components/schemas/GetPushSettingsData'
+      required:
+      - meta
+    ListParkingData:
+      type: object
+      properties:
+        parking_privileges:
+          type: array
+          items:
+            type: object
+    ListParkingResponse:
+      type: object
+      properties:
+        meta:
+          $ref: '#/components/schemas/Meta'
+        data:
+          $ref: '#/components/schemas/ListParkingData'
+      required:
+      - meta

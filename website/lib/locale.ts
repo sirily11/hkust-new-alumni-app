@@ -12,7 +12,7 @@ export function labels(lang: Lang) {
     guide: t("From React Native to Swift", "從 React Native 遷移到 Swift"),
     screenshots: t("Screenshots", "畫面截圖"),
     walkthrough: t("Watch demo", "觀看示範"),
-    note: t("Reconstructed screens and scripted videos use sample data. Original interface text is in English.", "畫面重建及模擬影片使用示例資料，介面保留英文原文。"),
+    note: t("The original is reconstructed. Kotlin and Swift previews use sample data. Videos are scripted UI walkthroughs.", "原版為重建畫面。Kotlin 和 Swift 預覽使用示例資料，影片為模擬操作流程。"),
     close: t("Close", "關閉"),
     next: t("Next", "下一個"),
     previous: t("Previous", "上一個"),

@@ -1,6 +1,7 @@
 import { test } from "node:test"
 import assert from "node:assert/strict"
 import { chromium } from "playwright"
+import { existsSync } from "node:fs"
 import { mkdir } from "node:fs/promises"
 
 const baseURL = process.env.BASE_URL || "http://127.0.0.1:3178"
@@ -105,7 +106,7 @@ test("post, story scroll, media and responsive layouts", async t => {
   // The story title has moved into the pinned stage above the step.
   assert.equal(await page.locator("#events .stage-title strong").evaluate(el => getComputedStyle(el).opacity), "1")
   await capture("story-scroll", 1280, 900)
-  await page.locator("#events .zoom").click()
+  await page.locator("#events .zoom").first().click()
   const still = page.locator("dialog[open] .frame img")
   assert.match(await still.getAttribute("src"), /^data:image\/jpeg/)
   await still.evaluate(img => img.decode())
@@ -113,8 +114,35 @@ test("post, story scroll, media and responsive layouts", async t => {
   await capture("story-frame", 1280, 900)
   await page.keyboard.press("Escape")
   await page.locator("#events .thumbnails button").first().click()
-  await page.locator("dialog[open] img").evaluate(img => img.decode())
+  await page.locator("dialog[open] img").first().evaluate(img => img.decode())
+  const gallery = page.locator("dialog[open]")
+  const kotlin = existsSync("../docs/kotlin/story20.mp4")
+  const appCount = kotlin ? 3 : 2
+  assert.equal(await gallery.locator("img").count(), appCount)
+  if (kotlin) {
+    await gallery.getByRole("button", { name: "Kotlin" }).click()
+    assert.match(await gallery.locator("img").getAttribute("src"), /kotlin\/screen6.png$/)
+  } else {
+    assert.ok(await gallery.getByRole("button", { name: "Kotlin" }).isDisabled())
+  }
+  await gallery.getByRole("button", { name: "Swift" }).click()
+  assert.match(await gallery.locator("img").getAttribute("src"), /swift\/screen6.png$/)
+  await gallery.getByRole("button", { name: "Side by side" }).click()
+  await gallery.locator("img").evaluateAll(images => Promise.all(images.map(img => img.decode())))
+  await capture("comparison", 1440, 1000)
+  await capture("comparison-mobile", 390, 844)
   await page.keyboard.press("Escape")
+  await page.setViewportSize({ width: 1280, height: 900 })
+  const stage = page.locator("#events .stage")
+  for (const mode of ["Original", ...(kotlin ? ["Kotlin"] : []), "Swift", "Side by side"]) {
+    await stage.getByRole("button", { name: mode, exact: true }).click()
+    const count = mode === "Side by side" ? appCount : 1
+    assert.equal(await stage.locator("video").count(), count)
+    await page.waitForFunction(() => [...document.querySelectorAll("#events .stage video")].every(v => v.readyState >= 2))
+    if (count === 1) assert.equal(await stage.locator(".device").getAttribute("data-app"), mode.toLowerCase())
+  }
+  await stage.locator(".play-story").click()
+  await page.waitForFunction(() => [...document.querySelectorAll("#events .stage video")].every(v => !v.paused && v.currentTime > .15))
 
   // Mobile: chapter bar jumps between stories
   await page.setViewportSize({ width: 390, height: 844 })
@@ -134,6 +162,7 @@ test("post, story scroll, media and responsive layouts", async t => {
   assert.equal(await page.locator("#events h2").textContent(), "活動報名")
   // Scrolled: the header minimizes to tabs and language only.
   await page.waitForSelector("header.site[data-mini]")
+  await page.locator(".brand").waitFor({ state: "hidden" })
   assert.equal(await page.locator(".brand").isVisible(), false)
   assert.equal(await page.locator(".menu").isVisible(), false)
   await page.locator("nav.site-nav a").first().click()

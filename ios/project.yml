@@ -1,0 +1,31 @@
+name: Alumni
+options:
+  deploymentTarget:
+    iOS: "26.0"
+packages:
+  AnyCodable:
+    url: https://github.com/Flight-School/AnyCodable.git
+    exactVersion: 0.6.7
+targets:
+  Alumni:
+    platform: iOS
+    type: application
+    sources:
+      - Alumni
+      - Generated
+      - path: ../design/screens.json
+      - path: ../docs/assets
+        type: folder
+    dependencies:
+      - package: AnyCodable
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+        PRODUCT_BUNDLE_IDENTIFIER: lab.alumni.preview
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1,2"
+      configs:
+        Debug:
+          SWIFT_ACTIVE_COMPILATION_CONDITIONS: DEBUG
