@@ -32,7 +32,7 @@ export function media(device: Device, file: string) {
 export function deviceName(lang: Lang, device: Device) {
   const t = translate(lang)
   return {
-    original: t("Original", "原版"), phone: "Pixel 6", foldable: t("Foldable", "摺疊手機"),
+    original: t("Original", "原版"), phone: "Pixel 6", foldable: t("Foldable", "摺疊手機", "折叠屏手机"),
     iphone: "iPhone", "iphone-duo": "iPhone Duo", ipad: "iPad",
   }[device]
 }
@@ -40,9 +40,9 @@ export function deviceName(lang: Lang, device: Device) {
 export function appName(lang: Lang, mode: Mode, device?: Device) {
   const t = translate(lang)
   const name = {
-    compare: t("Side by side", "並排比較"),
-    iphones: t("Compare iPhones", "比較 iPhone"),
-    "android-pair": t("Compare Android devices", "比較 Android 裝置"),
+    compare: t("Side by side", "並排比較", "并排比较"),
+    iphones: t("Compare iPhones", "比較 iPhone", "比较 iPhone"),
+    "android-pair": t("Compare Android devices", "比較 Android 裝置", "比较 Android 设备"),
     original: deviceName(lang, "original"),
     android: "Android",
     ios: "iOS",

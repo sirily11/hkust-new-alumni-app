@@ -3,7 +3,7 @@
   "configVersion": 1,
   "workspaces": {
     "": {
-      "name": "alumni-lab",
+      "name": "alumni-rethink",
       "dependencies": {
         "@mdx-js/loader": "3",
         "@mdx-js/react": "3",

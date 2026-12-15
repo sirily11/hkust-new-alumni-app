@@ -1,42 +1,38 @@
 "use client"
 
 import { useRef, useState } from "react"
-import { ChevronLeft, ChevronRight, Images, Play, X, ZoomIn } from "lucide-react"
+import { ChevronLeft, ChevronRight, Images, Pause, Play, X, ZoomIn } from "lucide-react"
 import { labels, translate, type Lang } from "@/lib/locale"
 import { AppCaption, ModePicker, useDevice, appName, media, previews, isPair, type Mode } from "./Comparison"
+import { Walkthrough, useWalkthrough } from "./Walkthrough"
 import { screenTitles, stories } from "@/lib/stories"
 
-function Screens({ lang, item, mode, video }: { lang: Lang, item: Item, mode: Mode, video: boolean }) {
+function DemoPlayer({ lang, item, mode }: { lang: Lang, item: Item, mode: Mode }) {
   const { selected } = useDevice()
-  // The first video supplies playback controls for the group.
-  const group = useRef<HTMLDivElement>(null)
-  function sync() {
-    if (!group.current) return
-    const [leader, ...others] = Array.from(group.current.querySelectorAll("video"))
-    for (const other of others) {
-      if (Math.abs(leader.currentTime - other.currentTime) > .12) other.currentTime = leader.currentTime
-      other.playbackRate = leader.playbackRate
-      if (leader.paused) other.pause()
-      else if (other.paused) other.play().catch(() => {})
-    }
-  }
-  return <div ref={group} className="media-row">
-    {previews(mode, selected).map(({ app, device }, i) => <figure key={isPair(mode) ? device : app}>
-      <AppCaption lang={lang} app={app} fixedDevice={isPair(mode) ? device : undefined} />
-      {video ? <video controls={!i} muted playsInline autoPlay aria-label={item.title + " · " + appName(lang, app, device)}
-        onTimeUpdate={i ? undefined : sync} onSeeked={i ? undefined : sync} onPlay={i ? undefined : sync}
-        onPause={i ? undefined : sync} onLoadedMetadata={i ? sync : undefined}
-        poster={media(device, app === "original" ? "story" + item.id + ".png" : "screen" + stories[item.id - 1].screens[0] + ".png")}
-        src={media(device, "story" + item.id + ".mp4")} /> :
-        <img src={media(device, "screen" + item.id + ".png")} alt={item.title + " · " + appName(lang, app, device)} />}
-    </figure>)}
-  </div>
+  const t = translate(lang)
+  const story = stories[item.id - 1]
+  const { frame, end, playing, toggle, seek, setVideo } = useWalkthrough(story, true)
+  return <>
+    <div className="media-row">
+      {previews(mode, selected).map(({ app, device }) => <figure key={device}>
+        <AppCaption lang={lang} app={app} fixedDevice={isPair(mode) ? device : undefined} />
+        <Walkthrough story={story} device={device} frame={frame} setVideo={setVideo} label={item.title + " · " + appName(lang, app, device)} />
+      </figure>)}
+    </div>
+    <div className="demo-controls">
+      <button onClick={() => toggle()} aria-label={playing ? t("Pause", "暫停", "暂停") : t("Play", "播放")}>
+        {playing ? <Pause size={17} /> : <Play size={17} />}
+      </button>
+      <input type="range" aria-label={t("Playback position", "播放進度", "播放进度")} min={0} max={end}
+        value={frame} onChange={event => seek(event.target.valueAsNumber)} />
+    </div>
+  </>
 }
 
 type Item = { id: number, title: string }
 
-function Viewer({ lang, items, video = false, thumbnails = false, start = 0, mode = "original" }: {
-  lang: Lang, items: Item[], video?: boolean, thumbnails?: boolean, start?: number, mode?: Mode
+function Viewer({ lang, items, demo = false, thumbnails = false, start = 0, mode = "original" }: {
+  lang: Lang, items: Item[], demo?: boolean, thumbnails?: boolean, start?: number, mode?: Mode
 }) {
   const { selected } = useDevice()
   const dialog = useRef<HTMLDialogElement>(null)
@@ -60,27 +56,33 @@ function Viewer({ lang, items, video = false, thumbnails = false, start = 0, mod
           <img key={isPair(mode) ? device : app} src={media(device, "screen" + id + ".png")} alt={appName(lang, app, device)} loading="lazy" />)}</span>
         <span>{title}<ZoomIn size={16} /></span>
       </button>)}
-    </div> : <button className={video ? "btn primary" : "btn"} onClick={() => open(start)}>
-      {video ? <><Play size={16} fill="currentColor" />{l.walkthrough}</> : <><Images size={18} />{l.screenshots}</>}
+    </div> : <button className={demo ? "btn primary" : "btn"} onClick={() => open(start)}>
+      {demo ? <><Play size={16} fill="currentColor" />{l.walkthrough}</> : <><Images size={18} />{l.screenshots}</>}
     </button>}
-    <dialog ref={dialog} aria-label={video ? l.walkthrough : l.screenshots}
+    <dialog ref={dialog} aria-label={demo ? l.walkthrough : l.screenshots}
       onClose={() => setIndex(null)} onClick={event => { if (event.target === event.currentTarget) dialog.current?.close() }}
       onKeyDown={event => {
-        if (event.target instanceof HTMLVideoElement || event.target instanceof HTMLSelectElement) return
+        if (event.target instanceof HTMLInputElement || event.target instanceof HTMLSelectElement) return
         if (event.key === "ArrowLeft") move(-1)
         if (event.key === "ArrowRight") move(1)
       }}>
       <div className="viewer" data-mode={view} data-device={selected.ios} data-android={selected.android}>
         <div className="viewer-nav">
           <button aria-label={l.previous} onClick={() => move(-1)}><ChevronLeft /></button>
-          <select aria-label={video ? l.stories : l.screenshots} value={index ?? start} onChange={event => setIndex(Number(event.target.value))}>
+          <select aria-label={demo ? l.stories : l.screenshots} value={index ?? start} onChange={event => setIndex(Number(event.target.value))}>
             {items.map(({ title, id }, i) => <option key={id} value={i}>{i + 1}. {title}</option>)}
           </select>
           <button aria-label={l.next} onClick={() => move(1)}><ChevronRight /></button>
           <button aria-label={l.close} onClick={() => dialog.current?.close()}><X /></button>
         </div>
         <ModePicker lang={lang} mode={view} change={setView} />
-        {index !== null && <Screens key={view + current.id} lang={lang} item={current} mode={view} video={video} />}
+        {index !== null && (demo ? <DemoPlayer key={current.id} lang={lang} item={current} mode={view} /> :
+          <div className="media-row">
+            {previews(view, selected).map(({ app, device }) => <figure key={device}>
+              <AppCaption lang={lang} app={app} fixedDevice={isPair(view) ? device : undefined} />
+              <img src={media(device, "screen" + current.id + ".png")} alt={current.title + " · " + appName(lang, app, device)} />
+            </figure>)}
+          </div>)}
         <small>{l.note}</small>
       </div>
     </dialog>
@@ -94,5 +96,5 @@ export function Gallery({ lang, screens, mode }: { lang: Lang, screens?: number[
 }
 
 export function Demo({ lang, items }: { lang: Lang, items: Item[] }) {
-  return <Viewer lang={lang} items={items} video start={items.findIndex(item => item.id === 5)} />
+  return <Viewer lang={lang} items={items} demo start={items.findIndex(item => item.id === 5)} />
 }

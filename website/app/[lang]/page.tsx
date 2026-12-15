@@ -1,21 +1,23 @@
+import { pageMetadata } from "@/lib/metadata"
 import { routeParams, type PageProps } from "@/lib/params"
 import { translate } from "@/lib/locale"
 import { stories } from "@/lib/stories"
 import { articles } from "@/lib/posts"
-import { Byline, PageHeader, Phones } from "@/components/Articles"
+import { Byline, PageHeader } from "@/components/Articles"
+import { CampusFilm } from "@/components/CampusFilm"
 import { Demo, Gallery } from "@/components/Media"
 
 export async function generateMetadata({ params }: PageProps) {
   const { lang } = await routeParams(params)
   const { title, description } = articles[lang]
-  return { title: title + " · Alumni Lab", description }
+  return pageMetadata(lang, "", title, description)
 }
 
 export default async function Post({ params }: PageProps) {
   const { lang } = await routeParams(params)
   const { default: Body, title, description } = articles[lang]
   const t = translate(lang)
-  return <article className="post">
+  return <article className="post home-post">
     <PageHeader lang={lang} tag={["Case study", "案例研究"]} title={title} dek={description} home>
       <Byline lang={lang} minutes={3} />
       <div className="actions">
@@ -23,7 +25,7 @@ export default async function Post({ params }: PageProps) {
         <Gallery lang={lang} />
       </div>
     </PageHeader>
-    <figure className="post-cover"><Phones screens={[6, 26]} /></figure>
+    <CampusFilm key={lang} lang={lang} />
     <div className="prose"><Body /></div>
   </article>
 }

@@ -1,5 +1,5 @@
 {
-  "name": "alumni-lab",
+  "name": "alumni-rethink",
   "private": true,
   "scripts": {
     "dev": "node scripts/media.mjs && next dev",

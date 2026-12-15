@@ -35,14 +35,14 @@ export function AppCaption({ lang, app, fixedDevice, compare }: {
   const name = appName(lang, app)
   const t = translate(lang)
   const compareLabel = app === "android"
-    ? t("Pixel 6 and Foldable side by side", "並排比較 Pixel 6 和摺疊手機")
-    : t("iPhone and iPhone Duo side by side", "並排比較 iPhone 和 iPhone Duo")
+    ? t("Pixel 6 and Foldable side by side", "並排比較 Pixel 6 和摺疊手機", "并排比较 Pixel 6 和折叠屏手机")
+    : t("iPhone and iPhone Duo side by side", "並排比較 iPhone 和 iPhone Duo", "并排比较 iPhone 和 iPhone Duo")
   return <figcaption>
     <label className="device-picker">
       <span>{name} · </span>
       <b>{selected[app] === "iphone-duo" ? <><span>iPhone </span>Duo</> : deviceName(lang, selected[app])}</b>
       <ChevronDown size={14} />
-      <select aria-label={name + translate(lang)(" device", " 裝置")} value={selected[app]}
+      <select aria-label={name + translate(lang)(" device", " 裝置", " 设备")} value={selected[app]}
         onChange={event => select(app, event.target.value)}>
         {models[app].map(key => <option key={key} value={key}>{deviceName(lang, key)}</option>)}
       </select>
@@ -70,7 +70,7 @@ export function ModePicker({ lang, mode, change }: { lang: Lang, mode: Mode, cha
     setOpen(false)
     trigger.current?.focus({ preventScroll: true })
   }
-  return <div className="mode-picker" role="group" aria-label={t("App view", "應用程式檢視")}>
+  return <div className="mode-picker" role="group" aria-label={t("App view", "應用程式檢視", "应用视图")}>
     {(["compare", ...apps] as const).map(value =>
       <button key={value} aria-pressed={value === mode} onClick={() => change(value)}>{appName(lang, value)}</button>)}
     <div className="comparison-menu"
@@ -82,7 +82,7 @@ export function ModePicker({ lang, mode, change }: { lang: Lang, mode: Mode, cha
           close()
         }
       }}>
-      <button ref={trigger} aria-label={t("More comparisons", "更多比較")} aria-expanded={open}
+      <button ref={trigger} aria-label={t("More comparisons", "更多比較", "更多比较")} aria-expanded={open}
         aria-pressed={isPair(mode)} onClick={() => setOpen(!open)}><GripVertical size={18} /></button>
       {open && <div className="comparison-options">
         {(["iphones", "android-pair"] as const).map(value =>

@@ -12,8 +12,6 @@
   --sans: var(--font-geist-sans), "PingFang HK", "Noto Sans TC", sans-serif;
   --mono: var(--font-geist-mono), monospace;
   --header: 64px;
-  --ph: min(calc(100svh - 370px), 600px);
-  --pw: calc(var(--ph) * 540 / 1246);
 }
 :root[data-theme=dark] {
   color-scheme: dark;
@@ -37,7 +35,7 @@ button, select { color: inherit; font: inherit; cursor: pointer }
 button { background: none; padding: 0; border: 0; display: inline-flex; justify-content: center; align-items: center }
 button,a { transition: color .18s, background .18s, box-shadow .18s, border-color .18s }
 svg { flex-shrink: 0; vertical-align: middle }
-img,video { display: block; max-width: 100% }
+img { display: block; max-width: 100% }
 button,dialog,.device,.thumbnails,.dock,.story-nav,.chapter-bar { -webkit-user-select: none; user-select: none }
 img { -webkit-user-drag: none }
 ::selection { background: color-mix(in srgb,var(--blue) 22%,transparent) }
@@ -54,12 +52,13 @@ header.site[data-mini] { background: transparent; backdrop-filter: none; pointer
 .bar { height: var(--header); display: grid; grid-template-columns: 1fr auto 1fr; gap: 24px }
 .brand,.tools { transition: opacity .25s, transform .3s cubic-bezier(.2,.8,.2,1), visibility .3s }
 [data-mini] :is(.brand,.tools) { opacity: 0; visibility: hidden; transform: translateY(-8px) }
-.brand { justify-self: start; gap: 10px; font: 700 21px var(--sans); letter-spacing: -.02em }
-.brand img { padding: 5px; border-radius: 10px; background: var(--card); box-shadow: 0 0 0 1px var(--line), 0 2px 6px #0b15300d; transition: transform .25s }
+.brand { white-space: nowrap; justify-self: start; gap: 10px; font: 700 21px var(--sans); letter-spacing: -.02em }
+.brand img { border-radius: 9px; background: var(--card); box-shadow: 0 0 0 1px var(--line), 0 2px 6px #0b15300d; transition: transform .25s }
 .brand:hover img { transform: rotate(-6deg) }
 .dock { pointer-events: auto; gap: 2px; padding: 4px; border: 1px solid var(--line); border-radius: 999px; background: linear-gradient(var(--blue),var(--blue)) left bottom / 0 2px no-repeat color-mix(in srgb,var(--card) 72%,transparent); font-size: 14px; font-weight: 500; color: var(--body); transition: box-shadow .3s, background-color .3s, background-size .1s, transform .3s cubic-bezier(.2,.8,.2,1) }
 [data-mini] .dock { background-color: color-mix(in srgb,var(--card) 80%,transparent); background-size: calc(var(--read,0) * 100%) 2px; backdrop-filter: blur(18px) saturate(1.6); box-shadow: 0 10px 34px #0b153024, 0 1px 3px #0b153014; transform: translateY(2px) }
 nav.site-nav { gap: 2px }
+nav.site-nav .github { gap: 3px }
 nav.site-nav a { height: 34px; padding: 0 16px; border-radius: 999px; display: flex; align-items: center; white-space: nowrap }
 :is(nav.site-nav a,.locale):hover { color: var(--ink); background: var(--pale) }
 nav.site-nav a[aria-current] { color: var(--paper); background: var(--ink); box-shadow: 0 2px 8px #0b153024 }
@@ -94,15 +93,6 @@ nav.site-nav a[aria-current] { color: var(--paper); background: var(--ink); box-
 /* Covers */
 .cover { position: relative; overflow: hidden; border-radius: 18px; background: linear-gradient(150deg,var(--pale),var(--tint)); isolation: isolate; height: 100% }
 .cover::before { content: ""; position: absolute; inset: 0; background: radial-gradient(var(--grid) 1px,transparent 1px) center/16px 16px; opacity: .7; z-index: -1 }
-.phones .phone { position: absolute; padding: 6px; border-radius: 15% / 7%; background: #0b0c0f; box-shadow: inset 0 0 0 1.5px #5e636b, 0 18px 40px #10204a30; transition: transform .35s }
-.phones .phone img { border-radius: 12% / 5.6%; width: 100% }
-.n2 .phone { width: 30% }
-.n2 .phone:nth-child(1) { left: 20%; top: 12%; transform: rotate(-7deg) }
-.n2 .phone:nth-child(2) { left: 50%; top: 22%; transform: rotate(6deg) }
-.n3 .phone { width: 26% }
-.n3 .phone:nth-child(1) { left: 9%; top: 22%; transform: rotate(-8deg) }
-.n3 .phone:nth-child(2) { left: 37%; top: 11%; z-index: 1 }
-.n3 .phone:nth-child(3) { left: 65%; top: 22%; transform: rotate(8deg) }
 .diagram { display: flex; align-items: center; justify-content: center; height: 100% }
 .tile { width: min(22%,104px); aspect-ratio: 1; padding: 12px; display: grid; place-items: center; border-radius: 23%; background: white; box-shadow: 0 3px 0 #dde5f4,0 10px 22px #3051a521,0 2px 4px #2948851a; transform: rotate(-8deg) }
 .tile svg { width: 100% }
@@ -117,7 +107,6 @@ nav.site-nav a[aria-current] { color: var(--paper); background: var(--ink); box-
 .post-header .tag:hover { text-decoration: underline }
 .post-header .actions { margin-top: 6px }
 .post-header .byline { margin-top: 4px }
-.hint { font-size: 14px; color: var(--muted) }
 .post-cover { width: min(1080px,92%); height: clamp(280px,40vw,480px); margin: 0 auto 64px }
 .post-cover .cover { height: 100% }
 .prose { width: min(680px,90%); margin: auto; font: clamp(17px,1.5vw,19px)/1.75 var(--sans); color: var(--body) }
@@ -136,7 +125,6 @@ pre { overflow-x: auto; font: 14px/1.7 var(--mono); background: #14182a; color: 
 
 /* Stories: one page, tutorial style */
 :root:has(.story-feed) { scroll-behavior: smooth }
-.stories-post .post-header { padding-bottom: 56px }
 .story-layout { width: min(1240px,92%); margin: auto; display: grid; grid-template-columns: 230px minmax(0,1fr); gap: 0 64px; border-top: 1px solid var(--line) }
 .story-nav { position: sticky; top: var(--header); align-self: start; max-height: calc(100vh - var(--header)); overflow-y: auto; padding: 40px 4px 40px 0; scrollbar-width: thin }
 .story-nav .section-label { margin-bottom: 14px }
@@ -148,31 +136,82 @@ pre { overflow-x: auto; font: 14px/1.7 var(--mono); background: #14182a; color: 
 .story-nav a[aria-current] { color: var(--ink); font-weight: 600 }
 .story-nav a[aria-current] span { color: var(--blue) }
 .chapter-bar { display: none }
-.story { padding: 64px 0 56px; border-bottom: 1px solid var(--line) }
+.story { --intro-title: clamp(30px,3.2vw,42px); --intro-goal: 19px; padding: 64px 0 56px; border-bottom: 1px solid var(--line) }
 .story:last-child { border-bottom: 0 }
-.story-head { max-width: 620px; margin-bottom: 40px }
-.story-head h2 { font-size: clamp(30px,3.2vw,42px); line-height: 1.12; margin: 10px 0 14px }
-.goal { font: 19px/1.55 var(--sans); color: var(--body) }
-.fly { display: inline-block; transform-origin: top center; will-change: transform }
-/* One extra step of scroll keeps the finished recording pinned. */
+.story-head { margin-bottom: 12px }
+.story-head h2 { font-size: var(--intro-title); line-height: 1.2; margin: 10px 0 14px }
+.goal { font: var(--intro-goal)/1.45 var(--sans); color: var(--body) }
+.story[data-pinned] .story-head :is(h2,.goal) { opacity: 0 }
+/* One extra step of scroll keeps the finished comparison pinned. */
 .story-body::after { content: ""; display: block; height: calc((var(--n) + 1) * 40vh) }
-.stage { position: sticky; top: max(calc(var(--header) + 16px), calc((100svh - var(--ph) - 240px + var(--header)) / 2)); display: grid; gap: 18px; justify-items: center }
-.stage-title { display: grid; gap: 2px; width: min(620px,100%); text-align: center }
-.stage-title > * { opacity: 0 }
-.stage-title strong { font: 650 21px/1.3 var(--sans); letter-spacing: -.025em }
-.stage-title span { font: 15px/1.45 var(--sans); color: var(--body) }
-.steps { list-style: none; padding: 0; display: grid; width: min(620px,100%) }
-.step { grid-area: 1 / 1; display: grid; gap: 8px; align-content: end; opacity: 0; transform: translateY(10px); transition: opacity .3s, transform .3s; pointer-events: none }
+/* Reserve space for the text and controls first. The previews use the remaining row. */
+.stage {
+  --stage-top: calc(var(--header) + 20px);
+  position: sticky; top: var(--stage-top); container-type: inline-size;
+  height: min(920px,calc(100svh - var(--stage-top) - 20px - env(safe-area-inset-bottom)));
+  display: grid; grid-template-columns: minmax(0,1fr); grid-template-rows: auto auto auto minmax(0,1fr);
+  gap: clamp(12px,2svh,22px);
+}
+.story:not([data-pinned]) .stage-title { --expand: 1 }
+.stage-title {
+  --title-gap: calc(4px + 10px * var(--expand,0));
+  --title-size: 26px;
+  --goal-size: 16px;
+  display: grid; gap: var(--title-gap); opacity: 0;
+  transform: translateY(var(--offset,0));
+  margin-bottom: calc(-54px * var(--expand,0));
+}
+.story[data-pinned] .stage-title { opacity: 1 }
+.stage-title strong {
+  font: 650 calc(var(--title-size) + (var(--intro-title) - var(--title-size)) * var(--expand,0))/1.2 var(--sans);
+  letter-spacing: -.03em; text-wrap: balance;
+}
+.stage-title span {
+  font: calc(var(--goal-size) + (var(--intro-goal) - var(--goal-size)) * var(--expand,0))/1.45 var(--sans);
+  color: var(--body);
+}
+.steps {
+  list-style: none; padding: 14px 18px 17px; display: grid; border-radius: 12px;
+  background: linear-gradient(var(--blue),var(--blue)) left bottom / calc(var(--p,0) * 100%) 3px no-repeat,
+    linear-gradient(var(--tint),var(--tint)) left bottom / 100% 3px no-repeat var(--pale);
+}
+.step {
+  grid-area: 1 / 1; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 16px;
+  opacity: 0; transform: translateY(6px); transition: opacity .3s, transform .3s; pointer-events: none;
+}
 .step.on { opacity: 1; transform: none; pointer-events: auto }
-.step .step-n { color: var(--blue); text-align: center }
-.step p { padding: 16px 22px; border-radius: 14px; border: 1px solid var(--blue); background: var(--card); font: 500 17px/1.55 var(--sans); color: var(--ink); text-align: center; box-shadow: 0 8px 28px #1f50d614 }
-.device { height: var(--ph); width: var(--pw); padding: 7px; border-radius: 38px / 17px; background: #0b0c0f; box-shadow: inset 0 0 0 1.5px #5e636b, 0 24px 60px #10204a2e; position: relative }
-.device video { width: 100%; height: 100%; object-fit: cover; border-radius: 32px / 14px; background: #0b0e18 }
+.step .step-n { white-space: nowrap }
+.step p { border-left: 1px solid var(--grid); padding-left: 16px; font: 500 16px/1.45 var(--sans) }
+.stage-toolbar,.stage-actions { display: flex; align-items: center; justify-content: space-between; gap: 12px }
+.stage-actions button { gap: 7px; min-height: 42px; font-size: 14px; font-weight: 600; border-radius: 99px; white-space: nowrap }
+.play-story { color: var(--body); padding-inline: 12px }
+.play-story:hover { color: var(--blue); background: var(--pale) }
+.story-feedback { color: var(--card); background: var(--blue); padding-inline: 18px; box-shadow: 0 3px 8px #1f50d622 }
+.story-feedback:hover { background: color-mix(in srgb,var(--blue) 83%,var(--ink)) }
+@container (max-width: 740px) {
+  .stage-toolbar { flex-direction: column-reverse; gap: clamp(6px,calc(6svh - 34px),16px) }
+  .stage-actions { width: 100%; max-width: 380px }
+  .stage-actions button { min-height: 44px; font-size: 13px; gap: 5px }
+  .story-feedback { padding-inline: 14px }
+  .play-story { padding-inline: 6px }
+  .stage-toolbar .mode-picker { width: 100%; max-width: 380px }
+  .stage-toolbar .mode-picker > button { flex: 1; padding-inline: 4px }
+}
+@container (max-width: 500px) {
+  .step { grid-template-columns: 1fr; gap: 4px; align-content: center }
+  .step p { border: 0; padding: 0; font-size: 15px }
+  .steps { padding: 10px 14px 13px }
+}
+@container (max-width: 320px) {
+  .stage-actions { gap: 4px }
+  .stage-actions button { font-size: 12px }
+  .story-feedback { padding-inline: 12px }
+}
+.device { background: #0b0c0f; position: relative }
+.device :is(canvas,video) { width: 100%; height: 100%; object-fit: cover; border-radius: 32px / 14px; background: #0b0e18 }
 .zoom { position: absolute; inset: 7px; z-index: 1; border-radius: 32px / 14px; cursor: zoom-in; justify-content: end; align-items: start; padding: 14px; color: #fff }
 .zoom svg { padding: 8px; width: 34px; height: 34px; border-radius: 50%; background: #0009; opacity: 0; transition: opacity .2s }
 .device:hover .zoom svg,.zoom:focus-visible svg { opacity: 1 }
-.scrub { width: 70%; height: 3px; border-radius: 3px; background: var(--line); overflow: hidden }
-.scrub i { display: block; height: 100%; width: calc(var(--p,0) * 100%); background: var(--blue) }
 .story-screens { margin-top: 40px }
 .story-screens .section-label { border: 0; padding: 0; margin-bottom: 12px }
 .note { font-size: 13px; color: var(--muted); padding-top: 32px; border-top: 1px solid var(--line); text-align: center }
@@ -197,8 +236,12 @@ dialog::backdrop { background: #060d1be8; backdrop-filter: blur(8px) }
 .viewer-nav button { width: 40px; height: 40px; flex: none; border-radius: 50% }
 .viewer-nav button:hover { background: #ffffff22 }
 .viewer-nav select { flex: 1; min-width: 0; font-size: 15px; padding: 8px; background: #212b3f; border-radius: 8px; border: 1px solid #ffffff24 }
-.viewer video { aspect-ratio: 780/1800 }
-.viewer video,.viewer img { height: min(81dvh,calc(100dvh - 160px),184vw); width: auto; object-fit: contain; border-radius: 10px; background: #080e1c }
+:is(canvas,video)[data-story] { display: block; max-width: 100%; background-position: center; background-size: contain; background-repeat: no-repeat }
+.demo-controls { display: flex; align-items: center; gap: 12px; width: min(90%,420px) }
+.demo-controls button { width: 36px; height: 36px; border-radius: 50%; background: #ffffff20 }
+.demo-controls input { flex: 1; min-width: 0; accent-color: #92bbff }
+.viewer:has(.demo-controls) .media-row :is(canvas,video) { max-height: calc(100dvh - 300px) }
+.viewer :is(canvas,video,img) { height: min(81dvh,calc(100dvh - 160px),184vw); width: auto; object-fit: contain; border-radius: 10px; background: #080e1c }
 .frame-title { flex: 1; min-width: 0; display: grid; gap: 2px; padding-left: 4px; font-size: 15px; line-height: 1.35 }
 .frame-title span { color: #c7d3e9; font-size: 13px }
 .viewer small { color: #c7d3e9; text-align: center; padding: 0 12px }
@@ -213,21 +256,22 @@ dialog::backdrop { background: #060d1be8; backdrop-filter: blur(8px) }
   .chapter-bar select { position: absolute; inset: 0; opacity: 0; width: 100% }
   .chapter-bar i { position: absolute; left: 0; bottom: -1px; height: 2px; background: var(--blue); transition: width .3s }
   html { scroll-padding-top: calc(var(--header) + 64px) }
-  .stage { top: max(calc(var(--header) + 70px),calc((100svh - var(--ph) - 240px + var(--header) + 54px) / 2)) }
+  .stage { --stage-top: calc(var(--header) + 72px) }
+  /* Let the title slide under the chapter bar as the goal settles into place. */
+  .stage-title { --title-size: 15px; margin-bottom: calc(-20px * var(--expand,0)) }
+  .stage-title strong { position: absolute; bottom: calc(100% + var(--title-gap)); width: 100%; opacity: min(1,var(--expand,0) * 4) }
 }
-@media(max-width:900px) {
-  .bar { gap: 14px }
+@media(max-width:1050px) {
+  .bar { grid-template-columns: 1fr auto auto; gap: 14px }
   nav.site-nav a { padding: 0 12px }
   .locale .name { display: none }
   .locale .short { display: inline }
-  :root { --ph: min(calc(100svh - 400px),580px) }
 }
 @media(max-width:740px) {
-  :root { --ph: min(calc(100svh - 430px),520px); --header: 58px }
+  :root { --header: 58px }
   .wrap { width: 89% }
-  .bar { grid-template-columns: 1fr auto; gap: 8px }
-  .brand { font-size: 19px; gap: 8px }
-  .brand img { width: 32px; padding: 4px; border-radius: 9px }
+  .brand { font-size: 18px; gap: 7px }
+  .brand img { width: 30px; height: 30px; border-radius: 8px }
   .bar { grid-template-columns: 1fr auto auto; gap: 6px }
   .dock { font-size: 13px; padding: 3px }
   .dock .divider { display: none }
@@ -240,28 +284,35 @@ dialog::backdrop { background: #060d1be8; backdrop-filter: blur(8px) }
   /* Minimized: the dock takes the whole bar and shows the tabs inline */
   [data-mini] .dock { grid-area: 1 / 1 / 2 / -1; justify-self: center }
   [data-mini] nav.site-nav { display: flex; position: static; flex-direction: row; padding: 0; border: 0; background: none; box-shadow: none }
+  [data-mini] nav.site-nav .github { display: none }
   [data-mini] nav.site-nav a { height: 30px; padding: 0 11px; font-size: 13px; border-radius: 999px }
   [data-mini] .dock .divider { display: block; margin: 0 2px }
   .post-header { padding: 44px 0 30px; gap: 18px }
   .post-header .dek { font-size: 18px }
   .post-cover { margin-bottom: 40px; border-radius: 14px }
   .story { padding: 44px 0 40px }
-  .story-head { margin-bottom: 26px }
-  .goal { font-size: 17px }
-  .stage-title strong { font-size: 18px }
-  .stage-title span { font-size: 13px }
-  .stage { top: calc(var(--header) + 64px); gap: 12px }
-  .step p { padding: 12px 14px; font-size: 16px }
+  .story-head { margin-bottom: 8px }
+  .story { --intro-goal: 17px }
+  .stage-title { --goal-size: 15px }
+  .stage { --stage-top: calc(var(--header) + 68px); gap: clamp(8px,calc(8svh - 46px),22px) }
   .step .step-n { font-size: 11px }
   .device { padding: 4px; border-radius: 22px / 10px }
-  .device video,.zoom { border-radius: 19px / 8.5px }
+  .device :is(canvas,video),.zoom { border-radius: 19px / 8.5px }
   .zoom { inset: 4px }
   .thumbnails button { width: 100px }
   .thumbnails img { height: 128px }
   footer.wrap { margin-top: 56px; flex-direction: column; gap: 8px }
 }
+@media(max-width:410px) {
+  .brand { font-size: 16px; gap: 5px }
+  .locale { padding-inline: 7px }
+  .locale svg:last-of-type { display: none }
+}
+@media(max-width:359px) {
+  .brand { font-size: 15px }
+  .locale svg { display: none }
+}
 @media(max-width:380px) {
-  .locale svg:last-child { display: none }
   .btn { padding-inline: 14px; font-size: 14px }
 }
 @media(prefers-reduced-motion:reduce) {
@@ -280,17 +331,22 @@ dialog::backdrop { background: #060d1be8; backdrop-filter: blur(8px) }
 .media-row { width: 100%; display: flex; align-items: start; justify-content: center; gap: clamp(10px,2vw,32px) }
 .media-row figure { min-width: 0; display: grid; justify-items: center; gap: 8px }
 .media-row figcaption { display: flex; align-items: center; min-height: 28px; font: 550 13px/1.2 var(--sans); color: var(--muted) }
-.stage { gap: 12px; grid-template-columns: minmax(0,1fr) }
 .story-feed { min-width: 0; overflow-x: clip }
-.stage .media-row { --height: clamp(180px,calc(100svh - 406px),590px) }
-.stage [data-mode=compare] { --height: min(clamp(180px,calc(100svh - 406px),590px),calc(60vw - 215px)) }
-.device { height: var(--height); width: calc(var(--height) * .465); border-radius: 26px; padding: 5px; box-shadow: 0 10px 26px #10204a20 }
-.device[data-app=original] { width: calc(var(--height) * .445) }
-.device video { object-fit: contain; border-radius: 21px }
+.stage .media-row { container-type: size; --limit: 122cqw }
+.stage .media-row figure { grid-template-rows: 30px auto; align-items: center }
+.stage [data-mode=compare] { --limit: 65cqw }
+.stage [data-mode=compare]:not([data-device=iphone]) { --limit: 55cqw }
+.stage [data-mode=compare][data-android=foldable] { --limit: 46cqw }
+.stage [data-mode=iphones] { --limit: 82cqw }
+.stage [data-mode=android-pair] { --limit: 74cqw }
+.device {
+  --height: min(640px,var(--limit),100cqh - 38px);
+  height: var(--height); width: calc(var(--height) * .465);
+  border-radius: 26px; padding: 5px; box-shadow: 0 10px 26px #10204a20;
+}
+.device[data-app=original] { width: calc(var(--height) * .433 + 5px) }
+.device :is(canvas,video) { object-fit: contain; border-radius: 21px }
 .device .zoom { inset: 5px; border-radius: 21px }
-.stage-actions { display: flex; align-items: center; gap: 22px }
-.stage-actions button { gap: 7px; font-size: 14px; font-weight: 550; color: var(--blue); min-height: 26px }
-.stage-actions button:hover { text-decoration: underline }
 .device-picker b { font-weight: inherit }
 .stage .device-picker { width: 164px; justify-content: center; height: 30px }
 .compare-devices {
@@ -317,41 +373,53 @@ dialog::backdrop { background: #060d1be8; backdrop-filter: blur(8px) }
 .viewer[data-mode=compare] { width: min(95vw,1120px) }
 .viewer .media-row figure { grid-template-columns: minmax(0,1fr) }
 .viewer .media-row figcaption { color: #dbe4fc }
-.viewer .media-row :is(video,img) { height: min(71dvh,175vw); max-height: calc(100dvh - 240px); aspect-ratio: auto }
-.viewer[data-mode=compare] .media-row :is(video,img) { height: min(71dvh,62vw) }
-@media(max-width:1100px) {
-  .stage .media-row { --height: clamp(178px,calc(100svh - 456px),564px) }
-  .stage [data-mode=compare] { --height: min(clamp(178px,calc(100svh - 456px),564px),59vw) }
-}
+.viewer .media-row :is(canvas,video,img) { height: min(71dvh,175vw); max-height: calc(100dvh - 240px); aspect-ratio: auto }
+.viewer[data-mode=compare] .media-row :is(canvas,video,img) { height: min(71dvh,62vw) }
 @media(max-width:740px) {
   .mode-picker button { padding: 9px clamp(5px,calc(5vw - 10px),15px); font-size: clamp(12px,3.4vw,13px) }
-  .stage { gap: 10px }
   .stage :is([data-mode=compare],[data-mode=iphones],[data-mode=android-pair]) .device { padding: 3px; border-radius: 12px }
-  .stage :is([data-mode=compare],[data-mode=iphones],[data-mode=android-pair]) video { border-radius: 9px }
-  .stage .media-row { gap: 8px }
+  .stage :is([data-mode=compare],[data-mode=iphones],[data-mode=android-pair]) :is(canvas,video) { border-radius: 9px }
+  .stage .media-row { gap: 8px; align-items: start }
+  .stage .media-row[data-mode=compare] { padding-top: clamp(0px,calc(12svh - 84px),18px) }
   .media-row figcaption { font-size: 12px }
+}
+@media (max-height: 650px) {
+  .story-head { margin-bottom: 8px }
+  .stage { --stage-top: calc(var(--header) + 8px); gap: 8px; grid-template-rows: auto auto minmax(0,1fr) }
+  .stage-title { position: absolute; bottom: calc(100% + 8px); width: 100%; transform: none; margin: 0 }
+  .story[data-pinned] .stage-title { opacity: min(1,var(--expand,0) * 4) }
+  .steps { padding-block: 7px 10px }
+  .step p { font-size: 14px }
+}
+@media (max-width: 1100px) and (max-height: 650px) {
+  .stage { --stage-top: calc(var(--header) + 64px) }
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .stories-post .chapter-bar { top: 0 }
+  .chapter-bar label { height: 40px }
+  body:has(.stories-post) header.site { position: relative }
+  .stage { --stage-top: 48px }
+  .stage-toolbar { flex-direction: row; gap: 8px }
+  .stage-toolbar .mode-picker { width: auto }
+  .stage-toolbar .mode-picker > button { font-size: 12px; padding-inline: 6px }
+  .stage-actions { width: auto; gap: 4px }
+  .stage-actions button { font-size: 12px; padding-inline: 8px }
+  .stage-actions .play-story { font-size: 0; width: 38px; gap: 0 }
 }
 /* Match the two phones by height while keeping their native proportions. */
 .viewer:is([data-mode=iphones],[data-mode=android-pair]) { width: min(96vw,960px) }
-.viewer[data-mode=iphones] .media-row :is(video,img) { height: min(71dvh,79vw,800px) }
+.viewer[data-mode=iphones] .media-row :is(canvas,video,img) { height: min(71dvh,79vw,800px) }
 .thumbnails[data-mode=iphones] button { width: 176px }
 /* Reserve thumbnail space before lazy images load so switching pairs keeps the same scroll position. */
 .thumbnails[data-mode=iphones] img { height: auto; width: 40%; aspect-ratio: 1206/2622 }
 .thumbnails[data-mode=iphones] img:last-child { width: calc(60% - 2px); aspect-ratio: 1398/2034 }
-@media(max-width:1100px) {
-  .stage .media-row[data-mode=iphones] { --height: min(clamp(178px,calc(100svh - 456px),564px),76vw) }
-}
 
 /* The unfolded Android display is 1768 × 2208. Reserve room for both device pickers. */
-.viewer[data-mode=android-pair] .media-row :is(video,img) { height: min(71dvh,73vw,740px) }
+.viewer[data-mode=android-pair] .media-row :is(canvas,video,img) { height: min(71dvh,73vw,740px) }
 .viewer[data-mode=android][data-android=foldable] { width: min(96vw,780px) }
-.viewer[data-mode=android][data-android=foldable] .media-row :is(video,img) { height: min(71dvh,117vw,960px) }
-.viewer[data-mode=compare][data-android=foldable] .media-row :is(video,img) { height: min(71dvh,46vw,540px) }
+.viewer[data-mode=android][data-android=foldable] .media-row :is(canvas,video,img) { height: min(71dvh,117vw,960px) }
+.viewer[data-mode=compare][data-android=foldable] .media-row :is(canvas,video,img) { height: min(71dvh,46vw,540px) }
 .stage .device[data-device=foldable] { width: calc(var(--height) * .801 + 2px) }
-.stage { container-type: inline-size }
-.stage .media-row[data-mode=android-pair] { --height: min(clamp(178px,calc(100svh - 456px),564px),74cqw) }
-.stage .media-row[data-mode=android][data-android=foldable] { --height: min(clamp(178px,calc(100svh - 456px),564px),122cqw) }
-.stage .media-row[data-mode=compare][data-android=foldable] { --height: min(clamp(178px,calc(100svh - 456px),564px),46cqw) }
 .thumbnails[data-mode=android-pair] button { width: 196px }
 .thumbnails[data-mode=android-pair] img { height: auto; aspect-ratio: 1080/2400; width: 36% }
 .thumbnails[data-mode=android-pair] img:last-child { width: calc(64% - 2px); aspect-ratio: 1768/2208 }
@@ -369,14 +437,10 @@ dialog::backdrop { background: #060d1be8; backdrop-filter: blur(8px) }
 .device-picker:focus-within { outline: 2px solid currentColor; outline-offset: 2px }
 .viewer .device-picker { color: #edf3ff; background: #26395c; border-color: #51688e }
 .viewer[data-mode=ios]:not([data-device=iphone]) { width: min(96vw,720px) }
-.viewer[data-mode=ios]:not([data-device=iphone]) .media-row :is(video,img) { max-height: min(136vw,calc(100dvh - 240px)) }
-.viewer[data-mode=compare][data-android=phone]:not([data-device=iphone]) .media-row :is(video,img) { height: min(71dvh,55vw,650px) }
+.viewer[data-mode=ios]:not([data-device=iphone]) .media-row :is(canvas,video,img) { max-height: min(136vw,calc(100dvh - 240px)) }
+.viewer[data-mode=compare][data-android=phone]:not([data-device=iphone]) .media-row :is(canvas,video,img) { height: min(71dvh,55vw,650px) }
 .stage .device[data-app=ios]:not([data-device=iphone]) { width: calc(var(--height) * .69) }
-.stage .media-row[data-mode=compare][data-android=phone]:not([data-device=iphone]) { --height: min(clamp(180px,calc(100svh - 420px),550px),calc(54vw - 220px)) }
 .thumbnails[data-mode=compare][data-android=phone]:not([data-device=iphone]) img:last-child { object-fit: contain }
-@media(max-width:1100px) {
-  .stage .media-row[data-mode=compare][data-android=phone]:not([data-device=iphone]) { --height: min(clamp(178px,calc(100svh - 470px),564px),53vw) }
-}
 @media(max-width:900px) {
   [data-mode=compare] .device-picker { padding: 5px 4px; gap: 1px }
   [data-mode=compare] .device-picker > span { display: none }
@@ -398,12 +462,6 @@ dialog::backdrop { background: #060d1be8; backdrop-filter: blur(8px) }
 }
 
 /* Story feedback */
-.story-tools { display: flex; align-items: center; gap: 14px }
-.story-tools button {
-  gap: 6px; padding: 7px 12px; background: var(--pale); color: var(--blue);
-  border: 1px solid var(--grid); border-radius: 99px; font-size: 13px; font-weight: 550;
-}
-.story-tools button:hover { border-color: var(--blue) }
 .feedback {
   width: min(600px,94vw); max-height: 94dvh; border-radius: 22px; background: var(--card);
   color: var(--ink); padding: clamp(18px,4vw,30px); box-shadow: 0 24px 90px #070d1840;
@@ -432,7 +490,10 @@ dialog::backdrop { background: #060d1be8; backdrop-filter: blur(8px) }
 .feedback-strip button span { display: flex; gap: 3px }
 .feedback-strip img { width: auto; height: clamp(85px,14dvh,122px); border-radius: 5px }
 .feedback-strip svg { position: absolute; top: 4px; right: 4px; background: var(--blue); color: var(--card); padding: 3px; border-radius: 50% }
-.feedback-actions { justify-content: end }
+.feedback-account > div { display: flex; gap: 12px; align-items: center; margin-bottom: 4px }
+.feedback-account strong { overflow-wrap: anywhere }
+.feedback-account button { flex: none; font-size: 13px; color: var(--blue) }
+.feedback-actions { justify-content: end; flex-wrap: wrap }
 .feedback button:disabled { cursor: default; opacity: .45 }
 .feedback-status, .feedback-success {
   display: grid; justify-items: center; align-content: center; gap: 16px; text-align: center; padding: 24px;
@@ -444,4 +505,50 @@ dialog::backdrop { background: #060d1be8; backdrop-filter: blur(8px) }
   .feedback .btn { padding-inline: 14px; font-size: 14px }
   .feedback-actions { gap: 6px }
   .feedback-strip img { height: 98px }
+}
+
+/* Live MotionSwift scenes */
+.story-intro, .home-post { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); align-items: center; column-gap: 5% }
+.story-intro { padding-block: clamp(20px, 2.6vw, 40px) }
+.comparison-heading { display: grid; justify-items: start; gap: 18px }
+.home-post { width: min(1200px,90%); padding-top: clamp(40px, 6vw, 90px); margin: auto; row-gap: 68px }
+.home-post .prose { grid-column: 1 / -1; width: min(700px,100%) }
+.home-post .post-header { width: 100%; text-align: left; justify-items: start; padding: 0; gap: 16px }
+.home-post .actions { justify-content: start }
+.home-post .post-header h1, .story-intro h1 { font-size: clamp(34px, 3.65vw, 52px); line-height: 1.13; letter-spacing: -.04em }
+.story-intro h1:lang(zh) { white-space: pre-line; font-size: clamp(28px,3.6vw,48px) }
+.story-intro h1:lang(zh), .home-post h1:lang(zh) { line-height: 1.27; letter-spacing: -.02em }
+.home-post .post-header .dek { font-size: clamp(17px, 1.45vw, 20px) }
+.story-motion,.campus-film { position: relative; overflow: hidden; border-radius: 19px; isolation: isolate; background: var(--pale) }
+.story-motion { aspect-ratio: 960/520 }
+.story-motion button,.film-toggle span { display: grid; place-items: center; width: 40px; height: 40px; background: #10243dda; color: white; border-radius: 50% }
+.story-motion button { position: absolute; right: 10px; bottom: 10px; width: 34px; height: 34px }
+.story-motion button:hover,.film-toggle:hover span { background: #10243d }
+.story-motion canvas,.film-picture canvas { display: block; width: 100%; height: 100%; background: center / cover no-repeat }
+.story-motion canvas { background-size: contain }
+.still-pair { display: flex; height: 100%; justify-content: space-around; padding-top: 12px }
+.still-pair img { height: 100%; object-fit: contain }
+.campus-film { background: #102e52; color: white; box-shadow: 0 14px 38px #122a5417 }
+.film-picture { aspect-ratio: 16/9; position: relative; container-type: inline-size }
+.film-toggle { position: absolute; inset: 0; width: 100%; height: 100% }
+.film-toggle:focus-visible { outline: 3px solid white; outline-offset: -4px }
+.film-toggle span { width: clamp(46px,10cqw,68px); height: auto; aspect-ratio: 1; box-shadow: 0 0 0 1px #ffffff87 }
+.film-caption { position: absolute; inset: auto 4% 6%; text-align: center; font: 550 clamp(14px, 3.3cqw, 26px)/1.5 var(--sans); pointer-events: none; text-wrap: balance }
+.film-caption span { padding: .12em .36em; background: #050c19dc; border-radius: .25em; box-decoration-break: clone; -webkit-box-decoration-break: clone }
+.film-controls { display: flex; align-items: center; padding: 2px 8px; gap: 2px; font: 12px var(--mono) }
+.film-controls input { width: 0; flex: 1; margin-inline: 8px; accent-color: #ffbc55; cursor: pointer; height: 36px }
+.film-controls button { width: 40px; height: 40px; border-radius: 10px }
+.film-controls button:hover { background: #ffffff20 }
+.film-controls button[aria-pressed=true] { color: #ffcf75 }
+@media (max-width: 880px) {
+  .home-post,.story-intro { grid-template-columns: minmax(0,1fr); gap: 28px; max-width: 660px }
+  .home-post .post-header { justify-items: center; text-align: center; gap: 13px }
+  .home-post .actions { justify-content: center; gap: 8px }
+  .home-post .btn { padding-inline: 15px; font-size: 14px }
+  .story-intro { gap: 18px }
+  .comparison-heading { justify-items: center; gap: 8px }
+  .story-intro h1 { text-align: center; font-size: clamp(27px,5vw,38px) }
+  .story-intro h1:lang(zh) { font-size: clamp(24px,7vw,36px) }
+  .story-motion,.campus-film { border-radius: 14px }
+  .story-motion button { width: 32px; height: 32px; right: 4px; bottom: 4px }
 }

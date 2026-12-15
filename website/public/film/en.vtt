@@ -1,35 +1,40 @@
 WEBVTT
 
-00:00:00.560 --> 00:00:04.659
+00:00:00.500 --> 00:00:03.810
 Years after graduating, I still go back to HKUST
 
-00:00:04.689 --> 00:00:08.056
+00:00:03.840 --> 00:00:08.370
 for a Starbucks coffee and a quiet corner in the library.
 
-00:00:08.086 --> 00:00:10.304
+00:00:08.400 --> 00:00:11.580
 But every time I open the alumni app,
 
-00:00:10.334 --> 00:00:12.819
+00:00:11.610 --> 00:00:14.570
 I’m a first-year student all over again.
 
-00:00:12.849 --> 00:00:16.772
+00:00:14.600 --> 00:00:18.700
 The layout barely changed. It still feels cramped on my iPhone.
 
-00:00:16.802 --> 00:00:19.471
+00:00:18.730 --> 00:00:21.540
 What happens when I unfold a bigger screen?
 
-00:00:19.501 --> 00:00:23.644
+00:00:21.570 --> 00:00:26.100
 With AI to help me, I decided to try rebuilding it myself.
 
-00:00:23.674 --> 00:00:26.027
+00:00:26.130 --> 00:00:28.350
 I took the same flows from React Native
 
-00:00:26.057 --> 00:00:29.128
-and tried them in Swift UI and Jetpack Compose.
+00:00:28.380 --> 00:00:32.670
+and tried them in SwiftUI and Jetpack Compose.
 
-00:00:29.158 --> 00:00:31.646
-I started with the first thing I need at the gate.
+00:00:32.700 --> 00:00:36.170
+Next time, I want to walk up to the gate, coffee in hand,
 
-00:00:31.676 --> 00:00:33.002
-My alumni card.
+00:00:36.200 --> 00:00:38.960
+and pull up my alumni card with one tap.
 
+00:00:38.990 --> 00:00:42.290
+Then I can worry about the important thing.
+
+00:00:42.320 --> 00:00:44.720
+Is my old window seat in the library still free?

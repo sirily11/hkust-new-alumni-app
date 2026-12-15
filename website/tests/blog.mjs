@@ -12,6 +12,21 @@ test("post, story scroll, media and responsive layouts", async t => {
   const page = await browser.newPage({ baseURL })
   page.setDefaultTimeout(5000)
   const errors = []
+  async function playingVideo(container, id) {
+    await page.waitForFunction(([container, id]) => {
+      const video = document.querySelector(container + " video[data-device=original]")
+      return video?.currentSrc.endsWith("/media/story" + id + ".mp4") &&
+        video.readyState >= 2 && !video.paused && video.currentTime > .1
+    }, [container, id])
+  }
+  async function synced(container, devices) {
+    await page.waitForFunction(([container, devices]) => {
+      const canvases = [...document.querySelectorAll(container + " canvas[data-story]")]
+      return canvases.length === devices.length && canvases.every((c, i) =>
+        c.dataset.device === devices[i] && c.dataset.ready === "true" &&
+        +c.dataset.frame > 0 && c.dataset.frame === canvases[0].dataset.frame)
+    }, [container, devices])
+  }
   page.on("pageerror", e => errors.push(e.message))
   page.on("response", response => { if (response.status() >= 400) errors.push(response.url()) })
   async function capture(name, width, height, fullPage = false) {
@@ -33,7 +48,7 @@ test("post, story scroll, media and responsive layouts", async t => {
   async function checkPost(lang, heading) {
     const article = page.locator("main article")
     assert.equal(await article.locator(".prose h2").first().textContent(), heading)
-    assert.equal(await page.title(), await article.locator("h1").textContent() + " · Alumni Lab")
+    assert.equal(await page.title(), await article.locator("h1").textContent() + " · Alumni Rethink")
     assert.equal(await page.locator('meta[name="description"]').getAttribute("content"), await article.locator(".dek").textContent())
     for (const path of ["migration", "stories", "stories#ecard"]) {
       assert.equal(await article.locator(`.prose a[href="/${lang}/${path}"]`).count(), 1)
@@ -60,14 +75,17 @@ test("post, story scroll, media and responsive layouts", async t => {
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.getByRole("button", { name: "Watch demo" }).click()
   const selector = page.locator("dialog[open] .viewer-nav select")
-  await page.waitForFunction(() => document.querySelector("dialog[open] video")?.currentTime > .15)
+  await playingVideo("dialog[open]", 5)
+  await page.waitForFunction(() => document.querySelector("dialog[open] video").currentTime > 2)
+  await capture("original-demo-desktop", 1280, 900)
+  await capture("original-demo-mobile", 390, 844)
+  await page.setViewportSize({ width: 1280, height: 900 })
   assert.equal(await selector.locator("option").count(), 20)
   for (let i = 0; i < 20; i++) {
     await selector.selectOption(String(i))
-    await page.waitForFunction(id => {
-      const v = document.querySelector("dialog[open] video")
-      return v.src.endsWith("story" + id + ".mp4") && v.currentTime > 0
-    }, i + 1)
+    await playingVideo("dialog[open]", i + 1)
+    const title = (await selector.locator("option:checked").innerText()).replace(/^\d+\. /, "")
+    assert.ok((await page.locator("dialog[open] video").getAttribute("aria-label")).startsWith(title))
   }
   const viewer = page.locator("dialog[open]")
   const device = viewer.getByRole("combobox", { name: "iOS device" })
@@ -80,26 +98,37 @@ test("post, story scroll, media and responsive layouts", async t => {
     assert.equal(await menu.getAttribute("aria-expanded"), "false")
     assert.equal(await menu.getAttribute("aria-pressed"), "true")
   }
-  await comparePhones(viewer, "Compare Android devices")
+  const slider = viewer.getByRole("slider")
+  const end = Number(await slider.getAttribute("max"))
+  await slider.fill(String(end - 6))
+  await viewer.getByRole("button", { name: "Play", exact: true }).click()
   await page.waitForFunction(() => {
-    const [phone, fold] = document.querySelectorAll("dialog[open] video")
-    return phone.src.endsWith("/kotlin/story20.mp4") && fold.src.endsWith("/kotlin/foldable/story20.mp4")
-      && phone.currentTime > .15 && fold.currentTime > .15 && Math.abs(phone.currentTime - fold.currentTime) < .2
+    const input = document.querySelector("dialog[open] input")
+    return input.value === input.max && document.querySelector("dialog[open] video").paused
   })
-  await comparePhones(viewer)
-  await page.waitForFunction(() => {
-    const [phone, duo] = document.querySelectorAll("dialog[open] video")
-    return phone.src.endsWith("/swift/story20.mp4") && duo.src.endsWith("/swift/iphone-duo/story20.mp4")
-      && phone.currentTime > .15 && duo.currentTime > .15 && Math.abs(phone.currentTime - duo.currentTime) < .2
-  })
-  await viewer.locator("video").first().evaluate(video => video.pause())
-  await page.waitForFunction(() => [...document.querySelectorAll("dialog[open] video")].every(v => v.paused))
-  await viewer.getByRole("button", { name: "iOS", exact: true }).click()
-  await device.selectOption("iphone-duo")
+  await viewer.getByRole("button", { name: "Play", exact: true }).click()
+  await playingVideo("dialog[open]", 20)
+  await viewer.getByRole("button", { name: "Side by side" }).click()
+  await playingVideo("dialog[open]", 20)
+  await viewer.getByRole("slider").fill("120")
   await page.waitForFunction(() => {
     const video = document.querySelector("dialog[open] video")
-    return video.src.endsWith("/swift/iphone-duo/story20.mp4") && video.currentTime > 0
+    const max = Number(document.querySelector("dialog[open] input").max)
+    return video.paused && !video.seeking && Math.abs(video.currentTime / video.duration - 120 / max) < .01 &&
+      [...document.querySelectorAll("dialog[open] canvas")].every(c => c.dataset.frame === "120")
   })
+  await viewer.getByRole("button", { name: "Play", exact: true }).click()
+  await comparePhones(viewer, "Compare Android devices")
+  await synced("dialog[open]", ["phone", "foldable"])
+  await comparePhones(viewer)
+  await synced("dialog[open]", ["iphone", "iphone-duo"])
+  await viewer.getByRole("button", { name: "Pause" }).click()
+  await viewer.getByRole("slider").fill("120")
+  await page.waitForFunction(() => [...document.querySelectorAll("dialog[open] canvas")].every(c => c.dataset.frame === "120"))
+  await viewer.getByRole("button", { name: "iOS", exact: true }).click()
+  await device.selectOption("iphone-duo")
+  await synced("dialog[open]", ["iphone-duo"])
+  assert.equal(await viewer.locator("canvas").getAttribute("data-frame"), "120")
   await page.keyboard.press("Escape")
   await page.getByRole("button", { name: "Screenshots" }).click()
   assert.equal(await selector.locator("option").count(), 47)
@@ -165,7 +194,7 @@ test("post, story scroll, media and responsive layouts", async t => {
   assert.equal(old.headers().location, "/en/stories#events")
 
   // All stories on one page, scrubbed by scroll
-  await page.locator("nav.site-nav a", { hasText: "User stories" }).click()
+  await page.locator("nav.site-nav a", { hasText: "Comparison" }).click()
   await page.waitForURL("**/en/stories")
   assert.equal(await page.locator(".story").count(), 20)
   assert.equal(await page.locator(".story-nav a").count(), 20)
@@ -174,12 +203,22 @@ test("post, story scroll, media and responsive layouts", async t => {
   await page.waitForFunction(() => document.querySelector(".story-nav a[aria-current]")?.getAttribute("href") === "#events")
   const body = await page.locator("#events .story-body").evaluate(el => el.getBoundingClientRect().top + scrollY)
   const states = []
+  const images = []
   for (const offset of [0, 600, 1200]) {
     await page.evaluate(y => scrollTo({ top: y, behavior: "instant" }), body - 120 + offset)
-    await page.waitForFunction(() => document.querySelector("#events video").readyState >= 2)
+    await page.waitForFunction(() => document.querySelector("#events canvas")?.dataset.ready === "true")
     await page.waitForTimeout(700)
     states.push(await storyState("events"))
+    images.push(await page.locator("#events [data-story]").evaluateAll(displays =>
+      displays.map(display => {
+        if (display instanceof HTMLCanvasElement) return display.toDataURL("image/jpeg", .3)
+        const canvas = document.createElement("canvas")
+        canvas.getContext("2d").drawImage(display, 0, 0, canvas.width, canvas.height)
+        return canvas.toDataURL("image/jpeg", .3)
+      })))
   }
+  assert.equal(images[0].length, 3)
+  for (let i = 0; i < 3; i++) assert.ok(images[0][i] !== images[2][i], "Frozen comparison " + i)
   assert.ok(states[0].time < states[1].time && states[1].time < states[2].time, JSON.stringify(states))
   assert.ok(states[0].step < states[2].step, JSON.stringify(states))
   // The story title has moved into the pinned stage above the step.
@@ -202,7 +241,7 @@ test("post, story scroll, media and responsive layouts", async t => {
     const stage = story.querySelector(".stage")
     return Number(story.style.getPropertyValue("--p")) === 1
       && Math.abs(stage.getBoundingClientRect().top - parseFloat(getComputedStyle(stage).top)) < 1
-      && [...stage.querySelectorAll("video")].every(v => v.duration - v.currentTime < .1)
+      && [...stage.querySelectorAll("canvas")].every(c => c.dataset.frame === "359")
   })
 
   await page.locator("#events .thumbnails button").first().click()
@@ -229,54 +268,51 @@ test("post, story scroll, media and responsive layouts", async t => {
   assert.equal(await stage.getByLabel("iOS device").inputValue(), "iphone-duo")
   await stage.getByLabel("Android device").selectOption("foldable")
   assert.equal(await stage.getByLabel("iOS device").inputValue(), "iphone-duo")
-  await page.waitForFunction(() => document.querySelector("#events [data-device=foldable] video")?.readyState >= 2)
+  await page.waitForFunction(() => document.querySelector("#events canvas[data-device=foldable][data-ready=true]"))
   await stage.getByRole("button", { name: "Pixel 6 and Foldable side by side" }).click()
-  await page.waitForFunction(() => {
-    const [phone, fold] = document.querySelectorAll("#events .stage video")
-    return phone.currentTime > 0 && Math.abs(phone.currentTime - fold.currentTime) < .1
-  })
+  await synced("#events", ["phone", "foldable"])
   const androidThumb = page.locator("#events .thumbnails button").first()
   assert.deepEqual(await androidThumb.locator("img").evaluateAll(images => images.map(img => img.getAttribute("src"))), androidPair)
   await capture("android-pair-story", 1280, 900)
-  await stage.getByRole("button", { name: "Feedback" }).click()
+  await stage.getByRole("button", { name: /feedback/i }).click()
   assert.equal(await viewer.locator("select option:checked").innerText(), "Compare Android devices")
   await page.keyboard.press("Escape")
   await androidThumb.click()
   assert.deepEqual(await viewer.locator("img").evaluateAll(images => images.map(img => img.getAttribute("src"))), androidPair)
   await page.keyboard.press("Escape")
   await comparePhones(stage)
-  await page.waitForFunction(() => {
-    const [phone, duo] = document.querySelectorAll("#events .stage video")
-    return phone.currentTime > 0 && Math.abs(phone.currentTime - duo.currentTime) < .1
-  })
+  await synced("#events", ["iphone", "iphone-duo"])
   const thumb = page.locator("#events .thumbnails button").first()
   assert.deepEqual(await thumb.locator("img").evaluateAll(images => images.map(img => img.getAttribute("src"))), pair)
   await capture("iphones-story", 1280, 900)
   await stage.getByRole("button", { name: "Play together" }).click()
-  await page.waitForFunction(() => [...document.querySelectorAll("#events .stage video")].every(v => !v.paused && v.currentTime > .15))
+  await stage.getByRole("button", { name: "Pause", exact: true }).waitFor()
+  await page.waitForFunction(() => [...document.querySelectorAll("#events .stage canvas")].every(c => +c.dataset.frame > 4 && +c.dataset.frame < 350))
+  await stage.locator(".play-story").click()
   await thumb.click()
   assert.equal(await viewer.getByRole("button", { name: "More comparisons" }).getAttribute("aria-pressed"), "true")
   await page.keyboard.press("Escape")
   for (const mode of ["Original", "Android", "iOS", "Side by side"]) {
     await stage.getByRole("button", { name: mode, exact: true }).click()
     const count = mode === "Side by side" ? 3 : 1
-    assert.equal(await stage.locator("video").count(), count)
-    await page.waitForFunction(() => [...document.querySelectorAll("#events .stage video")].every(v => v.readyState >= 2))
+    assert.equal(await stage.locator("[data-story]").count(), count)
+    assert.equal(await stage.locator("video").count(), mode === "Original" || count === 3 ? 1 : 0)
+    await page.waitForFunction(() => [...document.querySelectorAll("#events .stage canvas")].every(c => c.dataset.ready === "true"))
     if (count === 1) assert.equal(await stage.locator(".device").getAttribute("data-app"), mode.toLowerCase())
   }
   const stageDevice = stage.getByLabel("iOS device")
   for (const model of ["ipad", "iphone-duo"]) {
     await stageDevice.selectOption(model)
-    await page.waitForFunction(model => {
-      const v = document.querySelector("#events [data-app=ios] video")
-      return v.src.endsWith("/swift/" + model + "/story6.mp4") && v.readyState >= 2
-    }, model)
+    await stage.locator("canvas[data-device=" + model + "][data-ready=true]").waitFor()
     assert.equal(await thumb.locator("img").last().getAttribute("src"),
       "/media/swift/" + model + "/screen6.png")
     await capture("events-" + model, 1280, 900)
   }
   await stage.locator(".play-story").click()
-  await page.waitForFunction(() => [...document.querySelectorAll("#events .stage video")].every(v => !v.paused && v.currentTime > .15))
+  await stage.getByRole("button", { name: "Pause", exact: true }).waitFor()
+  await page.waitForFunction(() => [...document.querySelectorAll("#events .stage canvas")].every(c => +c.dataset.frame > 4 && +c.dataset.frame < 350))
+
+  await playingVideo("#events", 6)
 
   // Mobile: chapter bar jumps between stories
   await page.setViewportSize({ width: 390, height: 844 })
@@ -287,18 +323,18 @@ test("post, story scroll, media and responsive layouts", async t => {
     return top > 0 && top < 160
   })
   await page.evaluate(() => scrollBy({ top: 500, behavior: "instant" }))
-  await page.waitForFunction(() => document.querySelector("#ecard video").currentTime > 0)
+  await page.waitForFunction(() => Number(document.querySelector("#ecard canvas").dataset.frame) > 0)
   assert.equal(await page.locator(".chapter-bar strong").textContent(), "Using the Alumni eCard")
   assert.equal(await page.locator("#ecard .stage").getByLabel("iOS device").inputValue(), "iphone-duo")
   await capture("mobile-stories", 390, 844)
   const mobileStage = page.locator("#ecard .stage")
   assert.equal(await mobileStage.getByLabel("Android device").inputValue(), "foldable")
   await comparePhones(mobileStage, "Compare Android devices")
-  await page.waitForFunction(() => [...document.querySelectorAll("#ecard .stage video")].every(v => v.currentTime > 0 && !v.seeking))
+  await synced("#ecard", ["phone", "foldable"])
   await capture("android-pair-story-mobile", 390, 844)
   assert.ok(await mobileStage.evaluate(el => el.scrollWidth <= el.clientWidth))
   await comparePhones(mobileStage)
-  await page.waitForFunction(() => [...document.querySelectorAll("#ecard .stage video")].every(v => v.currentTime > 0 && !v.seeking))
+  await synced("#ecard", ["iphone", "iphone-duo"])
   await capture("iphones-story-mobile", 390, 844)
   assert.ok(await mobileStage.evaluate(el => el.scrollWidth <= el.clientWidth))
   await mobileStage.getByRole("button", { name: /iPhone Duo/ }).click()
@@ -308,7 +344,7 @@ test("post, story scroll, media and responsive layouts", async t => {
   await page.locator(".locale select").selectOption("zh-HK")
   await page.waitForURL("**/zh-HK/stories#ecard")
   assert.equal(await page.locator('.stage .mode-picker button:enabled', { hasText: "Android" }).count(), 20)
-  assert.equal(await page.locator("#onboarding [data-app=android] video").getAttribute("data-src"), "/media/kotlin/story1.mp4")
+  assert.equal(await page.locator(".stage video[data-device=original]").count(), 20)
   assert.equal(await page.locator("#events h2").textContent(), "活動報名")
   assert.equal(await page.locator("#events .stage").getByLabel("iOS 裝置").inputValue(), "iphone")
   assert.equal(await page.locator("#events .stage").getByRole("button", { name: "更多比較" }).count(), 1)

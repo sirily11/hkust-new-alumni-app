@@ -1,7 +1,9 @@
-import { apps, models, media, previews, appName } from "../../../lib/comparison.ts"
-import { screenTitles, stories } from "../../../lib/stories.ts"
+import { languages, type Lang } from "../../../lib/locale.ts"
+import { apps, models } from "../../../lib/comparison.ts"
+import { stories } from "../../../lib/stories.ts"
+import { config, cookie, publicSite, readCookie, sameOrigin } from "../../../lib/feedback-auth.ts"
+import { feedbackIssue, repository } from "../../../lib/feedback-issue.ts"
 
-const repository = "sirily11/hkust-new-alumni-app"
 const recent = new Map<string, number[]>()
 
 // Best-effort burst protection per server instance. Limit shared deployments at the edge too.
@@ -22,9 +24,7 @@ function error(status: number) {
 }
 
 export async function POST(request: Request) {
-  const origin = request.headers.get("origin")
-  if (!origin || !URL.canParse(origin) || new URL(origin).host !== request.headers.get("host") ||
-      request.headers.get("sec-fetch-site") === "cross-site") return error(403)
+  if (!sameOrigin(request)) return error(403)
   if (request.headers.get("content-type")?.split(";")[0] !== "application/json") return error(415)
   if (Number(request.headers.get("content-length")) > 20000) return error(413)
 
@@ -36,41 +36,28 @@ export async function POST(request: Request) {
       !Array.isArray(screens) || !screens.length || screens.length > story.screens.length ||
       !screens.every(id => story.screens.includes(id)) || new Set(screens).size !== screens.length ||
       typeof feedback !== "string" || !feedback.trim() || feedback.length > 3000 ||
-      (lang !== "en" && lang !== "zh-HK")) return error(400)
+      typeof lang !== "string" || !Object.hasOwn(languages, lang)) return error(400)
 
-  const token = process.env.GITHUB_TOKEN
-  const site = process.env.FEEDBACK_SITE_URL || (process.env.VERCEL_PROJECT_PRODUCTION_URL && "https://" + process.env.VERCEL_PROJECT_PRODUCTION_URL)
-  if (!token || !site || !URL.canParse(site) || new URL(site).protocol !== "https:") return error(503)
+  const app = config(request)
+  if (!app) return error(503)
+  if (request.headers.get("origin") !== app.origin) return error(403)
+  const session = readCookie(request, app, "session")
+  if (!session || session.login !== data.login) return error(401)
   if (limited(request)) return error(429)
 
-  const base = new URL(site).origin
-  const platforms = previews(mode, selected).map(({ app, device }) => ({
-    name: appName("en", app, device), device,
-  }))
-  const names = platforms.map(p => p.name).join(", ")
-  const title = "US-" + String(story.id).padStart(2, "0") + " · " + story.title[0]
-  const images = screens.map(id => {
-    const heading = "### " + id + " · " + screenTitles[id - 1][0]
-    return [heading, ...platforms.map(({ device, name }) => {
-      const src = base + media(device, "screen" + id + ".png")
-      return name + '\n\n<img src="' + src + '" alt="' + name + ' screenshot ' + id + '" width="300" />'
-    })].join("\n\n")
-  })
-  // Indent every line as literal text so a visitor cannot post Markdown or mentions as the bot.
-  const comment = feedback.trim().split(/\r\n?|\n/).map(line => "    " + line).join("\n")
-  const body = [
-    "[" + title + "](" + base + "/" + lang + "/stories#" + story.slug + ")",
-    "**Platform** " + names, "## Feedback", comment, "## Screenshots", ...images,
-  ].join("\n\n")
-
+  const issue = feedbackIssue(publicSite(), story, lang as Lang, mode, selected, screens, feedback)
   try {
     const response = await fetch("https://api.github.com/repos/" + repository + "/issues", {
       method: "POST",
-      headers: { Authorization: "Bearer " + token, Accept: "application/vnd.github+json", "Content-Type": "application/json" },
-      body: JSON.stringify({ title: "[" + names + "] " + title, body }),
+      headers: { Authorization: "Bearer " + session.token, Accept: "application/vnd.github+json", "Content-Type": "application/json" },
+      body: JSON.stringify(issue),
       signal: AbortSignal.timeout(12000),
       redirect: "error",
     })
+    if (response.status === 401) {
+      return Response.json({ error: true }, { status: 401, headers: { "Set-Cookie": cookie(app, "session", null) } })
+    }
+    if (response.status === 403 || response.status === 404) return error(403)
     if (response.status !== 201) return error(response.status === 429 ? 429 : 502)
     const { number } = await response.json()
     if (!Number.isSafeInteger(number) || number <= 0) return error(502)

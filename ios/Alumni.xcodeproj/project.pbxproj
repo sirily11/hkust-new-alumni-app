@@ -110,6 +110,7 @@
 		B47AF62C9DAFF64EA5BF36F0 /* ListBookingsResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40C42B5BB35B37EA811596EB /* ListBookingsResponse.swift */; };
 		B63451BE7A8BA583DC1DDB45 /* ListSubscriptionsData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 549B8BB43DAE6B8088D2E2D3 /* ListSubscriptionsData.swift */; };
 		B7173D2965C4BFBD237337EF /* APIs.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8B11E2EA5E4E9B78DF9DB6B /* APIs.swift */; };
+		B8164EF3DE478497E7FFE222 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 90D2FA017A597C988C078BD0 /* Assets.xcassets */; };
 		B91CC5EC4BACEF3AA2D6813F /* GetAssetData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9B6045C1C2CB81AC32EDEC2D /* GetAssetData.swift */; };
 		BA0F96C1C7EFB4D9DEDAA46C /* Redemption.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E9531E17CFB352C009D280A /* Redemption.swift */; };
 		BA166D219DF3BA5207E49092 /* ListCountriesResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88B4E3EFF8B7F0868F28E99D /* ListCountriesResponse.swift */; };
@@ -237,6 +238,7 @@
 		8B7CA9365B57DB06C89E165C /* RetryPaymentResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RetryPaymentResponse.swift; sourceTree = "<group>"; };
 		8C1567407CC039BF141A19B7 /* SynchronizedDictionary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SynchronizedDictionary.swift; sourceTree = "<group>"; };
 		90336868B6042AB3B4620827 /* GetSubscriptionResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetSubscriptionResponse.swift; sourceTree = "<group>"; };
+		90D2FA017A597C988C078BD0 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		91BA6604867E4E0B05CC0A9B /* ListPopupsData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListPopupsData.swift; sourceTree = "<group>"; };
 		93ACE1A4A2E6265DA3EB8817 /* GetEventData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetEventData.swift; sourceTree = "<group>"; };
 		96656654682CFD00C50B4B0E /* GetTransactionData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetTransactionData.swift; sourceTree = "<group>"; };
@@ -503,6 +505,7 @@
 			isa = PBXGroup;
 			children = (
 				0847B0D38A12386613BA7B7C /* AlumniApp.swift */,
+				90D2FA017A597C988C078BD0 /* Assets.xcassets */,
 				3526600A67B317489913F247 /* Screens.swift */,
 			);
 			path = Alumni;
@@ -569,6 +572,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				B8164EF3DE478497E7FFE222 /* Assets.xcassets in Resources */,
 				9FA3BEB652AC79BB57A961C3 /* assets in Resources */,
 				3C0F798B606E07E348F590E1 /* screens.json in Resources */,
 			);
@@ -733,6 +737,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Alumni Rethink";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -752,6 +757,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Alumni Rethink";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				LD_RUNPATH_SEARCH_PATHS = (
