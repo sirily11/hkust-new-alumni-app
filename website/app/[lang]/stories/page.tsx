@@ -10,9 +10,9 @@ import { storiesTitle } from "@/lib/posts"
 export async function generateMetadata({ params }: PageProps) {
   const { lang } = await routeParams(params)
   return pageMetadata(lang, "/stories", labels(lang).stories, translate(lang)(
-    "Compare 20 tasks in the original HKUST Alumni app and the redesigned iOS and Android versions.",
-    "比較 HKUST Alumni 原版與 iOS 和 Android 新版的 20 個使用流程。",
-    "对比 HKUST Alumni 原版与 iOS 和 Android 新版的 20 个使用流程。",
+    `Explore ${stories.length} comparisons of the original HKUST Alumni app and the iOS and Android redesigns.`,
+    `比較 HKUST Alumni 原版與 iOS 和 Android 新版的 ${stories.length} 個使用流程。`,
+    `对比 HKUST Alumni 原版与 iOS 和 Android 新版的 ${stories.length} 个使用流程。`,
   ))
 }
 

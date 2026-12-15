@@ -11,6 +11,196 @@ servers:
 security:
 - bearerAuth: []
 paths:
+  /app/users/me/wallet:
+    get:
+      operationId: getWallet
+      tags:
+      - Wallet
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WalletOverview'
+        default:
+          description: Invalid request, unauthorized, ineligible, conflict or provider unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WalletError'
+  /app/users/me/wallet/apple:
+    post:
+      operationId: issueApple
+      tags:
+      - Wallet
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/WalletSelection'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WalletResult'
+        default:
+          description: Invalid request, unauthorized, ineligible, conflict or provider unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WalletError'
+  /app/users/me/wallet/google:
+    post:
+      operationId: issueGoogle
+      tags:
+      - Wallet
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/WalletSelection'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WalletResult'
+        default:
+          description: Invalid request, unauthorized, ineligible, conflict or provider unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WalletError'
+  /app/users/me/wallet/contactless:
+    post:
+      operationId: beginContactless
+      tags:
+      - Wallet
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/WalletProvision'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WalletResult'
+        default:
+          description: Invalid request, unauthorized, ineligible, conflict or provider unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WalletError'
+  /app/users/me/wallet/{id}/revoke:
+    post:
+      operationId: revokeWallet
+      tags:
+      - Wallet
+      parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WalletCredential'
+        default:
+          description: Invalid request, unauthorized, ineligible, conflict or provider unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WalletError'
+  /app/users/me/wallet/{id}/replace:
+    post:
+      operationId: replaceWallet
+      tags:
+      - Wallet
+      parameters:
+      - in: path
+        name: id
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WalletResult'
+        default:
+          description: Invalid request, unauthorized, ineligible, conflict or provider unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WalletError'
+  /access/wallet/validate:
+    post:
+      operationId: validateWallet
+      tags:
+      - WalletReader
+      security:
+      - readerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/WalletScan'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WalletDecision'
+        default:
+          description: Invalid request, unauthorized, ineligible, conflict or provider unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WalletError'
+  /access/wallet/events:
+    post:
+      operationId: recordWalletEvent
+      tags:
+      - WalletReader
+      security:
+      - readerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/WalletEvent'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WalletReceipt'
+        default:
+          description: Invalid request, unauthorized, ineligible, conflict or provider unavailable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/WalletError'
   /app/auth/login:
     post:
       tags:
@@ -1551,10 +1741,185 @@ paths:
                 $ref: '#/components/schemas/Envelope'
 components:
   securitySchemes:
+    readerAuth:
+      type: http
+      scheme: bearer
+      description: Reader-specific credential bound to one service and entrance.
     bearerAuth:
       type: http
       scheme: bearer
   schemas:
+    WalletOverview:
+      type: object
+      required:
+      - cards
+      properties:
+        cards:
+          type: array
+          items:
+            $ref: '#/components/schemas/WalletCard'
+    WalletCard:
+      type: object
+      required:
+      - cardId
+      - name
+      - category
+      - validUntil
+      - active
+      - access
+      - credentials
+      properties:
+        cardId:
+          type: string
+        name:
+          type: string
+        category:
+          type: string
+        validUntil:
+          type: string
+        active:
+          type: boolean
+        access:
+          type: array
+          items:
+            $ref: '#/components/schemas/WalletAccess'
+        credentials:
+          type: array
+          items:
+            $ref: '#/components/schemas/WalletCredential'
+        code:
+          type: string
+        codeType:
+          type: string
+          enum:
+          - qr
+          - barcode
+        codeExpires:
+          type: integer
+    WalletAccess:
+      type: object
+      required:
+      - service
+      - entrance
+      - method
+      - instructions
+      properties:
+        service:
+          type: string
+        entrance:
+          type: string
+        method:
+          type: string
+          enum:
+          - apple
+          - google
+          - appleTap
+          - androidTap
+        instructions:
+          type: string
+    WalletCredential:
+      type: object
+      required:
+      - credentialId
+      - method
+      - status
+      properties:
+        credentialId:
+          type: string
+        method:
+          type: string
+          enum:
+          - apple
+          - google
+          - appleTap
+          - androidTap
+        status:
+          type: string
+          enum:
+          - active
+          - revoked
+          - replaced
+          - pending
+          - suspended
+        device:
+          type: string
+    WalletSelection:
+      type: object
+      required:
+      - cardId
+      properties:
+        cardId:
+          type: string
+    WalletProvision:
+      type: object
+      required:
+      - cardId
+      - method
+      properties:
+        cardId:
+          type: string
+        method:
+          type: string
+          enum:
+          - appleTap
+          - androidTap
+    WalletResult:
+      type: object
+      required:
+      - credential
+      properties:
+        credential:
+          $ref: '#/components/schemas/WalletCredential'
+        passBase64:
+          type: string
+        saveJwt:
+          type: string
+        setupUrl:
+          type: string
+    WalletScan:
+      type: object
+      required:
+      - service
+      - value
+      properties:
+        service:
+          type: string
+        value:
+          type: string
+    WalletEvent:
+      type: object
+      required:
+      - eventId
+      - service
+      - allowed
+      properties:
+        eventId:
+          type: string
+        service:
+          type: string
+        allowed:
+          type: boolean
+    WalletDecision:
+      type: object
+      required:
+      - allowed
+      properties:
+        allowed:
+          type: boolean
+    WalletReceipt:
+      type: object
+      required:
+      - recorded
+      properties:
+        recorded:
+          type: boolean
+    WalletError:
+      type: object
+      required:
+      - error
+      properties:
+        error:
+          type: string
     Meta:
       type: object
       properties:

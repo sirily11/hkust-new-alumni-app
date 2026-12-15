@@ -11,3 +11,10 @@ generate-swift:
 
 generate-kotlin:
 	./scripts/generate.sh kotlin
+
+.PHONY: wallet-test wallet-serve
+wallet-test:
+	python3 -B -m unittest discover -s wallet -v
+
+wallet-serve:
+	python3 -B wallet/server.py

@@ -80,7 +80,7 @@ test("post, story scroll, media and responsive layouts", async t => {
   await capture("original-demo-desktop", 1280, 900)
   await capture("original-demo-mobile", 390, 844)
   await page.setViewportSize({ width: 1280, height: 900 })
-  assert.equal(await selector.locator("option").count(), 20)
+  assert.equal(await selector.locator("option").count(), 23)
   for (let i = 0; i < 20; i++) {
     await selector.selectOption(String(i))
     await playingVideo("dialog[open]", i + 1)
@@ -108,7 +108,7 @@ test("post, story scroll, media and responsive layouts", async t => {
   })
   await viewer.getByRole("button", { name: "Play", exact: true }).click()
   await playingVideo("dialog[open]", 20)
-  await viewer.getByRole("button", { name: "Side by side" }).click()
+  await viewer.getByRole("button", { name: "Side by side", exact: true }).click()
   await playingVideo("dialog[open]", 20)
   await viewer.getByRole("slider").fill("120")
   await page.waitForFunction(() => {
@@ -131,7 +131,7 @@ test("post, story scroll, media and responsive layouts", async t => {
   assert.equal(await viewer.locator("canvas").getAttribute("data-frame"), "120")
   await page.keyboard.press("Escape")
   await page.getByRole("button", { name: "Screenshots" }).click()
-  assert.equal(await selector.locator("option").count(), 47)
+  assert.equal(await selector.locator("option").count(), 50)
   await viewer.getByRole("button", { name: "iOS", exact: true }).click()
   assert.equal(await device.inputValue(), "iphone-duo")
   assert.deepEqual(await device.locator("option").allTextContents(), ["iPhone", "iPhone Duo", "iPad"])
@@ -172,7 +172,7 @@ test("post, story scroll, media and responsive layouts", async t => {
     const [left, right] = await viewer.locator("img").evaluateAll(images => images.map(img => img.getBoundingClientRect()))
     assert.ok(left.right < right.left && left.top === right.top && left.height === right.height)
   }
-  await viewer.getByRole("button", { name: "Side by side" }).click()
+  await viewer.getByRole("button", { name: "Side by side", exact: true }).click()
   assert.equal(await android.inputValue(), "foldable")
   await device.selectOption("iphone-duo")
   assert.equal(await viewer.locator("img").nth(1).getAttribute("src"), androidPair[1])
@@ -183,7 +183,7 @@ test("post, story scroll, media and responsive layouts", async t => {
   await page.setViewportSize({ width: 1280, height: 900 })
   await selector.selectOption("0")
   await page.getByRole("button", { name: "Previous" }).click()
-  assert.equal(await selector.inputValue(), "46")
+  assert.equal(await selector.inputValue(), "49")
   await page.getByRole("button", { name: "Close", exact: true }).click()
 
   // Companion pages
@@ -196,8 +196,8 @@ test("post, story scroll, media and responsive layouts", async t => {
   // All stories on one page, scrubbed by scroll
   await page.locator("nav.site-nav a", { hasText: "Comparison" }).click()
   await page.waitForURL("**/en/stories")
-  assert.equal(await page.locator(".story").count(), 20)
-  assert.equal(await page.locator(".story-nav a").count(), 20)
+  assert.equal(await page.locator(".story").count(), 23)
+  assert.equal(await page.locator(".story-nav a").count(), 23)
   await capture("stories", 1280, 900)
   await page.locator('.story-nav a[href="#events"]').click()
   await page.waitForFunction(() => document.querySelector(".story-nav a[aria-current]")?.getAttribute("href") === "#events")
@@ -228,7 +228,7 @@ test("post, story scroll, media and responsive layouts", async t => {
   const still = page.locator("dialog[open] .frame img")
   assert.match(await still.getAttribute("src"), /^data:image\/jpeg/)
   await still.evaluate(img => img.decode())
-  assert.match(await page.locator("dialog[open] .frame-title span").textContent(), /Step \d \/ 4/)
+  assert.match(await page.locator("dialog[open] .frame-title span").textContent(), /Step \d \/ 5/)
   await capture("story-frame", 1280, 900)
   await page.keyboard.press("Escape")
   // The final frame stays pinned even with a quarter screen left to scroll.
@@ -241,18 +241,18 @@ test("post, story scroll, media and responsive layouts", async t => {
     const stage = story.querySelector(".stage")
     return Number(story.style.getPropertyValue("--p")) === 1
       && Math.abs(stage.getBoundingClientRect().top - parseFloat(getComputedStyle(stage).top)) < 1
-      && [...stage.querySelectorAll("canvas")].every(c => c.dataset.frame === "359")
+      && [...stage.querySelectorAll("canvas")].every(c => c.dataset.frame === "449")
   })
 
   await page.locator("#events .thumbnails button").first().click()
   await page.locator("dialog[open] img").first().evaluate(img => img.decode())
   assert.equal(await viewer.locator("img").count(), 3)
-  await viewer.getByRole("button", { name: "Android" }).click()
+  await viewer.getByRole("button", { name: "Android", exact: true }).click()
   assert.equal(await viewer.locator("img").getAttribute("src"), "/media/kotlin/screen6.png")
   await viewer.locator("img").evaluate(img => img.decode())
-  await viewer.getByRole("button", { name: "iOS" }).click()
+  await viewer.getByRole("button", { name: "iOS", exact: true }).click()
   assert.match(await viewer.locator("img").getAttribute("src"), /swift\/screen6.png$/)
-  await viewer.getByRole("button", { name: "Side by side" }).click()
+  await viewer.getByRole("button", { name: "Side by side", exact: true }).click()
   await viewer.locator("img").evaluateAll(images => Promise.all(images.map(img => img.decode())))
   await capture("comparison", 1440, 1000)
   await capture("comparison-mobile", 390, 844)
@@ -275,6 +275,7 @@ test("post, story scroll, media and responsive layouts", async t => {
   assert.deepEqual(await androidThumb.locator("img").evaluateAll(images => images.map(img => img.getAttribute("src"))), androidPair)
   await capture("android-pair-story", 1280, 900)
   await stage.getByRole("button", { name: /feedback/i }).click()
+  await stage.getByRole("button", { name: "GitHub issue" }).click()
   assert.equal(await viewer.locator("select option:checked").innerText(), "Compare Android devices")
   await page.keyboard.press("Escape")
   await androidThumb.click()
@@ -287,7 +288,7 @@ test("post, story scroll, media and responsive layouts", async t => {
   await capture("iphones-story", 1280, 900)
   await stage.getByRole("button", { name: "Play together" }).click()
   await stage.getByRole("button", { name: "Pause", exact: true }).waitFor()
-  await page.waitForFunction(() => [...document.querySelectorAll("#events .stage canvas")].every(c => +c.dataset.frame > 4 && +c.dataset.frame < 350))
+  await page.waitForFunction(() => [...document.querySelectorAll("#events .stage canvas")].every(c => +c.dataset.frame > 4 && +c.dataset.frame < 440))
   await stage.locator(".play-story").click()
   await thumb.click()
   assert.equal(await viewer.getByRole("button", { name: "More comparisons" }).getAttribute("aria-pressed"), "true")
@@ -310,7 +311,7 @@ test("post, story scroll, media and responsive layouts", async t => {
   }
   await stage.locator(".play-story").click()
   await stage.getByRole("button", { name: "Pause", exact: true }).waitFor()
-  await page.waitForFunction(() => [...document.querySelectorAll("#events .stage canvas")].every(c => +c.dataset.frame > 4 && +c.dataset.frame < 350))
+  await page.waitForFunction(() => [...document.querySelectorAll("#events .stage canvas")].every(c => +c.dataset.frame > 4 && +c.dataset.frame < 440))
 
   await playingVideo("#events", 6)
 
@@ -343,8 +344,8 @@ test("post, story scroll, media and responsive layouts", async t => {
 
   await page.locator(".locale select").selectOption("zh-HK")
   await page.waitForURL("**/zh-HK/stories#ecard")
-  assert.equal(await page.locator('.stage .mode-picker button:enabled', { hasText: "Android" }).count(), 20)
-  assert.equal(await page.locator(".stage video[data-device=original]").count(), 20)
+  assert.equal(await page.locator('.stage .mode-picker button:enabled', { hasText: "Android" }).count(), 23)
+  assert.equal(await page.locator(".stage [data-story][data-device=original]").count(), 23)
   assert.equal(await page.locator("#events h2").textContent(), "活動報名")
   assert.equal(await page.locator("#events .stage").getByLabel("iOS 裝置").inputValue(), "iphone")
   assert.equal(await page.locator("#events .stage").getByRole("button", { name: "更多比較" }).count(), 1)
@@ -362,4 +363,41 @@ test("post, story scroll, media and responsive layouts", async t => {
   await page.waitForSelector("html[data-theme=dark]")
   await capture("dark", 390, 844)
   assert.deepEqual(errors, [])
+})
+
+test("sidebar jumps and reloads skip intervening walkthroughs", async t => {
+  const browser = await chromium.launch({ channel: "chrome", args: ["--disable-gpu"] })
+  t.after(() => browser.close())
+  const page = await browser.newPage({ baseURL, viewport: { width: 1440, height: 940 } })
+  await page.addInitScript(() => {
+    window.positions = []
+    addEventListener("scroll", () => window.positions.push(scrollY))
+  })
+  await page.goto("/en/stories#onboarding")
+  await page.locator("#onboarding canvas[data-ready=true]").first().waitFor()
+  await page.evaluate(() => { window.positions = [] })
+  await page.locator('.story-nav a[href="#ask-alumni"]').click()
+  await page.locator('.story-nav a[href="#ask-alumni"][aria-current]').waitFor()
+  assert.equal(new URL(page.url()).hash, "#ask-alumni")
+  const landed = await page.evaluate(() => scrollY)
+  assert.ok(await page.evaluate(y => window.positions.every(p => Math.abs(p - y) < innerHeight), landed))
+  assert.ok(await page.locator("#ask-alumni .eyebrow").evaluate(el =>
+    el.getBoundingClientRect().top >= document.querySelector("header.site").getBoundingClientRect().bottom))
+
+  await page.evaluate(() => scrollBy({ top: innerHeight, behavior: "instant" }))
+  await page.waitForFunction(() => Number(document.querySelector("#ask-alumni canvas").dataset.frame) > 0)
+  const reading = await page.evaluate(() => scrollY)
+  await page.reload()
+  await page.waitForFunction(() => Number(document.querySelector("#ask-alumni canvas").dataset.frame) > 0)
+  assert.ok(Math.abs(await page.evaluate(() => scrollY) - reading) <= 1)
+  assert.ok(await page.evaluate(y => window.positions.every(p => Math.abs(p - y) <= innerHeight), reading))
+
+  await page.emulateMedia({ reducedMotion: "reduce" })
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.locator(".chapter-bar select").selectOption("events")
+  assert.ok(await page.locator("#events").evaluate(el => {
+    const top = el.querySelector(".eyebrow").getBoundingClientRect().top
+    const bar = document.querySelector(".chapter-bar").getBoundingClientRect()
+    return top >= bar.bottom && top < bar.bottom + 40 && !el.getAnimations().length
+  }))
 })

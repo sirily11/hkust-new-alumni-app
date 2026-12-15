@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useEffectEvent, useRef, useState } from "react"
+import { useDevice } from "./Comparison"
 import { media, type Device } from "@/lib/comparison"
 import type { Story } from "@/lib/stories"
 import { fps, stepFrames, walkthrough } from "@/lib/walkthrough"
@@ -18,8 +19,8 @@ export function useWalkthrough(story: Story, autoplay = false) {
     // Avoid fetching every clip and poster on the long comparison page.
     const observer = new IntersectionObserver(([entry]) => {
       if (!entry.isIntersecting) return
-      video.poster = media("original", "story" + story.id + ".png")
-      video.src = media("original", "story" + story.id + ".mp4")
+      video.poster = media("original", "story" + (story.originalId ?? story.id) + ".png")
+      video.src = media("original", "story" + (story.originalId ?? story.id) + ".mp4")
       observer.disconnect()
     }, { rootMargin: "180px 0px" })
     observer.observe(video)
@@ -89,16 +90,22 @@ export function Walkthrough({ story, device, label, frame, setVideo }: Props & {
   setVideo: (video: HTMLVideoElement | null) => void
 }) {
   if (device !== "original") return <NativeWalkthrough story={story} device={device} label={label} frame={frame} />
+  // No recording of the original web map exists. Let the native timeline drive playback.
+  if (story.originalScreen) return <img src={media(device, "screen" + story.originalScreen + ".png")}
+    alt={label} aria-label={label} data-device={device} data-story={story.slug} loading="lazy" />
   return <video ref={setVideo} muted playsInline preload="auto" aria-label={label} data-device={device} data-story={story.slug} />
 }
 
 function NativeWalkthrough({ story, device, label, frame }: Props & { device: Exclude<Device, "original"> }) {
+  const { selected } = useDevice()
+  const theme = device === "phone" || device === "foldable" || device === "foldable-folded"
+    ? selected.androidTheme ?? "system" : "system"
   const ref = useRef<HTMLCanvasElement>(null)
   const requestFrame = useRef<(frame: number) => void>(null)
 
   useEffect(() => {
     const canvas = ref.current!
-    const project = walkthrough(story, device)
+    const project = walkthrough(story, device, theme)
     let controller: AbortController | undefined
     let target = 0
     let draw: (() => void) | undefined
@@ -132,6 +139,7 @@ function NativeWalkthrough({ story, device, label, frame }: Props & { device: Ex
             if (sample !== last && !await renderer.renderFrame(canvas, sample)) return
             if (signal.aborted) return
             last = sample
+            canvas.dataset.poster = scene.layers[0].src!
             canvas.dataset.frame = String(frame)
             canvas.dataset.ready = "true"
             if (frame === target) break
@@ -156,6 +164,7 @@ function NativeWalkthrough({ story, device, label, frame }: Props & { device: Ex
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting && !controller) {
         controller = new AbortController()
+        showStill()
         mount(controller.signal)
       } else if (!entry.isIntersecting && controller) {
         controller.abort()
@@ -175,8 +184,8 @@ function NativeWalkthrough({ story, device, label, frame }: Props & { device: Ex
       observer.disconnect()
       controller?.abort()
     }
-  }, [device, story])
+  }, [device, story, theme])
 
-  useEffect(() => { requestFrame.current?.(frame) }, [frame, device, story])
-  return <canvas ref={ref} role="img" aria-label={label} data-poster={media(device, "screen" + story.screens[0] + ".png")} data-device={device} data-story={story.slug} />
+  useEffect(() => { requestFrame.current?.(frame) }, [frame, device, story, theme])
+  return <canvas key={device + theme} ref={ref} role="img" aria-label={label} data-poster={media(device, "screen" + story.screens[0] + ".png", theme)} data-device={device} data-story={story.slug} />
 }

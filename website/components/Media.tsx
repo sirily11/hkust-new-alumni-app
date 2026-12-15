@@ -12,20 +12,21 @@ function DemoPlayer({ lang, item, mode }: { lang: Lang, item: Item, mode: Mode }
   const t = translate(lang)
   const story = stories[item.id - 1]
   const { frame, end, playing, toggle, seek, setVideo } = useWalkthrough(story, true)
+  const still = story.originalScreen && mode === "original"
   return <>
     <div className="media-row">
-      {previews(mode, selected).map(({ app, device }) => <figure key={device}>
-        <AppCaption lang={lang} app={app} fixedDevice={isPair(mode) ? device : undefined} />
+      {previews(mode, selected).map(({ app, model, device }) => <figure key={model} data-display={device}>
+        <AppCaption lang={lang} app={app} fixedDevice={isPair(mode) ? model : undefined} />
         <Walkthrough story={story} device={device} frame={frame} setVideo={setVideo} label={item.title + " · " + appName(lang, app, device)} />
       </figure>)}
     </div>
-    <div className="demo-controls">
+    {!still && <div className="demo-controls">
       <button onClick={() => toggle()} aria-label={playing ? t("Pause", "暫停", "暂停") : t("Play", "播放")}>
         {playing ? <Pause size={17} /> : <Play size={17} />}
       </button>
       <input type="range" aria-label={t("Playback position", "播放進度", "播放进度")} min={0} max={end}
         value={frame} onChange={event => seek(event.target.valueAsNumber)} />
-    </div>
+    </div>}
   </>
 }
 
@@ -53,7 +54,7 @@ function Viewer({ lang, items, demo = false, thumbnails = false, start = 0, mode
     {thumbnails ? <div className="thumbnails strip" data-mode={mode} data-device={selected.ios} data-android={selected.android}>
       {items.map(({ id, title }, i) => <button key={id} onClick={() => open(i)}>
         <span className="thumb-images">{previews(mode, selected).map(({ app, device }) =>
-          <img key={isPair(mode) ? device : app} src={media(device, "screen" + id + ".png")} alt={appName(lang, app, device)} loading="lazy" />)}</span>
+          <img data-display={device} key={isPair(mode) ? device : app} src={media(device, "screen" + id + ".png", selected.androidTheme)} alt={appName(lang, app, device)} loading="lazy" />)}</span>
         <span>{title}<ZoomIn size={16} /></span>
       </button>)}
     </div> : <button className={demo ? "btn primary" : "btn"} onClick={() => open(start)}>
@@ -78,9 +79,9 @@ function Viewer({ lang, items, demo = false, thumbnails = false, start = 0, mode
         <ModePicker lang={lang} mode={view} change={setView} />
         {index !== null && (demo ? <DemoPlayer key={current.id} lang={lang} item={current} mode={view} /> :
           <div className="media-row">
-            {previews(view, selected).map(({ app, device }) => <figure key={device}>
-              <AppCaption lang={lang} app={app} fixedDevice={isPair(view) ? device : undefined} />
-              <img src={media(device, "screen" + current.id + ".png")} alt={current.title + " · " + appName(lang, app, device)} />
+            {previews(view, selected).map(({ app, model, device }) => <figure key={model} data-display={device}>
+              <AppCaption lang={lang} app={app} fixedDevice={isPair(view) ? model : undefined} />
+              <img src={media(device, "screen" + current.id + ".png", selected.androidTheme)} alt={current.title + " · " + appName(lang, app, device)} />
             </figure>)}
           </div>)}
         <small>{l.note}</small>
@@ -91,7 +92,8 @@ function Viewer({ lang, items, demo = false, thumbnails = false, start = 0, mode
 
 export function Gallery({ lang, screens, mode }: { lang: Lang, screens?: number[], mode?: Mode }) {
   const t = translate(lang)
-  const ids = screens ?? screenTitles.map((_, i) => i + 1)
+  // The early tour slides were added after the original 47 numbered captures.
+  const ids = screens ?? [1, 2, 48, 49, 50, ...screenTitles.slice(2, 47).map((_, i) => i + 3)]
   return <Viewer lang={lang} mode={mode} items={ids.map(id => ({ id, title: t(...screenTitles[id - 1]) }))} thumbnails={!!screens} start={screens ? 0 : ids.indexOf(6)} />
 }
 

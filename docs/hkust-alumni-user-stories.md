@@ -3,7 +3,7 @@
 **Companion to:** [HKUST Alumni Android App — Technical Reverse-Engineering & Native Swift Recreation Guide](./hkust-alumni-android-analysis.md)  
 **Artifact analysed:** `Alumni_APP_v3-0-20-26032301.apk` / `Alumni_APP_v3-0-20-26032301/` · **Date:** 15 Dec 2026
 
-> **What is in this document?** Twenty user stories covering every user route in the app. Each story includes **acceptance criteria**, a **screen recording (MP4)** with poster image, the **step-by-step route/taps** used in the recording, and **related UI screenshots**.
+> **What is in this document?** Twenty original app stories plus Wallet, Path Advisor and Ask Alumni. Each original story includes **acceptance criteria**, a **screen recording (MP4)** with poster image, the **step-by-step route/taps** used in the recording, and **related UI screenshots**.
 >
 > **Source of visuals:** Screen recordings and screenshots are scripted walkthroughs rendered from high-fidelity UI reconstructions built from the app's decompiled React Native layout/styles, its extracted image assets and live public API data (news, onboarding, offers, home config, transit, etc.). They are not captures from a running device or authenticated account. Where content requires login or the live API was empty (events, notifications, jobs, coupons, facility timeslots), representative sample data is shown and noted in the story.
 
@@ -33,6 +33,9 @@ All recordings are silent **H.264 MP4** videos at **780×1800 (390×900 @2x), 10
 | US-18 | Forced profile photo upload | `route-18-upload-profile-photo` | 7.8s | [MP4](./recordings/route-18-upload-profile-photo.mp4) | [PNG](./recordings/posters/route-18-upload-profile-photo.png) |
 | US-19 | External event registration hand-off | `route-19-external-event` | 4.1s | [MP4](./recordings/route-19-external-event.mp4) | [PNG](./recordings/posters/route-19-external-event.png) |
 | US-20 | Applying for sports facilities access | `route-20-sports-access-apply` | 9.7s | [MP4](./recordings/route-20-sports-access-apply.mp4) | [PNG](./recordings/posters/route-20-sports-access-apply.png) |
+| US-21 | [Alumni eCard in Wallet](#us-21--alumni-ecard-in-wallet) | /stories#wallet | Four steps | US-13 baseline | [Native previews](./previews/wallet/) |
+| US-22 | [Path Advisor](#us-22--path-advisor) | /stories#path-advisor | Four steps | [Home](./screenshots/06-home.png) | [Native previews](./previews/path-advisor/) |
+| US-23 | Ask Alumni | /stories#ask-alumni | Seven steps | [Happenings](./recordings/scrub/ask-alumni.mp4) | [Native previews](./previews/ask-alumni/) |
 
 **FFprobe summary:** each video is H.264 / yuv420p / 780×1800 / 10 fps, `+faststart` for streaming; posters are PNG frames with the caption bar.
 
@@ -1078,6 +1081,29 @@ All recordings are silent **H.264 MP4** videos at **780×1800 (390×900 @2x), 10
 
 ---
 
+### US-21 — Alumni eCard in Wallet
+
+**As an alumnus, I want to present my eCard without opening Alumni and disable it if I lose my phone.**
+
+**身為校友，我希望毋須開啟校友應用程式便可出示電子校友證，並在手機遺失時停用憑證。**
+
+| Step | English | 繁體中文 |
+| --- | --- | --- |
+| 51 | Tap a card in the stack on screen 26. Screen 41 shows its in-app QR or Code 39 and approved entrances. | 在畫面 26 輕觸疊放的卡證，畫面 41 會顯示該卡的二維碼或條碼及適用入口。 |
+| 52 | Confirm name, category and expiry. Save the eligible pass in Apple Wallet or Google Wallet. Cancellation allows retry. | 核對姓名、會籍類別及有效期，再加入 Apple 錢包或 Google 錢包。取消後可重試。 |
+| 53 | Show Wallet QR at an approved library scanner. Sports tap entry requires a separate credential. | 在獲批的圖書館掃描器出示錢包二維碼。體育設施感應式入場須另設憑證。 |
+| 54 | Manage Wallet shows verified saves or issuance status. Review the scope before revoking and replacing a lost credential. All synced QR copies stop working. | 「管理錢包」顯示已確認的儲存狀態或發證狀態。撤銷及補領前請先確認影響範圍，所有已同步的二維碼副本均會失效。 |
+
+The four screens are simulated sample flows in the native apps. Comparison uses the US-13 recording for the original. The [pilot register and acceptance checks](wallet-pilot.md) distinguish QR and contactless access. Library and Sports expire independently. Offline readers decline Wallet QR during the pilot.
+
+### US-22 — Path Advisor
+
+As an alumnus, I want to preview the walk from North Gate to the Library before I arrive on campus.
+
+The original recording does not show the web map, so the comparison keeps [Home](./screenshots/06-home.png) visible alongside the two native walkthroughs.
+
+From Home or the services sidebar, open [Path Advisor](./swift/screen61.png). Tap the Atrium marker to inspect [location details](./kotlin/screen64.png) and set either endpoint. [Search for the destination](./swift/screen62.png), swap the endpoints or show the [walking route](./kotlin/screen63.png). The diagram and route are illustrative. Open the live map in-app for university directions.
+
 ## Coverage Map — Screens ↔ Stories
 
 | Screenshot | Screen | Stories |
@@ -1107,7 +1133,7 @@ All recordings are silent **H.264 MP4** videos at **780×1800 (390×900 @2x), 10
 | [23-push-notifications.png](./screenshots/23-push-notifications.png) | Push Notification settings | US-11 |
 | [24-app-lock-settings.png](./screenshots/24-app-lock-settings.png) | Passcode App Lock settings | US-11 |
 | [25-pin-lock.png](./screenshots/25-pin-lock.png) | PIN unlock screen | US-11 |
-| [26-ecard.png](./screenshots/26-ecard.png) | Alum eCard | US-03, US-13 |
+| [26-ecard.png](./screenshots/26-ecard.png) | Alum eCard | US-03, US-13, US-21 |
 | [27-savings.png](./screenshots/27-savings.png) | Savings — Alumni Offers | US-14 |
 | [28-offers-detail.png](./screenshots/28-offers-detail.png) | Offer detail | US-14 |
 | [29-parking.png](./screenshots/29-parking.png) | Parking QR/barcode modal | US-15 |
@@ -1122,7 +1148,7 @@ All recordings are silent **H.264 MP4** videos at **780×1800 (390×900 @2x), 10
 | [38-webview-help.png](./screenshots/38-webview-help.png) | Help WebView | US-17 |
 | [39-webview-transcript.png](./screenshots/39-webview-transcript.png) | Transcript WebView | US-17 |
 | [40-webview-external-event.png](./screenshots/40-webview-external-event.png) | External event WebView | US-19 |
-| [41-ecard-full.png](./screenshots/41-ecard-full.png) | eCard full-screen image | US-13 |
+| [41-ecard-full.png](./screenshots/41-ecard-full.png) | eCard full-screen image | US-13, US-21 |
 | [42-savings-coupons.png](./screenshots/42-savings-coupons.png) | Savings — Coupons tab | US-14 |
 | [43-coupon-modal.png](./screenshots/43-coupon-modal.png) | Coupon redeem modal | US-14 |
 | [44-parking-list.png](./screenshots/44-parking-list.png) | Parking privileges list | US-15 |

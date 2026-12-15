@@ -86,7 +86,7 @@ test("language picker changes the live film, voice and external captions", async
   assert.equal(await page.locator("h1").innerText(), "新旧设计对比")
   assert.equal(await page.locator(".locale .short").innerText(), "简体")
   assert.equal(await page.locator(".story-motion button").getAttribute("aria-label"), "播放预览")
-  assert.equal(await page.locator(".story").count(), 20)
+  assert.equal(await page.locator(".story").count(), 23)
   await capture("stories-cn", 390, 844)
   assert.ok(requests.some(url => url.endsWith("/media/story13.mp4")))
   assert.deepEqual(errors, [])

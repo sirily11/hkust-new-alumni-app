@@ -8,16 +8,21 @@ export type Story = {
   steps: Translation[]
   screens: number[]
   cover: number
+  originalId?: number
+  originalScreen?: number
 }
 
 export const stories: Story[] = [
   {
-    id: 1, slug: "onboarding", cover: 3, screens: [1, 3, 6],
+    id: 1, slug: "onboarding", cover: 3, screens: [1, 48, 49, 50, 3, 6],
     title: ["First launch and onboarding", "首次啟動與新手導覽", "首次启动与新手导览"],
     goal: ["I want to see what my alumni account offers before I sign in.", "我想在登入前了解校友帳戶提供哪些服務。", "我想在登录前了解校友账户提供哪些服务。"],
     steps: [
       ["Check the version and service status at launch.", "啟動時檢查版本及服務狀態。", "启动时检查版本及服务状态。"],
-      ["Swipe through the slides and tap Get Started on the last one.", "滑動瀏覽導覽，在最後一頁點選「Get Started」。", "滑动浏览导览，在最后一页点击「Get Started」。"],
+      ["See how the Alum eCard gives you access to campus services.", "了解如何使用電子校友證享用校園服務。", "了解如何使用电子校友证享用校园服务。"],
+      ["Swipe to explore library access and sports bookings.", "滑動查看圖書館服務及體育設施預訂。", "滑动查看图书馆服务及体育设施预订。"],
+      ["Discover dining and parking discounts for alumni.", "查看校友餐飲及泊車優惠。", "查看校友餐饮及停车优惠。"],
+      ["On the Job Board slide, tap Get Started.", "在職位資訊頁點選「Get Started」。", "在职位信息页点击「Get Started」。"],
       ["Open Home and skip the tour on the next launch.", "進入主頁，下次啟動時略過導覽。", "进入首页，下次启动时略过导览。"],
     ],
   },
@@ -27,11 +32,11 @@ export const stories: Story[] = [
     goal: ["I need to know when my version is too old to use the service.", "我需要知道目前版本是否仍可使用。"],
     steps: [
       ["Compare the installed version with the supported releases for this platform.", "比對目前版本和平台支援清單。", "比对目前版本和平台支援清单。"],
-      ["If it is missing, show the update prompt before opening Home.", "若版本不在清單內，在進入主頁前顯示更新提示。", "若版本不在清单内，在进入首页前显示更新提示。"],
+      ["If your version is no longer supported, review what’s new and tap Update now.", "若目前版本已不受支援，請查看更新內容並點選「立即更新」。", "若当前版本已不受支持，请查看更新内容并点击“立即更新”。"],
     ],
   },
   {
-    id: 3, slug: "maintenance", cover: 35, screens: [1, 35, 26, 6],
+    id: 3, slug: "maintenance", cover: 35, screens: [1, 35, 60, 6],
     title: ["Service maintenance", "系統維護", "系统维护"],
     goal: ["I want to know when the service is down and get back in when it recovers.", "我希望得知系統維護狀態，並在服務恢復後繼續使用。", "我希望得知系统维护状态，并在服务恢复后继续使用。"],
     steps: [
@@ -61,24 +66,25 @@ export const stories: Story[] = [
     ],
   },
   {
-    id: 6, slug: "events", cover: 8, screens: [6, 8, 9, 10, 11, 36, 12],
+    id: 6, slug: "events", cover: 8, screens: [6, 8, 9, 10, 11, 36, 65, 12],
     title: ["Event registration", "活動報名", "活动报名"],
     goal: ["I want to book places for myself and my guests and confirm that payment went through.", "我想為自己及同行者報名，並確認付款成功。", "我想为自己及同行者报名，并确认付款成功。"],
     steps: [
       ["Choose an event in Happenings and tap Register.", "在 Happenings 選擇活動並點選報名。", "在 Happenings 选择活动并点击报名。"],
       ["Enter ticket and guest details, then preview the registration.", "填寫門票及同行者資料，預覽報名內容。", "填写门票及同行者资料，预览报名内容。"],
-      ["Choose a payment method and complete checkout.", "選擇付款方式並完成付款。", "选择付款方式并完成付款。"],
-      ["Wait for transaction verification before showing the registration result.", "待交易確認後顯示報名結果。", "待交易确认后显示报名结果。"],
+      ["Choose Apple Pay on iPhone or Google Pay on Android. You can also pay by card.", "iPhone 可選 Apple Pay，Android 可選 Google Pay，也可用信用卡付款。", "iPhone 可选 Apple Pay，Android 可选 Google Pay，也可以用银行卡付款。"],
+      ["Review the card and HK$280 total, then confirm. This demo makes no charge.", "核對付款卡及港幣 280 元總額後確認付款。示範不會扣款。", "核对银行卡和 280 港元的总额后确认付款。演示不会扣款。"],
+      ["After payment, check the time and venue on your event pass. Show it at the entrance.", "付款後在入場證上核對時間和地點，入場時出示即可。", "付款后在入场凭证上核对时间和地点，入场时出示即可。"],
     ],
   },
   {
-    id: 7, slug: "transit", cover: 13, screens: [6, 13],
+    id: 7, slug: "transit", cover: 13, screens: [6, 13, 59],
     title: ["Live bus arrivals", "即時到站時間", "即时到站时间"],
     goal: ["I want to time my trip to campus without refreshing the timetable myself.", "我想根據到站時間安排出行，毋須手動刷新時間表。", "我想根据到站时间安排出行，毋须手动刷新时间表。"],
     steps: [
       ["Open USTransit from the Home shortcuts.", "從主頁開啟 USTransit。", "从首页开启 USTransit。"],
-      ["Find a bus or minibus route and check the next arrivals.", "找出巴士或小巴路線，查看預計到站時間。", "找出巴士或小巴路线，查看预计到站时间。"],
-      ["Refresh arrival estimates every ten seconds while the schedule is visible.", "顯示時間表期間每十秒更新一次。", "显示时间表期间每十秒更新一次。"],
+      ["Tap 11M below the map to see its stops.", "點選地圖下方的 11M，展開沿途車站。", "点击地图下方的 11M，展开沿途车站。"],
+      ["Select a stop in the app to see arrivals. Estimates refresh every ten seconds.", "在應用程式中點選車站，查看每十秒更新的預計到站時間。", "在应用中点击车站，查看每十秒更新的预计到站时间。"],
     ],
   },
   {
@@ -106,7 +112,7 @@ export const stories: Story[] = [
     title: ["Following a notification", "透過通知開啟活動", "通过通知开启活动"],
     goal: ["I want to jump straight from an alert to the event it describes.", "我想透過通知直接查看相關活動。", "我想通过通知直接查看相关活动。"],
     steps: [
-      ["Open the Notifications tab and select an unread alert.", "進入通知分頁，選擇未讀訊息。", "进入通知分页，选择未读讯息。"],
+      ["Tap the bell in the toolbar and select an unread alert.", "點選工具列的鈴鐺，再選擇未讀通知。", "点击工具栏的铃铛，再选择未读通知。"],
       ["Mark the message as read and open the event identified in the alert.", "將訊息標記為已讀，按通知中的活動編號開啟詳情。", "将讯息标记为已读，按通知中的活动编号开启详情。"],
     ],
   },
@@ -117,7 +123,7 @@ export const stories: Story[] = [
     steps: [
       ["Open Me, edit contact details, and confirm the changes.", "在個人分頁更改聯絡資料並確認。", "在个人分页更改联络资料并确认。"],
       ["Choose which push notification categories to receive.", "選擇要接收的推送通知類別。", "选择要接收的推送通知类别。"],
-      ["Turn on App Lock, set a four-digit PIN, and confirm it.", "啟用應用程式鎖，設定並確認四位數密碼。", "启用应用锁，设置并确认四位数密码。"],
+      ["Set and confirm a four-digit PIN. You can also enable Face ID, Touch ID or Android biometric unlock.", "設定並確認四位數密碼，亦可啟用 Face ID、Touch ID 或 Android 生物辨識解鎖。", "设置并确认四位数密码，还可启用 Face ID、Touch ID 或 Android 生物识别解锁。"],
     ],
   },
   {
@@ -134,9 +140,9 @@ export const stories: Story[] = [
     title: ["Using the Alumni eCard", "使用電子校友證", "使用电子校友证"],
     goal: ["I want to show my alumni identity and service cards at a campus entrance.", "我想在校園入口出示校友證或服務證。", "我想在校园入口出示校友证或服务证。"],
     steps: [
-      ["Open the eCard button on Home.", "點選主頁的電子校友證按鈕。", "点击首页的电子校友证按钮。"],
-      ["Swipe between cards and tap one to expand it.", "滑動切換卡片，點選即可放大。", "滑动切换卡片，点击即可放大。"],
-      ["Return to the code view. The QR code refreshes every 30 seconds and cards reload every 15 minutes.", "返回二維碼頁面。二維碼每 30 秒更新，卡片每 15 分鐘重新載入。", "返回二维码页面。二维码每 30 秒更新，卡片每 15 分钟重新加载。"],
+      ["Tap Ecards in the bottom bar.", "點選底部的「Ecards」。", "点击底部的“Ecards”。"],
+      ["Tap a card in the stack to open it.", "輕觸疊放的卡證即可開啟。", "轻点叠放的卡片即可打开。"],
+      ["Show the QR code or barcode. Go back to choose another card.", "出示二維碼或條碼。返回即可選擇其他卡證。", "出示二维码或条码。返回即可选择其他卡片。"],
     ],
   },
   {
@@ -206,10 +212,50 @@ export const stories: Story[] = [
       ["Verify the subscription and return to facility booking.", "核實會籍後返回場地預訂頁面。", "核实会籍后返回场地预订页面。"],
     ],
   },
+  {
+    id: 21, slug: "wallet", cover: 51, screens: [51, 52, 53, 54], originalId: 13,
+    title: ["Alumni eCard in Wallet", "將電子校友證加入錢包", "将电子校友证加入钱包"],
+    goal: ["I want to enter without opening Alumni. Compare the original eCard with a proposed Wallet pilot.", "我想毋須開啟校友應用程式便可入場。比較原版電子校友證與錢包試用方案。", "我希望无需打开校友应用即可入场。对比原版电子校友证与钱包试用方案。"],
+    steps: [
+      ["Tap a card in the stack to see its code and which entrances accept Wallet QR.", "輕觸疊放的卡證，查看條碼及哪些入口接受錢包二維碼。", "轻点叠放的卡片，查看条码和哪些入口支持钱包二维码。"],
+      ["Check your name, membership and expiry before saving to Apple Wallet or Google Wallet.", "核對姓名、會籍和有效期，再加入 Apple 錢包或 Google 錢包。", "核对姓名、会籍和有效期，再加入 Apple 钱包或 Google 钱包。"],
+      ["Show the saved QR at the library. Tap entry requires separate approval.", "在圖書館出示錢包二維碼。感應式入場須另行獲批。", "在图书馆出示钱包二维码。感应式入场须另行获批。"],
+      ["Lost your phone? Revoke all copies of that QR and request a replacement.", "手機遺失？撤銷該二維碼的所有副本，再申請補領。", "手机丢失？撤销该二维码的所有副本，再申请补领。"],
+    ],
+  },
+  {
+    id: 22, slug: "path-advisor", cover: 61, screens: [61, 64, 62, 63], originalScreen: 6,
+    title: ["Path Advisor", "校園地圖", "校园地图"],
+    goal: ["I want to walk from North Gate to the Library. The original app links to a web map. The native demos show a sample walk.",
+      "我想從北閘步行到圖書館。原版連至網上地圖，兩個原生版本則示範步行路線。",
+      "我想从北门步行到图书馆。原版链接到网页地图，两个原生版本则演示步行路线。"],
+    steps: [
+      ["Open Path Advisor from Home. Check that the route starts at North Gate.", "從主頁開啟校園地圖，確認起點為北閘。", "从首页打开校园地图，确认起点为北门。"],
+      ["Tap Atrium to see its location in the Academic Building, then close the details.", "輕觸 Atrium 查看它在教學大樓的位置，然後關閉詳情。", "轻点 Atrium 查看它在教学楼的位置，然后关闭详情。"],
+      ["Open Destination and search for Library. Select the main entrance.", "開啟目的地選單，搜尋 Library，選取圖書館正門。", "打开目的地列表，搜索 Library，选择图书馆正门。"],
+      ["Show the walking route via Piazza and Atrium. For live directions, tap Open live map.", "查看途經廣場和中庭的步行路線。輕觸「Open live map」查詢實際路線。", "查看途经广场和中庭的步行路线。轻点“Open live map”查询实际路线。"],
+    ],
+  },
+  {
+    id: 23, slug: "ask-alumni", cover: 58, screens: [55, 56, 66, 67, 57, 58, 9],
+    title: ["Ask Alumni", "校友助理", "校友助手"],
+    goal: ["Find an event, check bus times or look up a court booking. This demo uses sample answers to illustrate on-device assistance with Apple Intelligence or Gemini Nano via Google AICore.",
+      "查詢活動、巴士班次或場地預訂。示範以預設回覆展示 Apple Intelligence 或透過 Google AICore 運行的 Gemini Nano 如何在裝置上提供協助。",
+      "查询活动、公交班次或场地预订。演示用示例回复展示 Apple Intelligence 或通过 Google AICore 运行的 Gemini Nano 如何在设备上提供帮助。"],
+    steps: [
+      ["Tap the sparkles icon. In the original app, open Happenings to find events.", "點選星光圖示。原版請開啟 Happenings 查看活動。", "点击星光图标。原版请打开 Happenings 查看活动。"],
+      ["Type a question or choose a suggestion about events, buses or court bookings.", "輸入問題，或從活動、巴士及場地預訂中選擇建議問題。", "输入问题，或从活动、公交和场地预订中选择建议问题。"],
+      ["Ask when the next 11M leaves for Hang Hau. Open USTransit for the route.", "查詢下一班往坑口的 11M 何時開出，點選 USTransit 查看路線。", "询问下一班去坑口的 11M 何时发车，打开 USTransit 查看路线。"],
+      ["Ask about your court bookings and open the booking list to check the times.", "查詢已預訂的場地，再開啟預訂清單核對時間。", "查询已预订的场地，再打开预订列表核对时间。"],
+      ["Review the sample voice transcript, then tap Send to ask about the next event.", "核對示範語音轉寫文字，再點選「Send」查詢下一場活動。", "核对示例语音转写文本，再点击“Send”询问下一场活动。"],
+      ["Read or listen to the answer. Check the Mixer’s time, venue and price.", "閱讀或聆聽回覆，查看新年聚會的時間、地點和費用。", "阅读或收听回复，查看新年聚会的时间、地点和费用。"],
+      ["Tap View event to open Event details. Register only when you’re ready.", "點選「View event」開啟活動詳情，再決定是否報名。", "点击“View event”打开活动详情，再决定是否报名。"],
+    ],
+  },
 ]
 
 export const screenTitles: Translation[] = [
-  ["Splash screen", "啟動畫面", "启动画面"], ["Update prompt", "更新提示"], ["Onboarding", "新手導覽", "新手导览"],
+  ["Splash screen", "啟動畫面", "启动画面"], ["Update prompt", "更新提示"], ["Job Board · 4/4", "職位資訊 · 4/4", "职位信息 · 4/4"],
   ["University sign-in", "大學登入", "大学登录"], ["Login required", "需要登入", "需要登录"], ["Home", "主頁", "首页"],
   ["Announcement", "公告"], ["Happenings", "活動", "活动"], ["Event details", "活動詳情", "活动详情"],
   ["Registration form", "報名表格", "报名表格"], ["Registration preview", "預覽報名", "预览报名"], ["Registration result", "報名結果", "报名结果"],
@@ -225,4 +271,24 @@ export const screenTitles: Translation[] = [
   ["External registration", "外部報名", "外部报名"], ["Full eCard", "放大校友證", "放大校友证"], ["Coupons", "優惠券", "优惠券"],
   ["Redeem coupon", "兌換優惠券", "兑换优惠券"], ["Parking privileges", "泊車優惠", "停车优惠"], ["Apply for sports access", "申請使用權", "申请使用权"],
   ["Photo preview", "預覽相片", "预览照片"], ["Coupon QR code", "優惠券二維碼", "优惠券二维码"],
+  ["Alum eCard · 1/4", "電子校友證 · 1/4", "电子校友证 · 1/4"],
+  ["Library and Sports · 2/4", "圖書館及體育設施 · 2/4", "图书馆及体育设施 · 2/4"],
+  ["Savings · 3/4", "校友優惠 · 3/4", "校友优惠 · 3/4"],
+  ["Wallet eligibility", "錢包使用資格", "钱包使用资格"],
+  ["Save preview", "儲存預覽", "保存预览"],
+  ["Wallet QR", "錢包二維碼", "钱包二维码"],
+  ["Manage Wallet", "管理錢包", "管理钱包"],
+  ["Assistant on Home", "主頁的校友助理", "首页的校友助手"],
+  ["Suggested questions", "建議問題", "建议问题"],
+  ["Voice transcript", "語音轉寫", "语音转写"],
+  ["Event answer", "活動回覆", "活动回复"],
+  ["11M stops and arrivals", "11M 車站及到站時間", "11M 车站及到站时间"],
+  ["Saved eCards during maintenance", "維護期間已儲存的校友證", "维护期间已保存的校友证"],
+  ["Path Advisor", "校園地圖", "校园地图"],
+  ["Choose a destination", "選擇目的地", "选择目的地"],
+  ["Walking route", "步行路線", "步行路线"],
+  ["Campus location", "校園地標", "校园地标"],
+  ["Wallet payment review", "錢包付款確認", "钱包付款确认"],
+  ["Next bus", "下一班巴士", "下一班公交车"],
+  ["Court bookings", "場地預訂紀錄", "场地预订记录"],
 ]
