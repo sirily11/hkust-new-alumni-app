@@ -10,7 +10,7 @@ export function WalletEntry({ lang }: { lang: Lang }) {
     <div>
       <figure>
         <div className="wallet-example">
-          <img loading="lazy" src={media(lang === "en" ? "phone" : "iphone", "screen53.png")}
+          <img loading="lazy" src={media(lang === "en" ? "phone" : "iphone", "screen53.webp")}
             alt={t("Sample library QR in Wallet", "錢包圖書館二維碼示例", "钱包图书馆二维码示例")} />
         </div>
         <figcaption>

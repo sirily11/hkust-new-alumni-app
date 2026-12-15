@@ -1,3 +1,4 @@
+import { savePreview } from "../scripts/preview.mjs"
 import { test } from "node:test"
 import assert from "node:assert/strict"
 import { mkdir } from "node:fs/promises"
@@ -19,7 +20,7 @@ test("story feedback keeps the chosen platform and sends only selected images", 
       await document.fonts.ready
       await Promise.all(Array.from(document.querySelectorAll("dialog[open] img"), img => img.decode()))
     })
-    await page.screenshot({ path: path + "/" + name + ".png", animations: "disabled" })
+    await savePreview(page, path + "/" + name + ".webp", { animations: "disabled" })
   }
   const submissions = []
   let login = null
@@ -100,7 +101,7 @@ test("story feedback keeps the chosen platform and sends only selected images", 
   assert.ok(await submit.isDisabled())
   await dialog.locator("select").selectOption({ label: "iOS · iPhone Duo" })
   const selected = dialog.locator('.feedback-strip button[aria-pressed=true]')
-  assert.equal(await selected.locator("img").getAttribute("src"), "/media/swift/iphone-duo/screen3.png")
+  assert.equal(await selected.locator("img").getAttribute("src"), "/media/swift/iphone-duo/screen3.webp")
   await dialog.locator("textarea").fill("Make the Get Started button easier to find.")
   await selected.click()
   assert.ok(await submit.isDisabled())
@@ -185,7 +186,7 @@ test("story feedback keeps the chosen platform and sends only selected images", 
   const draft = new URL((await popup).url())
   assert.equal(draft.pathname, "/sirily11/hkust-new-alumni-app/issues/new")
   assert.match(draft.searchParams.get("body"), /放大按钮/)
-  assert.match(draft.searchParams.get("body"), /screen3.png/)
+  assert.match(draft.searchParams.get("body"), /screen3.webp/)
   assert.equal(submissions.length, 2)
 })
 
@@ -272,7 +273,7 @@ test("feedback queue survives reload, edits one comparison and submits the batch
       await Promise.all(Array.from(document.querySelectorAll("dialog[open] img"), img => img.decode()))
     })
     await page.mouse.move(0, 0)
-    await page.screenshot({ path: process.env.PREVIEWS + "/" + name + ".png", animations: "disabled" })
+    await savePreview(page, process.env.PREVIEWS + "/" + name + ".webp", { animations: "disabled" })
   }
   async function add(slug, text) {
     const story = page.locator("#" + slug)

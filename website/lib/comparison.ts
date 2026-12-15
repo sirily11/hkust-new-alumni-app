@@ -42,20 +42,20 @@ export function media(device: Device, file: string, theme: AndroidTheme = "syste
   // The folded Android cover uses the compact Android layout.
   if (device === "foldable-folded") device = "phone"
   // The original walkthrough returns Home without showing Path Advisor.
-  if (device === "original" && /^screen6[1-4]\.png$/.test(file)) file = "screen6.png"
+  if (device === "original" && /^screen6[1-4]\.webp$/.test(file)) file = "screen6.webp"
   // Wallet is a proposal. The original column only has the in-app eCard.
-  if (device === "original" && /^screen5[1-4]\.png$/.test(file)) file = "screen26.png"
+  if (device === "original" && /^screen5[1-4]\.webp$/.test(file)) file = "screen26.webp"
   // Maintenance reuses the original eCard, with a dedicated sheet in the native apps.
-  if (device === "original" && file === "screen60.png") file = "screen26.png"
+  if (device === "original" && file === "screen60.webp") file = "screen26.webp"
   // Compare each native proposal with its equivalent in the original app.
   if (device === "original") {
-    if (file === "screen65.png") file = "screen36.png"
-    if (file === "screen66.png") file = "screen13.png"
-    if (file === "screen67.png") file = "screen30.png"
-    if (file === "screen55.png") file = "screen6.png"
-    if (/^screen5[67]\.png$/.test(file)) file = "screen8.png"
-    if (file === "screen58.png") file = "screen9.png"
-    if (file === "screen59.png") file = "screen13.png"
+    if (file === "screen65.webp") file = "screen36.webp"
+    if (file === "screen66.webp") file = "screen13.webp"
+    if (file === "screen67.webp") file = "screen30.webp"
+    if (file === "screen55.webp") file = "screen6.webp"
+    if (/^screen5[67]\.webp$/.test(file)) file = "screen8.webp"
+    if (file === "screen58.webp") file = "screen9.webp"
+    if (file === "screen59.webp") file = "screen13.webp"
   }
   const directory = {
     original: "", phone: "kotlin/", foldable: "kotlin/foldable/",
@@ -63,7 +63,7 @@ export function media(device: Device, file: string, theme: AndroidTheme = "syste
     iphone: "swift/", "iphone-duo": "swift/iphone-duo/", ipad: "swift/ipad/",
   }
   if ((device === "phone" || device === "foldable") && theme !== "system" && androidThemes.includes(theme)) {
-    return "/media/" + directory[device] + theme + "/" + file.replace(/\.png$/, ".webp")
+    return "/media/" + directory[device] + theme + "/" + file
   }
   return "/media/" + directory[device] + file
 }

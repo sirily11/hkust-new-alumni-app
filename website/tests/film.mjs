@@ -1,3 +1,4 @@
+import { savePreview } from "../scripts/preview.mjs"
 import assert from "node:assert/strict"
 import { test } from "node:test"
 import { mkdir } from "node:fs/promises"
@@ -17,7 +18,7 @@ test("language picker changes the live film, voice and external captions", async
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth))
     if (process.env.FILM_PREVIEWS) {
       await mkdir(process.env.FILM_PREVIEWS, { recursive: true })
-      await page.screenshot({ path: process.env.FILM_PREVIEWS + "/" + name + ".png" })
+      await savePreview(page, process.env.FILM_PREVIEWS + "/" + name + ".webp")
     }
   }
 

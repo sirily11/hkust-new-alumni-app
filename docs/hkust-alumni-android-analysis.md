@@ -753,21 +753,21 @@ The app registers the following scenes in `474.js` (router-flux). Scenes marked 
 ### 7.1 Boot, Onboarding & Login
 
 #### 01 — Splash (`splashPage`, module `1243`)
-<img src="./screenshots/01-splash.png" alt="Splash" width="300" />
+<img src="./screenshots/01-splash.webp" alt="Splash" width="300" />
 
 - White full-screen; HKUST logo centered (`src_images_hkust`, `maxWidth:"20%", height:180, resizeMode:"contain"`).
 - Runs full boot sequence in §5.1 (version check, maintenance, onboarding, session check, push token update, barcode check, app lock).
 - No user interaction.
 
 #### 02 — Forced-update alert (shown over Splash when version/platform not listed)
-<img src="./screenshots/02-update-alert.png" alt="Update alert" width="300" />
+<img src="./screenshots/02-update-alert.webp" alt="Update alert" width="300" />
 
 - Native `Alert.alert("New version available", "Please update app to new version to continue", [Update, Cancel], {cancelable:false})`.
 - Update → App Store/Play Store URL; Cancel → Android `BackHandler.exitApp()`.
 - At analysis time Android v3.0.20 is in `supported_versions`, so this alert is not triggered now; it triggers if backend removes 3.0.20 for `android`.
 
 #### 03 — Onboarding (`onboardPage`, module `1321`)
-<img src="./screenshots/03-onboarding.png" alt="Onboarding" width="300" />
+<img src="./screenshots/03-onboarding.webp" alt="Onboarding" width="300" />
 
 - `GET /app/onboarding-screens`; each slide resolves `asset_id` via `/app/assets/id` → `file` data URI → `ImageBackground` (`resizeMode:"contain"`, black slide background).
 - Swiper: no nav buttons, pagination dots active `#013972`, inactive `#BDBEC0`, loop false. Only last slide renders green **GET STARTED** button (`marginBottom` 60 Android / 40 iOS).
@@ -776,7 +776,7 @@ The app registers the following scenes in `474.js` (router-flux). Scenes marked 
 - Live slides: “Alum eCard”, “Library and Sports”, “Savings”, “Job Board”.
 
 #### 04 — CAS / Microsoft Entra login (`casLoginPage`, module `534`)
-<img src="./screenshots/04-cas-login.png" alt="CAS login" width="300" />
+<img src="./screenshots/04-cas-login.webp" alt="CAS login" width="300" />
 
 - Nav bar **Login** with back button. `GET /app/auth/legacy-cas/url` → full-screen WebView (loading spinner while fetching URL/exchanging token; error view with Retry).
 - WebView intercepts navigation to `hk.ust.alum://*` → `POST /app/auth/legacy-cas/auth`.
@@ -784,14 +784,14 @@ The app registers the following scenes in `474.js` (router-flux). Scenes marked 
 - Screenshot shows the WebView frame with Entra OAuth URL and generic sign-in form (actual Microsoft page is remote).
 
 #### 05 — Login required placeholder (`LoginRequired`, module `1987`)
-<img src="./screenshots/05-login-required.png" alt="Login required" width="300" />
+<img src="./screenshots/05-login-required.webp" alt="Login required" width="300" />
 
 - Used for **Notifications** and **Me** tabs when `isLoggedIn()` is false (scene component chosen dynamically in `474.js`: `isLoggedIn ? NotificationsPage/MePage : LoginRequired`).
 - Layout: empty-state eCard image (`empty-ecard`, height 290), H2 **“Login to view this page”** (20px, weight 600), full-width rounded green **Login** button (padding 18) → `Actions.casLoginPage()`.
 - Still shows bottom tab bar (tab title "Notification" / "Me" per scene).
 
 #### 06 — Home (`homePage`, module `1252`)
-<img src="./screenshots/06-home.png" alt="Home" width="300" />
+<img src="./screenshots/06-home.webp" alt="Home" width="300" />
 
 - Nav title **Welcome**, bottom tabs **Home** (active), Notifications, Me.
 - **Sections:** Highlights carousel (hidden when `highlights.length === 0`; live currently empty) → icon grid swiper (2 rows × 4 icons per page; 8 icons/page, swipeable) → **News** section (2-column grid of cards) → gold **eCard** floating action button (bottom-right, 67×67 circle, `#9C6F00`, white border, opens eCard/Login) → popup modals if any (`GET /app/pop-ups`, only logged in) → bottom tab bar.
@@ -805,7 +805,7 @@ The app registers the following scenes in `474.js` (router-flux). Scenes marked 
 - **Popups:** each popup (resolved asset) shown sequentially with react-native-modal card: close `times-circle` → `POST /app/pop-ups/id/read?id=<id>` → next popup or hide.
 
 #### 07 — Home popup modal (`1274`)
-<img src="./screenshots/07-home-popup.png" alt="Home popup" width="300" />
+<img src="./screenshots/07-home-popup.webp" alt="Home popup" width="300" />
 
 - Modal width 334, white radius 10; top-right FontAwesome `times-circle` (#8E8E93, 17) → `onClose(popup.id)`; image 250×200 cover (data URI); title 16px weight 600 `#0F3A74` centered; description 14px `#6A6868` centered, line height ~20.
 - Multiple popups: closing advances `activeModalIndex`; when last is closed hide modal. Each close logs `/app/pop-ups/id/read`.
@@ -813,7 +813,7 @@ The app registers the following scenes in `474.js` (router-flux). Scenes marked 
 ### 7.2 Happenings & Event Registration
 
 #### 08 — Happenings list (`happeningsPage`, module `1322` + card `1323`)
-<img src="./screenshots/08-happenings.png" alt="Happenings" width="300" />
+<img src="./screenshots/08-happenings.webp" alt="Happenings" width="300" />
 
 - Nav **Happenings** with back. `GET /app/events` (adds `user_id` when logged in); resolves `asset_id` for each event with artwork.
 - 2-column card grid, margins 12, bottom 80; card height: 120 image + title (2 lines max visually) + separator + date row (`D MMM YYYY` or `D MMM YYYY - D MMM YYYY`).
@@ -821,7 +821,7 @@ The app registers the following scenes in `474.js` (router-flux). Scenes marked 
 - Empty state text: **“No events found”**. Live API currently returns 0 events (mockup uses sample cards).
 
 #### 09 — Happening Detail (`happeningDetailPage`, module `1324`)
-<img src="./screenshots/09-happening-detail.png" alt="Happening detail" width="300" />
+<img src="./screenshots/09-happening-detail.webp" alt="Happening detail" width="300" />
 
 - Loads `GET /app/events/id?id=<eventId>&user_id=<@USER_ID>`; resolves optional hero image.
 - Layout: full-width hero image → content margins 14 → title 22px `#0B3366` medium → date row (FontAwesome calendar, gold `#996600`) → quota row (hourglass-o) if `show_quota_left` → HTML description (`render-html`, links open external) → bottom action button (margins 24, height 40, rounded).
@@ -832,7 +832,7 @@ The app registers the following scenes in `474.js` (router-flux). Scenes marked 
 - Back button returns to Happenings.
 
 #### 10 — Registration Form (`registrationFormPage`, module `1384`)
-<img src="./screenshots/10-registration-form.png" alt="Registration form" width="300" />
+<img src="./screenshots/10-registration-form.webp" alt="Registration form" width="300" />
 
 - Props: `{ event }` (from detail or event redirect).
 - Loads `GET /app/users/me`, pre-fills ticket #0 fields for **Family Name**, **First Name**, **Student ID**, **Email**, **Mobile No.**; selects `user_type` named “Alumni” from `event.user_types`; loads `GET /app/event-price-groups?event_id=<id>`; calculates total.
@@ -850,7 +850,7 @@ The app registers the following scenes in `474.js` (router-flux). Scenes marked 
 - **PREVIEW** (green full-width) → `Actions.registrationFormPreviewPage({ event_price_groups, tickets, eventId, event, totalAmount })`.
 
 #### 11 — Registration Preview / View Summary (`registrationFormPreviewPage`, modules `1405`, `1411` overlap)
-<img src="./screenshots/11-registration-preview.png" alt="Registration preview" width="300" />
+<img src="./screenshots/11-registration-preview.webp" alt="Registration preview" width="300" />
 
 - Props from form: `{ event_price_groups, tickets, eventId, event, totalAmount }`; from “View my registration” or redirect: `{ transaction, event_registration_participants, event, tickets, eventId }`.
 - Top status banner full-width (color by status; text `Pending Payment` for `pending`/`pending_payment`, otherwise `registrationStatus(status).toUpperCase()`); italic red warning when payment incomplete; olive waitlist banner when over quota.
@@ -864,7 +864,7 @@ The app registers the following scenes in `474.js` (router-flux). Scenes marked 
 - App bar back uses custom left button (iOS shows “Back” + Fontisto angle-left; Android MaterialIcons arrow-back) → `happeningDetailPage({ eventId, enterTime, hideTabBar, type: JUMP })` (iOS) / normal back (component updates navigation left param).
 
 #### 12 — Registration Success / Status (`registrationSuccessPage`, module `1411`)
-<img src="./screenshots/12-registration-success.png" alt="Registration success" width="300" />
+<img src="./screenshots/12-registration-success.webp" alt="Registration success" width="300" />
 
 - Props: `{ eventId, tickets, event, enterTime, ... }`; loads event/pricing/payment methods; shows status banner + summary like Preview (no payment picker/checkbox).
 - **OK** gray full-width button at bottom → `Actions.happeningsPage({ hideTabBar:true, type:JUMP, refresh:{enterTime}, enterTime })`.
@@ -884,7 +884,7 @@ The app registers the following scenes in `474.js` (router-flux). Scenes marked 
 ### 7.3 Home Utilities
 
 #### 14 — USTransit (`USTransitPage`, module `1412`)
-<img src="./screenshots/13-ustransit.png" alt="USTransit" width="300" />
+<img src="./screenshots/13-ustransit.webp" alt="USTransit" width="300" />
 
 - Nav **USTransit**; status/nav background `#003366`; white sheet with top radius 10; title **Schedule** (18px weight 500).
 - Polls `GET /app/transit-schedules` every **10 seconds** (interval created in constructor, cleared on unmount); loading spinner while fetching; empty text **“No Schedule available”**.
@@ -892,7 +892,7 @@ The app registers the following scenes in `474.js` (router-flux). Scenes marked 
 - No buttons/navigation.
 
 #### 15 — Library (`libraryPage`, module `1591` + card `1592`)
-<img src="./screenshots/14-library.png" alt="Library" width="300" />
+<img src="./screenshots/14-library.webp" alt="Library" width="300" />
 
 - Nav **Library**; highlights component with `location:"library"`; refreshes when route `enterTime` changes.
 - `GET /app/subscriptions?type=library`; 2-column card grid (each card 50% width, 129px height, elevation 5): photo cover top 98px, bottom label 10px gray: `Valid Thru: <D MMM YYYY>` if `has_subscription`; `Click to apply` if `can_subscribe`; `Not applicable` otherwise.
@@ -900,14 +900,14 @@ The app registers the following scenes in `474.js` (router-flux). Scenes marked 
 - Empty text **“No subscriptions”**.
 
 #### 16 — Subscription detail (`subscriptionPage`, module `1593`)
-<img src="./screenshots/15-subscription.png" alt="Subscription" width="300" />
+<img src="./screenshots/15-subscription.webp" alt="Subscription" width="300" />
 
 - Nav **Subscription**; loads `GET /app/subscriptions/id?id=<id>` + `GET /app/users/me` (pre-fill `preferred_email`).
 - Content: title 15px bold `#0F3A74`; `application_service_description` 12px `#606060`; email input (rounded, autoCapitalize none, height 34); `application_fee_description`; blue link **Terms of Services** (`term_condition_url`); `application_discount_description`; full-width green **SUBMIT** button (height 38) → confirm Alert (`application_confirmation_description`) → payment/verify flow (§6.4B).
 - If subscription not found → centered “Subscription not found”.
 
 #### 17 — Job Board (`jobsPage`, module `1413`)
-<img src="./screenshots/16-jobs.png" alt="Jobs" width="300" />
+<img src="./screenshots/16-jobs.webp" alt="Jobs" width="300" />
 
 - Nav **Job Board**; on revisit (`enterTime` change) adds right nav button FontAwesome `info-circle` (white, 20px) → disclaimer modal (`1414`, width 320, maxHeight screen/2, text about job board + disclaimer + note, close `times-circle`).
 - `GET /app/jobs` (auth required): builds filter options from `mCategory` (`Job Category` group) and `mIndustry` split by comma (`Business Nature` group); sorts categories/industries by name; keeps `filtered_jobs`, `filtered_jobs_category`.
@@ -916,23 +916,23 @@ The app registers the following scenes in `474.js` (router-flux). Scenes marked 
 - Job cards: title 14px bold `#003366`, company 12px + “ (Referred by HKUST alumni)”, italic close date “Close on (date)”; tap → `jobDetailPage({ id: o_id })`. Empty text **“No Jobs available”**.
 
 #### 18 — Job Detail (`jobDetailPage`, module `1590`)
-<img src="./screenshots/17-job-detail.png" alt="Job detail" width="300" />
+<img src="./screenshots/17-job-detail.webp" alt="Job detail" width="300" />
 
 - Nav **Job Description**; `GET /app/jobs/id?id=<id>`; loading spinner; if missing text “Cannot find job”.
 - Content: title 15px `#0B3366`, company `#059A63`, line, Post Date, optional Close Date, Category (`mIndustry`), section **Company Details** (HTML), **Job Requirements:** (HTML), and any `mJobInfo` item titled “Application Method” → **Application Method:** (HTML). External links via `Linking.openURL`.
 
 #### 19 — News Detail (`newsDetailPage`, module `1382`)
-<img src="./screenshots/18-news-detail.png" alt="News detail" width="300" />
+<img src="./screenshots/18-news-detail.webp" alt="News detail" width="300" />
 
 - Nav **News Details**; `GET /app/news/id?id=<newsId>` + asset resolution; hero image full width, title 22px `#0B3366` medium, date `D MMM YYYY` 12px `#565656`, HTML description; links open externally. No buttons.
 
 #### 20 — Highlight Detail (`highlightDetailPage`, module `1383`)
-<img src="./screenshots/19-highlight-detail.png" alt="Highlight detail" width="300" />
+<img src="./screenshots/19-highlight-detail.webp" alt="Highlight detail" width="300" />
 
 - Nav **Highlight Details**; purely props-driven (`description`, `highlightTitle`, `file`, `display_date` passed from Home/Library/etc. highlights carousel). Same layout as News Detail (hero image, title, date, HTML). No API call.
 
 #### 21 — Notifications tab (`notificationsPage`, module `1375` + item `1376` + empty `1378` + routing `1377`)
-<img src="./screenshots/20-notifications.png" alt="Notifications" width="300" />
+<img src="./screenshots/20-notifications.webp" alt="Notifications" width="300" />
 
 - Logged in: Nav **Notification**, bottom tabs with Notifications active. `GET /app/notifications` with `{status:'sent', type:'push'}`.
 - Empty state (0 items): empty image (`empty-no_notifications`) with H2 **“No notifications”**.
@@ -940,34 +940,34 @@ The app registers the following scenes in `474.js` (router-flux). Scenes marked 
 - Logged out: scene renders `LoginRequired` (screenshot 05).
 
 #### 22 — Me tab (`mePage`, module `1380` + membership rows `1381`)
-<img src="./screenshots/21-me.png" alt="Me" width="300" />
+<img src="./screenshots/21-me.webp" alt="Me" width="300" />
 
 - Logged in: Nav **Me**, bottom tabs with Me active. Loads `GET /app/subscriptions?type=alumni_association` (and checks `@USER_APPLOCK_PIN` for row subtitle).
 - Rows: **Edit Profile** → `editProfilePage`; **Push Notification** → `pushNotificationPage`; **Passcode App Lock** (right note “Click to Modify” if PIN set else “Click to Configure”) → `appLockPage({ hasPin, checkHasPin })`; divider; subscription rows: title `description` if `has_subscription` (with note `Valid thru <D MMM YYYY>` unless expiry year 3000) else `name`; if not subscribed shows right “Click to apply”; tap behavior: subscribed → no-op; `application_method === 'web'` and URL present → `Linking.openURL(application_extenral_url)`; `application_method === 'app'` → `subscriptionPage({ subscription_id: id })`; divider; **Terms of Service** → `termsPage`; **Privacy Policy** → `privacyPage`; divider; **Logout** centered red `#ed1b2f` → logout flow with ProgressDialog “Loading...”.
 - Logged out: `LoginRequired` (screenshot 05).
 
 #### 23 — Edit Profile (`editProfilePage`, module `2083`)
-<img src="./screenshots/22-edit-profile.png" alt="Edit profile" width="300" />
+<img src="./screenshots/22-edit-profile.webp" alt="Edit profile" width="300" />
 
 - Nav **Edit Profile**; loads `GET /app/sis/countries` and `GET /app/users/me?photo=true`.
 - Fields: Email, Mobile Country Code (number-pad, maxLength 3), **Mobile Phone Number \*** (number-pad, maxLength 24), **Mailing Address 1 \*** (maxLength 55), Mailing Address 2/3/4 (maxLength 55), Country picker for mailing address (opens modal picker with search), postal code, current location country picker, city, state fields (shown based on country selection; changing country resets state).
 - **Confirm** → validation alerts joined by newline: Mobile Phone Number required, Mailing Address 1 required, Mailing Address Country required, Current Location Country required → `PATCH /app/users/me` with all fields in `{user:{...}}` → on 200 refetch me → toast **“Successfully updated profile”**.
 
 #### 24 — Push Notification settings (`pushNotificationPage`, module `2086`)
-<img src="./screenshots/23-push-notifications.png" alt="Push notifications" width="300" />
+<img src="./screenshots/23-push-notifications.webp" alt="Push notifications" width="300" />
 
 - Nav **Push Notification**; `GET /app/push-notification-settings`; list rows with name + NativeBase Switch.
 - Switch toggle → `PATCH /app/push-notification-settings/id?id=<id>` body `{push_notification_setting:{enabled: !current}}` → refetch list; ProgressDialog visible while saving (“Saving...”). Error alert on failure.
 
 #### 25 — App Lock settings (`appLockPage`, module `2087`)
-<img src="./screenshots/24-app-lock-settings.png" alt="App lock settings" width="300" />
+<img src="./screenshots/24-app-lock-settings.webp" alt="App lock settings" width="300" />
 
 - From Me with nav title **Passcode App Lock** (no PIN state shown): large `phonelink-lock` icon 150, title **Passcode Lock**, explanatory text, list row **Turn Passcode On** (blue `#2B7EC6`), note about deleting/reinstalling if forgotten.
 - With PIN set: rows **Turn Passcode Off**, **Change Passcode**, explanatory text, biometric switch row (**Unlock with Face ID / Touch ID / Fingerprint**).
 - Selecting On/Change opens choose-PIN screen (react-native-pincode 4-digit circle UI, titles “Enter a passcode” / “Re-enter your new passcode”, subtitle “ ”); saves/overwrites `@USER_APPLOCK_PIN` and calls parent `checkHasPin`.
 
 #### 26 — App Lock / PIN gate (enter mode, module `2087`)
-<img src="./screenshots/25-pin-lock.png" alt="PIN lock" width="300" />
+<img src="./screenshots/25-pin-lock.webp" alt="PIN lock" width="300" />
 
 - Full-screen hide nav/tab when opened from Splash or background resume. Title **“Enter your HKUST Alumni Passcode”** (300 weight), 4 circles (outlined empty/filled dark), numeric keypad circles 80px, delete key; bottom-left biometric button when supported/enabled (fails silently/console log; `maxAttempts:9999`).
 - Correct PIN → `Actions.homePage({ hasPin:true, unlocked:true, type: REPLACE })`. Wrong PIN → attempts/delay logic from react-native-pincode (`delayBetweenAttempts:1000`).
@@ -975,7 +975,7 @@ The app registers the following scenes in `474.js` (router-flux). Scenes marked 
 ### 7.4 eCard, Savings, Parking, Facilities
 
 #### 27 — Alum eCard (`studentCardPage`, module `1594`)
-<img src="./screenshots/26-ecard.png" alt="Alum eCard" width="300" />
+<img src="./screenshots/26-ecard.webp" alt="Alum eCard" width="300" />
 
 - Nav **Alum eCard**; if not logged in → `casLoginPage()`. Locks orientation to portrait, saves current app brightness and sets brightness to **1.0**, restores on unmount; reloads eCards every 15 min (900,000 ms) and dynamic QR every 30 s.
 - Data: `GET /app/users/me/ecards` (cached to `@ECARD_DETAILS`; used if offline or system status false; otherwise fetched fresh when system operational), `GET /app/users/me/qrcode` → `qrCodeValue` + `expireAtUnix`.
@@ -985,7 +985,7 @@ The app registers the following scenes in `474.js` (router-flux). Scenes marked 
 - `cardImagePage` (`2152`): title set via navigation params to `selectedEcard.service_name`; full-screen WebView `source={{html: selectedEcard.ecard_html}}`.
 
 #### 28 — Savings (`savingsPage`, module `1982`)
-<img src="./screenshots/27-savings.png" alt="Savings" width="300" />
+<img src="./screenshots/27-savings.webp" alt="Savings" width="300" />
 
 - Nav **Savings**; top tabs **Alumni Offers**, **Campus Offers**, **Coupons**. Coupons tab is rendered only if coupons array length > 0; coupons are fetched only when logged in (`getCoupons` returns early if not logged in), so logged-out users see only the two offer tabs. `activeTab` route param (e.g. `2` from coupon notification) selects initial tab when Coupons data is loaded and other tabs finished.
 - Each tab content: optional Highlights card (`location:"coupon"`) → filter button row (`1984`: “Filter” with FontAwesome filter icon, opens modal with search, multi-select keywords, “Remove all”, “Filter selected”) → 2-column offer cards / coupon cards.
@@ -995,12 +995,12 @@ The app registers the following scenes in `474.js` (router-flux). Scenes marked 
 - **Offer detail (`offersDetailPage`, `1992`):** nav title from param (e.g. “Alumni Offers”); ScrollView: thumbnail (width screen-120, marginLeft 60/top 30, URL prefix), title 22px medium `#0B3366`, HTML description, optional openingHours centered gold 12px, optional contact HTML-stripped centered gray 12px; links open externally.
 
 #### 29 — Offer Detail (`offersDetailPage`, module `1992`)
-<img src="./screenshots/28-offers-detail.png" alt="Offer detail" width="300" />
+<img src="./screenshots/28-offers-detail.webp" alt="Offer detail" width="300" />
 
 - Shown above; mockup uses “Hong Kong Raw Honey” live offer.
 
 #### 30 — Parking (`parkingPage`, modules `1993`, `1994`, `1995`)
-<img src="./screenshots/29-parking.png" alt="Parking" width="300" />
+<img src="./screenshots/29-parking.webp" alt="Parking" width="300" />
 
 - Nav **Parking**; background `#f3f4f6`; highlights component (`location:"parking"`); `GET /app/parking-privileges` (loaded on mount; loading spinner; error toast title “Error”).
 - Privilege cards (`1994`): white card margins 8, height 80, bold 16px navy name, 13px validity “Validity: YYYY-MM-DD ~ YYYY-MM-DD”, green rounded **Details** button (80×32).
@@ -1008,7 +1008,7 @@ The app registers the following scenes in `474.js` (router-flux). Scenes marked 
 - Live mockup shows modal open over cards.
 
 #### 31 — Facilities Booking (`facilityBookingPage`, module `1997`)
-<img src="./screenshots/30-facility-booking.png" alt="Facility booking" width="300" />
+<img src="./screenshots/30-facility-booking.webp" alt="Facility booking" width="300" />
 
 - Nav **Facilities Booking** (no border under nav). On mount: `GET /app/fbs/status` (if `data.status === 'unavailable'` shows alert message), `GET /app/fbs/facility-types`, `GET /app/fbs/bookings?start_date=today&end_date=tomorrow`, `GET /app/subscriptions?type=sports`.
 - Subscription logic: first sports subscription (`subscriptions[0]`); if none or not `has_subscription` → open Apply-access modal (`1998`: “Apply for access / Apply for access right to sports facilities” with Apply Now → `subscriptionPage({subscription_id: subscriptions[0].id})` + close modal; if not `can_subscribe` variant shows “Subscription required” text and Back; Maybe later/Back/close call `Actions.pop()`). If `has_subscription`: `can_subscribe && apply_type === 'New'` → apply modal; `can_subscribe && apply_type === 'Renew'` and expiry within 31 days (`showRenewModal`) → renew modal (`2033`: title “Access right expired” if expiry date is past else “Access right is about to expire”, message, **Renew Now** → `subscriptionPage` + close, **Maybe later** → pop if expired else close modal).
@@ -1017,7 +1017,7 @@ The app registers the following scenes in `474.js` (router-flux). Scenes marked 
 - **Requires logged in** effectively (subscriptions/fbs return 4031 otherwise → session expired handling). Home gates `sports` icon behind login.
 
 #### 32 — Facility Calendar / Timeslot / Booking (`calendarPage`, module `2037`)
-<img src="./screenshots/31-calendar-booking.png" alt="Facility calendar" width="300" />
+<img src="./screenshots/31-calendar-booking.webp" alt="Facility calendar" width="300" />
 
 - Nav title = `pageTitle` (facility type name) or **Sports Facilities** default; status/nav `#0B3366`.
 - Dark blue header with calendar strip (`react-native-calendar-strip`, height 80, white text, selected/highlight date gold `#FAA433`, left/right AntDesign chevrons) → white sheet with top radius 25; date header `dddd, DD MMMM`; loading spinner while fetching.
@@ -1029,26 +1029,26 @@ The app registers the following scenes in `474.js` (router-flux). Scenes marked 
 - Selecting a new date when not booking re-fetches timeslots; navigating back refreshes page title.
 
 #### 33 — Sports Facilities application (dead scene `2034` + stub `2036`)
-<img src="./screenshots/32-sports-apply.png" alt="Sports apply" width="300" />
+<img src="./screenshots/32-sports-apply.webp" alt="Sports apply" width="300" />
 
 - `sportsFacilitiesApplyNowPage` (`2034`) is not linked from anywhere; static content: title **Sport facilities**, intro text, disabled email input `test@gmail.com`, service lines (“Sports Facilities Access”, “User can have physical access to the sport facilities priveleges”, “HK$xxxx for 1 year”), **Terms of Services** text, waiver note, green **Submit** button → Alert personal-data consent Cancel/OK → `sportsFacilitiesPaymentPage()`.
 - `sportsFacilitiesPaymentPage` (`2036`) is a stub rendering “Payment here”. For native implementation, prefer real subscription flow (`subscriptionPage` + payment WebView) or implement this flow end-to-end.
 
 #### 34 — First-login Privacy Policy (`privacyPolicyPage`, module `2164`)
-<img src="./screenshots/33-privacy-policy.png" alt="Privacy policy" width="300" />
+<img src="./screenshots/33-privacy-policy.webp" alt="Privacy policy" width="300" />
 
 - Nav **Privacy Policy**; `GET /app/static/privacy` → `data.html` rendered in HTML renderer inside ScrollView (padding 20, bottom 40); links open externally.
 - Bottom centered rounded navy `#1E3E71` button (245×40, radius 30) **Agree and Proceed** → 1s wait → store token/id/`@AGREED_PRIVACY_POLICY='done'` → `RNRestart.Restart()`.
 - If loading fails → alert ERROR message (spinner while loading).
 
 #### 35 — Upload Profile Image (`uploadProfileImagePage`, module `2157`)
-<img src="./screenshots/34-upload-profile.png" alt="Upload profile" width="300" />
+<img src="./screenshots/34-upload-profile.webp" alt="Upload profile" width="300" />
 
 - Nav **My Profile**; `GET /app/users/me`; shows circular photo placeholder or selected photo preview (`data:image/jpg;base64,...`), read-only **Last Name** / **First Name**, full-width **Upload** button (`#999` disabled until image selected, `#0B3366` ready, label “Uploaded” after success), ProgressDialog “Loading...”.
 - Screenshot 34 shows initial state (no photo selected). See §5.7 for picker/crop/upload/alert details.
 
 #### 36 — Maintenance (`maintenancePage`, module `2153`)
-<img src="./screenshots/35-maintenance.png" alt="Maintenance" width="300" />
+<img src="./screenshots/35-maintenance.webp" alt="Maintenance" width="300" />
 
 - Hidden nav bar; white screen centered: maintenance illustration (`empty-maintenance`, 290px height), H2 **“Oops...”** (20px weight 600 `#141616`, marginTop 50), gray text (12px `#828282`, width 351) **“Our system is currently under maintenance, please come back later.”**
 - If `@ECARD_DETAILS` exists: green `#059A63` rounded button **VISIT ECARD** (140×31) → `studentCardPage()`. Auto-returns to mainPage when system status becomes true (on mount, on `AppState` active, and when `enterTime` changes).

@@ -13,7 +13,7 @@ test("native comparison timelines use each flow's screenshots and match the step
         assert.equal(layer.duration, scene.duration, id)
         return layer.src
       }))
-      assert.deepEqual(new Set(screens), new Set(story.screens.map(n => media(device, "screen" + n + ".png"))), id)
+      assert.deepEqual(new Set(screens), new Set(story.screens.map(n => media(device, "screen" + n + ".webp"))), id)
       const boundaries = new Set()
       let frame = 0
       for (const scene of scenes) {
@@ -28,11 +28,11 @@ test("native comparison timelines use each flow's screenshots and match the step
 
 test("maintenance opens saved cards in a sheet and only shows Home after recovery", () => {
   const story = stories.find(s => s.slug === "maintenance")
-  assert.equal(media("original", "screen60.png"), "/media/screen26.png")
+  assert.equal(media("original", "screen60.webp"), "/media/screen26.webp")
   for (const device of [...models.android, ...models.ios]) {
     const { scenes } = walkthrough(story, device)
     assert.deepEqual(scenes.map(scene => scene.layers[0].src),
-      [1, 35, 60, 6].map(id => media(device, "screen" + id + ".png")))
+      [1, 35, 60, 6].map(id => media(device, "screen" + id + ".webp")))
     assert.equal(scenes[2].transition.type, "slide-up")
     assert.equal(scenes[3].transition.type, "crossfade")
   }
@@ -43,7 +43,7 @@ test("onboarding opens a four-page sheet and dismisses it to Home", () => {
   for (const device of [...models.android, ...models.ios]) {
     const { scenes } = walkthrough(story, device)
     assert.deepEqual(scenes.map(scene => scene.layers[0].src),
-      [1, 48, 49, 50, 3, 6].map(id => media(device, "screen" + id + ".png")))
+      [1, 48, 49, 50, 3, 6].map(id => media(device, "screen" + id + ".webp")))
     assert.equal(scenes[1].transition.type, "slide-up")
     assert.ok(scenes.slice(2).every(scene => scene.transition.type === "crossfade"))
   }
@@ -54,19 +54,19 @@ test("required updates open a sheet over the splash screen before Home", () => {
   for (const device of [...models.android, ...models.ios]) {
     const { scenes } = walkthrough(story, device)
     assert.deepEqual(scenes.map(scene => scene.layers[0].src),
-      [1, 2].map(id => media(device, "screen" + id + ".png")))
+      [1, 2].map(id => media(device, "screen" + id + ".webp")))
     assert.equal(scenes[1].transition.type, "slide-up")
   }
 })
 
 test("Ask Alumni and Happenings both end at Event details before registration", () => {
   const story = stories.find(s => s.slug === "ask-alumni")
-  assert.deepEqual(story.screens.map(id => media("original", "screen" + id + ".png")),
-    [6, 8, 13, 30, 8, 9, 9].map(id => "/media/screen" + id + ".png"))
+  assert.deepEqual(story.screens.map(id => media("original", "screen" + id + ".webp")),
+    [6, 8, 13, 30, 8, 9, 9].map(id => "/media/screen" + id + ".webp"))
   for (const device of [...models.android, ...models.ios]) {
     const { scenes } = walkthrough(story, device)
     assert.deepEqual(scenes.map(scene => scene.layers[0].src),
-      [55, 56, 66, 67, 57, 58, 9].map(id => media(device, "screen" + id + ".png")))
+      [55, 56, 66, 67, 57, 58, 9].map(id => media(device, "screen" + id + ".webp")))
     assert.deepEqual(scenes.slice(1).map(scene => scene.transition.type),
       ["slide-up", "crossfade", "crossfade", "crossfade", "crossfade", "slide-left"])
   }
@@ -74,11 +74,11 @@ test("Ask Alumni and Happenings both end at Event details before registration", 
 
 test("native wallet review comes between payment and the event pass", () => {
   const story = stories.find(s => s.slug === "events")
-  assert.equal(media("original", "screen65.png"), "/media/screen36.png")
+  assert.equal(media("original", "screen65.webp"), "/media/screen36.webp")
   for (const device of [...models.android, ...models.ios]) {
     const { scenes } = walkthrough(story, device)
     assert.deepEqual(scenes.slice(-3).map(scene => scene.layers[0].src),
-      [36, 65, 12].map(id => media(device, "screen" + id + ".png")))
+      [36, 65, 12].map(id => media(device, "screen" + id + ".webp")))
     assert.equal(scenes.at(-2).transition.type, "slide-up")
   }
 })
@@ -101,11 +101,11 @@ test("Path Advisor follows Wallet and shows landmark details, search and directi
   for (const device of [...models.android, ...models.ios]) {
     const { scenes } = walkthrough(story, device)
     assert.deepEqual(scenes.map(scene => scene.layers[0].src),
-      route.map(id => media(device, "screen" + id + ".png")))
+      route.map(id => media(device, "screen" + id + ".webp")))
     assert.deepEqual(scenes.map(scene => scene.transition.type),
       ["slide-left", "slide-up", "slide-up", "slide-left"])
   }
-  for (const id of route) assert.equal(media("original", "screen" + id + ".png"), "/media/screen6.png")
+  for (const id of route) assert.equal(media("original", "screen" + id + ".webp"), "/media/screen6.webp")
 })
 
 test("display choices are independent and carried into paired previews", () => {
@@ -131,14 +131,14 @@ test("Android palettes switch stills and walkthroughs across both fold positions
   const home = stories.find(s => s.slug === "home")
   for (const device of ["phone", "foldable", "foldable-folded"]) {
     const base = device === "foldable" ? "/media/kotlin/foldable/" : "/media/kotlin/"
-    assert.equal(media(device, "screen6.png", "system"), base + "screen6.png")
+    assert.equal(media(device, "screen6.webp", "system"), base + "screen6.webp")
     for (const theme of ["ocean", "jade", "iris", "coral"]) {
       const expected = base + theme + "/screen6.webp"
-      assert.equal(media(device, "screen6.png", theme), expected)
+      assert.equal(media(device, "screen6.webp", theme), expected)
       assert.equal(walkthrough(home, device, theme).scenes[0].layers[0].src, expected)
     }
   }
   for (const other of ["original", "iphone", "ipad", "iphone-duo"]) {
-    assert.equal(media(other, "screen6.png", "iris"), media(other, "screen6.png"))
+    assert.equal(media(other, "screen6.webp", "iris"), media(other, "screen6.webp"))
   }
 })

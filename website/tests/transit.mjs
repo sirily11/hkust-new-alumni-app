@@ -1,3 +1,4 @@
+import { savePreview } from "../scripts/preview.mjs"
 import { test } from "node:test"
 import assert from "node:assert/strict"
 import { readFile, mkdir } from "node:fs/promises"
@@ -19,7 +20,7 @@ test("transit routes provide ordered stops in both campus directions", async () 
       }
     }
   }
-  assert.equal(media("original", "screen59.png"), "/media/screen13.png")
+  assert.equal(media("original", "screen59.webp"), "/media/screen13.webp")
 })
 
 test("tapping 11M expands both native previews and the back button restores the list", async t => {
@@ -44,7 +45,7 @@ test("tapping 11M expands both native previews and the back button restores the 
     if (process.env.PREVIEWS) {
       await mkdir(process.env.PREVIEWS, { recursive: true })
       await page.mouse.move(0, 0)
-      await stage.screenshot({ animations: "disabled", path: process.env.PREVIEWS + "/transit-" + name + ".png" })
+      await savePreview(stage, process.env.PREVIEWS + "/transit-" + name + ".webp", { animations: "disabled" })
     }
   }
   await check(135, "overview")

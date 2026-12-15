@@ -255,7 +255,7 @@ export function StoryFeedback({ lang, story, mode, destination, onClose, onSave,
               return <button key={id} type="button" aria-pressed={selected}
                 onClick={() => setScreens(selected ? screens.filter(n => n !== id) : [...screens, id])}>
                 <span>{columns.map(({ app, device }) =>
-                  <img key={app + device} src={media(device, "screen" + id + ".png", selection.selected.androidTheme)} alt={appName(lang, app, device)} />
+                  <img key={app + device} src={media(device, "screen" + id + ".webp", selection.selected.androidTheme)} alt={appName(lang, app, device)} />
                 )}</span>
                 {t(...screenTitles[id - 1])}
                 {selected && <Check size={18} strokeWidth={3} />}
@@ -343,7 +343,7 @@ function QueueList({ lang, queue, destination }: { lang: Lang, queue: QueueActio
         const platforms = columns.map(({ app, device }) => appName(lang, app, device)).join(", ")
         return <li key={i}>
           <button type="button" onClick={() => queue.onEdit(i)} aria-label={t("Edit feedback", "編輯意見", "编辑意见") + " " + (i + 1)}>
-            <img src={media(columns[0].device, "screen" + screens[0] + ".png", selected.androidTheme)} alt="" />
+            <img src={media(columns[0].device, "screen" + screens[0] + ".webp", selected.androidTheme)} alt="" />
             <span>
               <strong>{t(...story.title)}</strong>
               <small>{platforms} · {screens.map(id => "#" + id).join(", ")}</small>

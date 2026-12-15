@@ -50,7 +50,7 @@ function comparison(frame: number, original: string): Project {
       for (const offset of shift ? [0, 1] : [0]) {
         const screen = screens[(index + offset) % screens.length]
         add(platform + " screen " + offset, x - 89, y + 6, {
-          kind: "image", src: "/media/" + directory + "screen" + screen + ".png",
+          kind: "image", src: "/media/" + directory + "screen" + screen + ".webp",
           width: 178, height: 400, radius: 25, fit: "cover", opacity: offset ? shift : 1,
         })
       }
@@ -80,10 +80,10 @@ export function StoryMotion({ lang }: { lang: Lang }) {
   }, [])
   const failPreview = useCallback(() => setFailed(true), [])
   return <div className="story-motion">
-    {!failed && <MotionCanvas project={project} playing={playing} resolveAsset={resolveAsset} poster="/media/swift/screen6.png"
+    {!failed && <MotionCanvas project={project} playing={playing} resolveAsset={resolveAsset} poster="/media/swift/screen6.webp"
       label={t("Compare the original with iOS and Android", "對照原版、iOS 和 Android 的操作步驟", "对照原版、iOS 和 Android 的操作步骤")} onFailure={failPreview} />}
     {failed ? <div className="still-pair">{["", "kotlin/", "swift/"].map((app, i) =>
-      <img key={app} src={"/media/" + app + "screen6.png"} alt={[original, "Android", "iOS"][i]} />)}</div>
+      <img key={app} src={"/media/" + app + "screen6.webp"} alt={[original, "Android", "iOS"][i]} />)}</div>
     : <button onClick={() => setPlaying(!playing)} aria-label={playing ? t("Pause preview", "暫停預覽", "暂停预览") : t("Play preview", "播放預覽", "播放预览")}>
       {playing ? <Pause size={16} fill="currentColor" /> : <Play size={16} fill="currentColor" />}
     </button>}

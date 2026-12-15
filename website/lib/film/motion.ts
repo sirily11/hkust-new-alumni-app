@@ -72,7 +72,7 @@ export function scene(frame: number, lang: Lang): Project {
       x = cx - w / 2,
       y = cy - h / 2
     r(x - 9, y - 9, w + 18, h + 18, navy, 38)
-    put("image", x, y, { src: "/media/" + src + ".png", width: w, height: h, radius: 30, fit: "fill" })
+    put("image", x, y, { src: "/media/" + src + ".webp", width: w, height: h, radius: 30, fit: "fill" })
   }
   function sea() {
     r(0, 0, 1280, 720, sky, 0, { gradient: { angle: 90, colors: [sky, "#ffe6ad"] } })

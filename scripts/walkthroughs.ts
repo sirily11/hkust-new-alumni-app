@@ -33,7 +33,7 @@ for (const story of stories) {
     views.forEach((id, i) => {
       const file = original
         ? readdirSync("docs/screenshots").find(name => name.startsWith(String(id).padStart(2, "0") + "-"))!
-        : `screen${id}.png`
+        : `screen${id}.webp`
       inputs.push("-framerate", "20", "-i", `docs/${app}/${file}`)
       filters.push(`[${i}:v]scale=${width}:-2,setsar=1,format=yuv444p,loop=loop=-1:size=1,trim=duration=${interval + 0.4}[s${i}]`)
       if (i) {

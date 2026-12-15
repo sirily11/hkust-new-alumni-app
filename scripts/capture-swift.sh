@@ -11,19 +11,19 @@ case "$layout" in
   ipad-landscape|iphone-duo-unfolded) output=docs/swift/$layout; wallet_name=; agent_prefix= ;;
   *) echo "Choose iphone, ipad, ipad-landscape, iphone-duo or iphone-duo-unfolded" >&2; exit 1 ;;
 esac
+. ./scripts/capture-screen.sh
 id=lab.alumni.preview
 xcodebuild -project ios/Alumni.xcodeproj -scheme Alumni -configuration Debug \
   -destination "platform=iOS Simulator,id=$device" -derivedDataPath "$build" build
 xcrun simctl install "$device" "$build/Build/Products/Debug-iphonesimulator/Alumni.app"
 xcrun simctl status_bar "$device" override --time "9:41" --batteryState charging --batteryLevel 100
 trap 'xcrun simctl status_bar "$device" clear' EXIT
-. ./scripts/capture-screen.sh
 mkdir -p "$output" docs/previews/wallet docs/previews/ask-alumni
 for i in ${SCREENS:-$(seq 1 67)}; do
   capture_screen "$i"
   set --
   case "$layout" in
-    ipad-landscape|iphone-duo-unfolded) target="$output/screen$i.png" ;;
+    ipad-landscape|iphone-duo-unfolded) target="$output/screen$i.webp" ;;
   esac
   if [ -n "$wallet" ]; then set -- -previewWallet YES "-$wallet" YES; fi
   capture=
@@ -39,7 +39,8 @@ for i in ${SCREENS:-$(seq 1 67)}; do
       if [ -s "$capture" ]; then break; fi
       sleep 0.2
     done
-    mv "$capture" "$target"
+    cwebp -quiet -q 92 "$capture" -o "$target"
+    mv "$capture" "$build/screen$i.png"
     continue
   fi
   # Let the launch and sheet animations finish before capture.
@@ -56,5 +57,5 @@ for i in ${SCREENS:-$(seq 1 67)}; do
       dimensions=$(sips -g pixelWidth -g pixelHeight "$build/screen$i.png" | awk '/pixelWidth/{w=$2} /pixelHeight/{print (w>$2?"ipad-landscape":"ipad")}')
       if [ "$dimensions" != "$layout" ]; then echo "Rotate the simulator to $layout first" >&2; exit 1; fi ;;
   esac
-  cp "$build/screen$i.png" "$target"
+  cwebp -quiet -q 92 "$build/screen$i.png" -o "$target"
 done
