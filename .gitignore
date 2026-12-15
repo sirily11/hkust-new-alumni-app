@@ -9,3 +9,16 @@ node_modules/
 *.tsbuildinfo
 next-env.d.ts
 /website/public/media/
+
+# Native projects
+.gradle/
+.kotlin/
+.idea/
+build/
+local.properties
+xcuserdata/
+DerivedData/
+
+/website/.env*
+
+/website/public/motionswift/

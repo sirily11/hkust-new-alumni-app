@@ -19,21 +19,13 @@ export function Diagram() {
   </div>
 }
 
-export function Phones({ screens }: { screens: number[] }) {
-  return <div className={"cover phones n" + screens.length} aria-hidden>
-    {screens.map(id => <div className="phone" key={id}>
-      <img src={'/media/screen' + id + '.png'} alt="" fetchPriority="high" />
-    </div>)}
-  </div>
-}
-
 export function Byline({ lang, minutes }: { lang: Lang, minutes: number }) {
   const l = labels(lang)
   return <div className="byline">
-    <img src="/icon.svg" alt="" width="36" height="36" />
+    <img src="/icon.png" alt="" width="36" height="36" />
     <div>
       <strong>{l.author}</strong>
-      <span><time dateTime="2026-12-15">{l.date}</time> · {translate(lang)(minutes + " min read", "閱讀時間 " + minutes + " 分鐘")}</span>
+      <span><time dateTime="2026-12-15">{l.date}</time> · {translate(lang)(minutes + " min read", "閱讀時間 " + minutes + " 分鐘", "阅读时间 " + minutes + " 分钟")}</span>
     </div>
   </div>
 }

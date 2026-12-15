@@ -1,0 +1,1042 @@
+[
+  {
+    "id": 1,
+    "title": "HKUST Alumni",
+    "image": "logo-hkust.png"
+  },
+  {
+    "id": 2,
+    "title": "Update available",
+    "over": 1,
+    "copy": "Update the Alumni app to continue using campus services.",
+    "action": "Update now"
+  },
+  {
+    "id": 3,
+    "title": "Job Board",
+    "image": "onboard-4.jpg",
+    "copy": "Find your next opportunity through the HKUST alumni network.",
+    "action": "Get started",
+    "next": 6
+  },
+  {
+    "id": 4,
+    "title": "University sign-in",
+    "image": "logo-hkust.png",
+    "headline": "Sign in to HKUST Alumni",
+    "copy": "Use your university account to access alumni services.",
+    "rows": [
+      {
+        "label": "Email or phone",
+        "detail": "Your HKUST account"
+      },
+      {
+        "label": "Password",
+        "detail": "••••••••"
+      }
+    ],
+    "action": "Next",
+    "next": 33
+  },
+  {
+    "id": 5,
+    "title": "Notifications",
+    "image": "empty-no_notifications.png",
+    "headline": "Sign in to view your alerts",
+    "copy": "Get event reminders and updates about your memberships.",
+    "action": "Sign in",
+    "next": 4
+  },
+  {
+    "id": 6,
+    "title": "HKUST Alumni",
+    "image": "onboard-2.jpg",
+    "headline": "Library & sports access",
+    "next": 19,
+    "grid": [
+      {
+        "label": "Happenings",
+        "image": "icon-happenings.png",
+        "target": 8
+      },
+      {
+        "label": "Jobs",
+        "image": "icon-job_board.png",
+        "target": 16
+      },
+      {
+        "label": "Savings",
+        "image": "icon-savings.png",
+        "target": 27
+      },
+      {
+        "label": "Sports",
+        "image": "icon-sports.png",
+        "target": 30
+      },
+      {
+        "label": "Library",
+        "image": "icon-library.png",
+        "target": 14
+      },
+      {
+        "label": "Transit",
+        "image": "icon-transit.png",
+        "target": 13
+      },
+      {
+        "label": "Give",
+        "image": "icon-donation.png",
+        "target": 37
+      },
+      {
+        "label": "Transcript",
+        "image": "icon-transcript.png",
+        "target": 39
+      }
+    ],
+    "section": "Campus news",
+    "rows": [
+      {
+        "label": "Prof. Nancy Ip receives UNESCO honor",
+        "detail": "13 Nov 2026",
+        "target": 18,
+        "image": "news-1.jpg"
+      },
+      {
+        "label": "HKUST bionic eye redefines human vision",
+        "detail": "9 Nov 2026",
+        "target": 18,
+        "image": "news-2.jpg"
+      }
+    ]
+  },
+  {
+    "id": 7,
+    "title": "Welcome to HKUST Alumni",
+    "over": 6,
+    "image": "empty-ecard.png",
+    "copy": "Explore campus services, events and exclusive alumni offers.",
+    "action": "Explore Home",
+    "next": 6
+  },
+  {
+    "id": 8,
+    "title": "Happenings",
+    "tabs": [
+      "Upcoming",
+      "My events"
+    ],
+    "image": "onboard-3.jpg",
+    "headline": "Alumni New Year Mixer",
+    "copy": "15 Jan 2027   ·   Clear Water Bay",
+    "next": 9,
+    "section": "More events",
+    "rows": [
+      {
+        "label": "Spring Golf Day",
+        "detail": "17 Feb   ·   Discovery Bay",
+        "target": 9,
+        "image": "src_images_facility_golf.png"
+      },
+      {
+        "label": "Alumni Tech Forum",
+        "detail": "20 Mar   ·   On campus",
+        "target": 9,
+        "image": "news-2.jpg"
+      },
+      {
+        "label": "Family Day & Campus Reunion",
+        "detail": "28 Mar   ·   On campus",
+        "target": 40,
+        "image": "onboard-2.jpg"
+      }
+    ]
+  },
+  {
+    "id": 9,
+    "title": "Event details",
+    "image": "onboard-3.jpg",
+    "headline": "Alumni New Year Mixer",
+    "copy": "Reconnect with classmates and meet alumni from across the university. Light refreshments will be served.",
+    "rows": [
+      {
+        "label": "Friday, 15 January 2027",
+        "detail": "6:30 – 9:30 pm"
+      },
+      {
+        "label": "University Center",
+        "detail": "Clear Water Bay, HKUST"
+      },
+      {
+        "label": "HK$280 per person",
+        "detail": "23 places remaining"
+      }
+    ],
+    "action": "Register",
+    "next": 10
+  },
+  {
+    "id": 10,
+    "title": "Registration",
+    "section": "Ticket 1   ·   Alumni",
+    "rows": [
+      {
+        "label": "Family name",
+        "detail": "Chan"
+      },
+      {
+        "label": "Given name",
+        "detail": "Tai Man"
+      },
+      {
+        "label": "Student ID",
+        "detail": "20•••34"
+      },
+      {
+        "label": "Email",
+        "detail": "tmchan@example.org"
+      },
+      {
+        "label": "Mobile",
+        "detail": "+852 5555 0182"
+      },
+      {
+        "label": "Tickets",
+        "detail": "1   ·   HK$280"
+      }
+    ],
+    "action": "Preview registration",
+    "next": 11
+  },
+  {
+    "id": 11,
+    "title": "Review registration",
+    "headline": "Alumni New Year Mixer",
+    "copy": "Friday, 15 January 2027   ·   6:30 pm",
+    "section": "Pending payment",
+    "rows": [
+      {
+        "label": "Alumni ticket × 1",
+        "detail": "Chan Tai Man"
+      },
+      {
+        "label": "Confirmation email",
+        "detail": "tmchan@example.org"
+      },
+      {
+        "label": "Payment method",
+        "detail": "Visa or Mastercard"
+      },
+      {
+        "label": "Total",
+        "detail": "HK$280.00"
+      }
+    ],
+    "action": "Proceed to payment",
+    "next": 36
+  },
+  {
+    "id": 12,
+    "title": "Registration",
+    "headline": "You’re registered",
+    "copy": "We sent your confirmation to tmchan@example.org. Show it at the entrance.",
+    "section": "Event pass",
+    "rows": [
+      {
+        "label": "Alumni New Year Mixer",
+        "detail": "15 Jan 2027   ·   6:30 pm"
+      },
+      {
+        "label": "University Center",
+        "detail": "Clear Water Bay, HKUST"
+      },
+      {
+        "label": "Chan Tai Man",
+        "detail": "1 alumni ticket   ·   Paid HK$280"
+      }
+    ],
+    "action": "Done",
+    "next": 6
+  },
+  {
+    "id": 13,
+    "title": "USTransit",
+    "tabs": [
+      "From campus",
+      "To campus"
+    ],
+    "section": "Next departures   ·   Updated just now",
+    "rows": [
+      {
+        "label": "11   ·   Hang Hau Village",
+        "detail": "5 min       12 min       20 min"
+      },
+      {
+        "label": "11M   ·   Hang Hau Station",
+        "detail": "2 min       10 min       21 min"
+      },
+      {
+        "label": "12   ·   Sai Kung Pier",
+        "detail": "6 min       14 min       22 min"
+      },
+      {
+        "label": "12   ·   Metro City Plaza",
+        "detail": "8 min       16 min       25 min"
+      },
+      {
+        "label": "792M   ·   Tseung Kwan O",
+        "detail": "4 min       15 min       27 min"
+      },
+      {
+        "label": "792M   ·   Sai Kung",
+        "detail": "7 min       22 min       33 min"
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "title": "Library",
+    "image": "onboard-2.jpg",
+    "headline": "Library membership",
+    "copy": "Your alumni eCard gives you access to your active library services.",
+    "section": "Your plans",
+    "rows": [
+      {
+        "label": "Library access",
+        "detail": "Active until 31 Dec 2027",
+        "target": 26,
+        "image": "icon-library.png"
+      },
+      {
+        "label": "Borrowing privileges",
+        "detail": "Renew for one year",
+        "target": 15,
+        "image": "icon-ecard.png"
+      },
+      {
+        "label": "Full membership",
+        "detail": "View subscription options",
+        "target": 15,
+        "image": "logo-hkust.png"
+      }
+    ]
+  },
+  {
+    "id": 15,
+    "title": "Subscription",
+    "headline": "Alumni Association",
+    "copy": "Review your membership details before continuing to payment.",
+    "section": "Full membership",
+    "rows": [
+      {
+        "label": "Applicant",
+        "detail": "Chan Tai Man"
+      },
+      {
+        "label": "Contact email",
+        "detail": "tmchan@example.org"
+      },
+      {
+        "label": "Membership period",
+        "detail": "12 months"
+      },
+      {
+        "label": "Annual fee",
+        "detail": "HK$300"
+      },
+      {
+        "label": "Terms of service",
+        "detail": "View terms",
+        "target": 33
+      }
+    ],
+    "action": "Continue",
+    "next": 36
+  },
+  {
+    "id": 16,
+    "title": "Job board",
+    "tabs": [
+      "All jobs",
+      "Technology",
+      "Business"
+    ],
+    "section": "Recent openings",
+    "rows": [
+      {
+        "label": "Assistant Manager, Alumni Relations",
+        "detail": "HKUST   ·   Clear Water Bay",
+        "target": 17
+      },
+      {
+        "label": "Financial Analyst",
+        "detail": "Apex Capital   ·   Central",
+        "target": 17
+      },
+      {
+        "label": "Senior Software Engineer, iOS",
+        "detail": "ByteWorks   ·   Kowloon",
+        "target": 17
+      },
+      {
+        "label": "Marketing & Events Executive",
+        "detail": "Creative Hong Kong   ·   Wan Chai",
+        "target": 17
+      }
+    ]
+  },
+  {
+    "id": 17,
+    "title": "Job description",
+    "headline": "Senior Software Engineer, iOS",
+    "copy": "ByteWorks   ·   Kowloon, Hong Kong",
+    "section": "About the role",
+    "rows": [
+      {
+        "label": "Product engineering",
+        "detail": "Build and maintain mobile experiences for customers across Asia."
+      },
+      {
+        "label": "What you’ll bring",
+        "detail": "Five years of iOS experience, strong Swift skills and a record of shipping accessible apps."
+      },
+      {
+        "label": "Applications close",
+        "detail": "12 January 2027"
+      }
+    ],
+    "action": "View application details"
+  },
+  {
+    "id": 18,
+    "title": "Campus news",
+    "image": "news-1.jpg",
+    "headline": "Prof. Nancy Ip receives UNESCO honor for a second time",
+    "copy": "13 November 2026   ·   Research",
+    "section": "University news",
+    "rows": [
+      {
+        "label": "A milestone for neuroscience",
+        "detail": "HKUST President Prof. Nancy Ip has been recognized for her contributions to neuroscience and her support for women in science."
+      },
+      {
+        "label": "About her research",
+        "detail": "Her team studies the brain and new approaches to neurodegenerative disease."
+      }
+    ]
+  },
+  {
+    "id": 19,
+    "title": "Highlights",
+    "image": "onboard-2.jpg",
+    "headline": "Library & sports access",
+    "copy": "Keep your campus routine going after graduation. Full members can use the library and book selected sports facilities.",
+    "section": "Explore services",
+    "rows": [
+      {
+        "label": "Library",
+        "detail": "Access and borrowing",
+        "target": 14,
+        "image": "icon-library.png"
+      },
+      {
+        "label": "Sports facilities",
+        "detail": "View courts and times",
+        "target": 30,
+        "image": "icon-sports.png"
+      }
+    ]
+  },
+  {
+    "id": 20,
+    "title": "Notifications",
+    "tabs": [
+      "All",
+      "Unread"
+    ],
+    "rows": [
+      {
+        "label": "Alumni New Year Mixer",
+        "detail": "Registration is open   ·   10 min ago",
+        "target": 9,
+        "image": "icon-happenings.png"
+      },
+      {
+        "label": "Your eCard is ready",
+        "detail": "Open your digital card   ·   Yesterday",
+        "target": 26,
+        "image": "icon-ecard.png"
+      },
+      {
+        "label": "Hong Kong Raw Honey",
+        "detail": "New alumni offer   ·   8 Dec",
+        "target": 28,
+        "image": "offer-alumni-1.png"
+      },
+      {
+        "label": "Library privileges",
+        "detail": "Renew your subscription   ·   5 Dec",
+        "target": 14,
+        "image": "icon-library.png"
+      }
+    ]
+  },
+  {
+    "id": 21,
+    "title": "Me",
+    "headline": "Chan Tai Man",
+    "copy": "HKUST Alumni   ·   Class of 2016",
+    "rows": [
+      {
+        "label": "Edit profile",
+        "detail": "Contact details",
+        "target": 22
+      },
+      {
+        "label": "Notifications",
+        "detail": "Push preferences",
+        "target": 23
+      },
+      {
+        "label": "Passcode lock",
+        "detail": "Off",
+        "target": 24
+      },
+      {
+        "label": "Membership",
+        "detail": "Library and sports",
+        "target": 15
+      },
+      {
+        "label": "Privacy & terms",
+        "detail": "University policy",
+        "target": 33
+      }
+    ],
+    "action": "Sign out",
+    "next": 3
+  },
+  {
+    "id": 22,
+    "title": "Edit profile",
+    "section": "Contact details",
+    "rows": [
+      {
+        "label": "Preferred email",
+        "detail": "tmchan@example.org"
+      },
+      {
+        "label": "Mobile number",
+        "detail": "+852 5555 0182"
+      },
+      {
+        "label": "Street address",
+        "detail": "Flat A, 12/F, Example Building"
+      },
+      {
+        "label": "District",
+        "detail": "Clear Water Bay"
+      },
+      {
+        "label": "Region",
+        "detail": "Hong Kong"
+      },
+      {
+        "label": "Current location",
+        "detail": "Hong Kong"
+      }
+    ],
+    "action": "Save changes",
+    "next": 21
+  },
+  {
+    "id": 23,
+    "title": "Notifications",
+    "section": "Push preferences",
+    "rows": [
+      {
+        "label": "Events",
+        "detail": "On"
+      },
+      {
+        "label": "Campus news",
+        "detail": "On"
+      },
+      {
+        "label": "Savings & coupons",
+        "detail": "On"
+      },
+      {
+        "label": "Library",
+        "detail": "Off"
+      },
+      {
+        "label": "Sports facilities",
+        "detail": "On"
+      },
+      {
+        "label": "Parking",
+        "detail": "Off"
+      }
+    ]
+  },
+  {
+    "id": 24,
+    "title": "Passcode lock",
+    "headline": "Protect your alumni card",
+    "copy": "Require a four-digit passcode when you return to the app. If you forget it, sign in again to reset it.",
+    "action": "Turn on passcode",
+    "next": 25
+  },
+  {
+    "id": 25,
+    "title": "Enter passcode",
+    "headline": "HKUST Alumni",
+    "copy": "●    ●    ○    ○"
+  },
+  {
+    "id": 26,
+    "title": "Alumni eCard",
+    "image": "preview-code.png",
+    "copy": "Sample code   ·   Refreshes every 30 seconds",
+    "next": 41
+  },
+  {
+    "id": 27,
+    "title": "Savings",
+    "tabs": [
+      "Alumni",
+      "Campus",
+      "Coupons"
+    ],
+    "grid": [
+      {
+        "label": "Raw Honey",
+        "image": "offer-alumni-1.png",
+        "target": 28
+      },
+      {
+        "label": "MobiChef",
+        "image": "offer-alumni-2.png",
+        "target": 28
+      },
+      {
+        "label": "MyiCellar",
+        "image": "offer-alumni-3.png",
+        "target": 28
+      },
+      {
+        "label": "sensory ZERO",
+        "image": "offer-alumni-4.png",
+        "target": 28
+      },
+      {
+        "label": "Alumni offer",
+        "image": "offer-alumni-5.png",
+        "target": 28
+      },
+      {
+        "label": "Lifestyle",
+        "image": "offer-alumni-6.png",
+        "target": 28
+      }
+    ],
+    "action": "View coupons",
+    "next": 42
+  },
+  {
+    "id": 28,
+    "title": "Alumni offer",
+    "image": "offer-alumni-1.png",
+    "headline": "Hong Kong Raw Honey",
+    "copy": "Enjoy 10% off selected local honey products with your alumni membership.",
+    "rows": [
+      {
+        "label": "How to redeem",
+        "detail": "Show your alumni eCard before paying."
+      },
+      {
+        "label": "Opening hours",
+        "detail": "Monday to Saturday   ·   10 am – 7 pm"
+      }
+    ],
+    "action": "Open eCard",
+    "next": 26
+  },
+  {
+    "id": 29,
+    "title": "Staff annual parking",
+    "over": 44,
+    "image": "preview-code.png",
+    "copy": "Show this code at the campus entrance. Valid through 31 Dec 2026.",
+    "action": "Done",
+    "next": 44
+  },
+  {
+    "id": 30,
+    "title": "Facility booking",
+    "grid": [
+      {
+        "label": "Basketball",
+        "image": "src_images_facility_basketball.png",
+        "target": 31
+      },
+      {
+        "label": "Badminton",
+        "image": "src_images_facility_badminton.png",
+        "target": 31
+      },
+      {
+        "label": "Tennis",
+        "image": "src_images_facility_tennis.png",
+        "target": 31
+      },
+      {
+        "label": "Squash",
+        "image": "src_images_facility_squash.png",
+        "target": 31
+      },
+      {
+        "label": "Football",
+        "image": "src_images_facility_soccer_pitch.png",
+        "target": 31
+      },
+      {
+        "label": "Games",
+        "image": "src_images_facility_games_room.png",
+        "target": 31
+      },
+      {
+        "label": "Music",
+        "image": "src_images_facility_music_room.png",
+        "target": 31
+      },
+      {
+        "label": "Rooms",
+        "image": "src_images_facility_activity_room.png",
+        "target": 31
+      }
+    ],
+    "section": "Upcoming reservations",
+    "rows": [
+      {
+        "label": "Basketball Court 1",
+        "detail": "16 Dec   ·   6:00 – 8:00 pm",
+        "target": 31
+      },
+      {
+        "label": "Badminton Court 2",
+        "detail": "18 Dec   ·   8:00 – 9:00 pm",
+        "target": 31
+      }
+    ],
+    "action": "Sports membership",
+    "next": 45
+  },
+  {
+    "id": 31,
+    "title": "Basketball",
+    "tabs": [
+      "Wed 16",
+      "Thu 17",
+      "Fri 18"
+    ],
+    "section": "Available times",
+    "rows": [
+      {
+        "label": "6:00 – 7:00 pm",
+        "detail": "Court 1   ·   Selected"
+      },
+      {
+        "label": "7:00 – 8:00 pm",
+        "detail": "Court 2"
+      },
+      {
+        "label": "8:00 – 9:00 pm",
+        "detail": "Court 1  ·  Court 3"
+      },
+      {
+        "label": "Sports Hall, ground floor",
+        "detail": "16 December   ·   1 hour"
+      }
+    ],
+    "action": "Reserve timeslot",
+    "next": 30
+  },
+  {
+    "id": 32,
+    "title": "Sports membership",
+    "image": "icon-sports.png",
+    "headline": "Sports facilities access",
+    "copy": "Apply for one year of alumni access to the university sports facilities.",
+    "rows": [
+      {
+        "label": "Preferred email",
+        "detail": "tmchan@example.org"
+      },
+      {
+        "label": "Access period",
+        "detail": "12 months"
+      },
+      {
+        "label": "Terms of service",
+        "detail": "Read before applying",
+        "target": 33
+      }
+    ],
+    "action": "Apply for access",
+    "next": 15
+  },
+  {
+    "id": 33,
+    "title": "Privacy policy",
+    "headline": "Personal data privacy",
+    "copy": "The university uses your information to provide alumni services. Review how your details are handled before continuing.",
+    "rows": [
+      {
+        "label": "Collection",
+        "detail": "Your name, contact details and membership details identify your alumni account."
+      },
+      {
+        "label": "Use",
+        "detail": "Contact details support event bookings, notices and membership renewals."
+      },
+      {
+        "label": "Access and correction",
+        "detail": "Review your contact details in your profile."
+      }
+    ],
+    "action": "Agree and proceed",
+    "next": 6
+  },
+  {
+    "id": 34,
+    "title": "Profile photo",
+    "image": "placeholder-camera.png",
+    "headline": "Add an eCard photo",
+    "copy": "Choose a clear portrait against a light background. Crop to 750 × 1000 pixels.",
+    "rows": [
+      {
+        "label": "Family name",
+        "detail": "Chan"
+      },
+      {
+        "label": "Given name",
+        "detail": "Tai Man"
+      }
+    ],
+    "action": "Choose photo",
+    "next": 46
+  },
+  {
+    "id": 35,
+    "title": "Maintenance",
+    "image": "empty-maintenance.png",
+    "headline": "We’ll be back soon",
+    "copy": "Campus services are under maintenance. Your saved eCard is still available.",
+    "action": "View eCard",
+    "next": 26
+  },
+  {
+    "id": 36,
+    "title": "Payment",
+    "headline": "HK$280.00",
+    "copy": "HKUST Alumni   ·   Event registration",
+    "section": "Card details",
+    "rows": [
+      {
+        "label": "Card number",
+        "detail": "••••  ••••  ••••  4242"
+      },
+      {
+        "label": "Expiry date",
+        "detail": "12 / 28"
+      },
+      {
+        "label": "Security code",
+        "detail": "•••"
+      }
+    ],
+    "action": "Pay HK$280.00",
+    "next": 12
+  },
+  {
+    "id": 37,
+    "title": "Give to UST",
+    "image": "news-2.jpg",
+    "headline": "Support the next generation",
+    "copy": "Your gift supports scholarships and research across the university.",
+    "rows": [
+      {
+        "label": "Student support",
+        "detail": "Bursaries and learning opportunities"
+      },
+      {
+        "label": "Research",
+        "detail": "New ideas from campus"
+      }
+    ],
+    "action": "Make a gift"
+  },
+  {
+    "id": 38,
+    "title": "Help",
+    "image": "logo-hkust.png",
+    "headline": "Contact Alumni Affairs",
+    "rows": [
+      {
+        "label": "Visit us",
+        "detail": "Clear Water Bay, Kowloon, Hong Kong"
+      },
+      {
+        "label": "Office hours",
+        "detail": "Monday to Friday   ·   9 am – 5 pm"
+      },
+      {
+        "label": "Email",
+        "detail": "alumni@ust.hk"
+      }
+    ],
+    "action": "Email us"
+  },
+  {
+    "id": 39,
+    "title": "Transcript",
+    "image": "icon-transcript.png",
+    "headline": "Diploma & transcript",
+    "copy": "Order an official record of your studies from the Academic Registry.",
+    "rows": [
+      {
+        "label": "Processing time",
+        "detail": "Usually 7–10 working days"
+      },
+      {
+        "label": "Delivery",
+        "detail": "Collect on campus or request delivery"
+      }
+    ],
+    "action": "Order transcript"
+  },
+  {
+    "id": 40,
+    "title": "Registration",
+    "image": "onboard-2.jpg",
+    "headline": "HKUST Alumni Charity Run",
+    "copy": "Sunday, 14 March 2027   ·   Clear Water Bay",
+    "section": "External event",
+    "rows": [
+      {
+        "label": "Organizer’s website",
+        "detail": "Complete registration with the organizer and check your email for confirmation."
+      }
+    ],
+    "action": "Register on event website"
+  },
+  {
+    "id": 41,
+    "title": "Alumni eCard",
+    "copy": "Full member   ·   Alumni Association",
+    "action": "Show QR code",
+    "next": 26
+  },
+  {
+    "id": 42,
+    "title": "Savings",
+    "tabs": [
+      "Coupons",
+      "Alumni",
+      "Campus"
+    ],
+    "rows": [
+      {
+        "label": "HKUST Alumni Cafe",
+        "detail": "20% off lunch   ·   Until 31 Dec",
+        "target": 43,
+        "image": "icon-savings.png"
+      },
+      {
+        "label": "University Bookstore",
+        "detail": "10% off books   ·   Until 31 Dec",
+        "target": 43,
+        "image": "icon-library.png"
+      },
+      {
+        "label": "Campus shuttle",
+        "detail": "Free ride   ·   Until 15 Jan",
+        "target": 43,
+        "image": "icon-transit.png"
+      },
+      {
+        "label": "Atrium Coffee",
+        "detail": "Buy one, get one   ·   Until 31 Jan",
+        "target": 43,
+        "image": "icon-donation.png"
+      }
+    ]
+  },
+  {
+    "id": 43,
+    "title": "20% off lunch",
+    "over": 42,
+    "image": "icon-savings.png",
+    "copy": "Redeem at HKUST Alumni Cafe when you’re ready to pay. Your code is valid for 24 hours.",
+    "action": "Redeem coupon",
+    "next": 47
+  },
+  {
+    "id": 44,
+    "title": "Parking",
+    "image": "icon-parking.png",
+    "headline": "Campus parking",
+    "section": "Your privileges",
+    "rows": [
+      {
+        "label": "Staff annual parking",
+        "detail": "Valid through 31 Dec 2026",
+        "target": 29
+      },
+      {
+        "label": "Visitor parking coupon",
+        "detail": "One visit   ·   Until 31 Dec 2026",
+        "target": 29
+      }
+    ]
+  },
+  {
+    "id": 45,
+    "title": "Apply for access",
+    "over": 30,
+    "image": "icon-sports.png",
+    "copy": "Activate a sports membership to reserve courts and other campus facilities.",
+    "action": "Apply now",
+    "next": 32
+  },
+  {
+    "id": 46,
+    "title": "Profile photo",
+    "headline": "Photo ready",
+    "copy": "750 × 1000 pixels   ·   Portrait",
+    "rows": [
+      {
+        "label": "Family name",
+        "detail": "Chan"
+      },
+      {
+        "label": "Given name",
+        "detail": "Tai Man"
+      }
+    ],
+    "action": "Upload photo",
+    "next": 6
+  },
+  {
+    "id": 47,
+    "title": "20% off lunch",
+    "over": 42,
+    "image": "preview-code.png",
+    "copy": "HKUST Alumni Cafe   ·   Redeemed\nShow this code at checkout.",
+    "action": "Done",
+    "next": 42
+  }
+]

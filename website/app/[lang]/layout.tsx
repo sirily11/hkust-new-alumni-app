@@ -1,8 +1,9 @@
 import { routeParams, type PageProps } from "@/lib/params"
 import { GeistSans } from "geist/font/sans"
 import { GeistMono } from "geist/font/mono"
+import { DeviceProvider } from "@/components/Comparison"
 import { Header } from "@/components/Header"
-import { labels, languages } from "@/lib/locale"
+import { brand, labels, languages } from "@/lib/locale"
 import "../styles.css"
 
 export const dynamicParams = false
@@ -15,8 +16,8 @@ export default async function Layout({ children, params }: PageProps & { childre
       <body>
         <script dangerouslySetInnerHTML={{__html: 'try{document.documentElement.dataset.theme=localStorage.theme||"light"}catch{}'}} />
         <Header lang={lang} />
-        <main>{children}</main>
-        <footer className="wrap"><strong>Alumni Lab</strong><span>{labels(lang).tagline}</span></footer>
+        <main><DeviceProvider>{children}</DeviceProvider></main>
+        <footer className="wrap"><strong>{brand}</strong><span>{labels(lang).tagline}</span></footer>
       </body>
     </html>
   )

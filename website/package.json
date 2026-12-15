@@ -1,5 +1,5 @@
 {
-  "name": "alumni-lab",
+  "name": "alumni-rethink",
   "private": true,
   "scripts": {
     "dev": "node scripts/media.mjs && next dev",
@@ -11,6 +11,7 @@
   "dependencies": {
     "@mdx-js/loader": "3",
     "@mdx-js/react": "3",
+    "@motionswift/wasm": "1.4.0",
     "@next/mdx": "16.5.1",
     "geist": "^1.4.2",
     "lucide-react": "1.91.0",

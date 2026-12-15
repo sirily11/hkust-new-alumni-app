@@ -7,7 +7,7 @@ const config: NextConfig = {
     return [
       { source: "/", destination: "/en", permanent: false },
       // Stories used to have one page each; they now share a single scrolling page.
-      { source: "/:lang(en|zh-HK)/stories/:slug", destination: "/:lang/stories#:slug", permanent: true },
+      { source: "/:lang(en|zh-HK|zh-CN)/stories/:slug", destination: "/:lang/stories#:slug", permanent: true },
     ]
   },
 }
