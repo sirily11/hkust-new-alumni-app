@@ -263,9 +263,16 @@ dialog::backdrop { background: #060d1be8; backdrop-filter: blur(8px) }
 }
 @media(max-width:1050px) {
   .bar { grid-template-columns: 1fr auto auto; gap: 14px }
+  [data-mini] :is(.brand,.tools) { grid-row: 1; grid-column: 1 }
+  [data-mini] .dock { grid-area: 1 / 1 / 2 / -1; justify-self: center }
   nav.site-nav a { padding: 0 12px }
   .locale .name { display: none }
   .locale .short { display: inline }
+}
+@media(min-width:741px) and (max-width:830px) {
+  .brand { font-size: 18px; gap: 7px }
+  nav.site-nav a { padding-inline: 7px }
+  .bar { gap: 9px }
 }
 @media(max-width:740px) {
   :root { --header: 58px }
@@ -282,7 +289,6 @@ dialog::backdrop { background: #060d1be8; backdrop-filter: blur(8px) }
   .tools { gap: 6px }
   .menu { display: inline-flex }
   /* Minimized: the dock takes the whole bar and shows the tabs inline */
-  [data-mini] .dock { grid-area: 1 / 1 / 2 / -1; justify-self: center }
   [data-mini] nav.site-nav { display: flex; position: static; flex-direction: row; padding: 0; border: 0; background: none; box-shadow: none }
   [data-mini] nav.site-nav .github { display: none }
   [data-mini] nav.site-nav a { height: 30px; padding: 0 11px; font-size: 13px; border-radius: 999px }
@@ -310,6 +316,7 @@ dialog::backdrop { background: #060d1be8; backdrop-filter: blur(8px) }
 }
 @media(max-width:359px) {
   .brand { font-size: 15px }
+  [data-mini] nav.site-nav a { padding-inline: 7px }
   .locale svg { display: none }
 }
 @media(max-width:380px) {

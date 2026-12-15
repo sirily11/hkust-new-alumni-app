@@ -31,6 +31,16 @@ test("social cards follow the locale and public host", async t => {
   assert.equal(await page.locator('meta[property="og:url"]').getAttribute("content"), new URL("/en", baseURL).href)
   assert.equal(await page.locator(".brand").textContent(), "Alumni Rethink")
   assert.equal(await page.locator("nav .github").getAttribute("href"), "https://github.com/sirily11/hkust-new-alumni-app")
+  await page.evaluate(() => document.fonts.ready)
+  for (const width of [320, 390, 741, 768, 1024, 1360]) {
+    await page.setViewportSize({ width, height: 844 })
+    assert.ok(await page.evaluate(() => {
+      const brand = document.querySelector(".brand").getBoundingClientRect()
+      const dock = document.querySelector(".dock").getBoundingClientRect()
+      return brand.right <= dock.left && document.querySelector(".brand img").width >= 30 &&
+        document.querySelector(".tools").getBoundingClientRect().right <= innerWidth
+    }), "Header fits at " + width)
+  }
   for (const path of ["/favicon.ico", "/apple-icon.png", "/icon.png", "/alumni-rethink.png"]) {
     const response = await page.request.get(path)
     assert.equal(response.status(), 200)
