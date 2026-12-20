@@ -9,12 +9,12 @@ case "${2:-phone}" in
   foldable) output=docs/kotlin/foldable; wallet_name=fold-android; agent_prefix=fold- ;;
   *) echo "Choose phone or foldable" >&2; exit 1 ;;
 esac
-theme=${3:-system}
+theme=${3:-ustblue}
 case "$theme" in
-  system) ;;
-  ocean|jade|iris|coral)
+  ustblue) ;;
+  system|ocean|jade|iris|coral)
     output="$output/$theme" ;;
-  *) echo "Choose system, ocean, jade, iris or coral" >&2; exit 1 ;;
+  *) echo "Choose ustblue, system, ocean, jade, iris or coral" >&2; exit 1 ;;
 esac
 . ./scripts/capture-screen.sh
 (cd android && ./gradlew :app:assembleDebug)
@@ -25,7 +25,7 @@ trap 'rm -rf "$stage"' EXIT
 for i in ${SCREENS:-$(seq 1 67)}; do
   capture_screen "$i"
   set --
-  if [ "$theme" != system ]; then target="$output/screen$i.webp"; fi
+  if [ "$theme" != ustblue ]; then target="$output/screen$i.webp"; fi
   case $i in 55|56|57|58|66|67) set -- --es agentPreview "$agent" ;; esac
   if [ -n "$wallet" ]; then set -- --es previewWallet "$wallet"; fi
   "$adb" -s "$device" shell am start -W -S -n lab.alumni.preview/lab.alumni.MainActivity --es previewTheme "$theme" --ei previewScreen "$screen" --ei previewSlide "$slide" --ez previewStops "$stops" --es previewPath "$advisor" --ez previewCards "$cards" --ez previewPayment "$payment" "$@"
