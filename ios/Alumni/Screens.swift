@@ -32,7 +32,7 @@ private let symbols: [String: String] = [
     "Badminton": "figure.badminton", "Tennis": "tennis.racket", "Squash": "figure.squash",
     "Football": "soccerball", "Games": "gamecontroller.fill", "Music": "music.note", "Rooms": "door.left.hand.open"
 ]
-private let colors: [Color] = [.orange, .blue, .pink, .green, .indigo, .teal, .red, .purple]
+private let colors: [Color] = [.orange, .accentColor, .pink, .green, .indigo, .teal, .red, .purple]
 private let heroes = [
     5: "bell.badge.fill", 7: "sparkles",
     12: "checkmark.circle.fill", 14: "books.vertical.fill",
@@ -287,7 +287,7 @@ struct Page: View {
             }
             if screen.id == 21 {
                 HStack(spacing: 14) {
-                    Image(systemName: "person.crop.circle.fill").font(.system(size: 46)).foregroundStyle(.blue)
+                    Image(systemName: "person.crop.circle.fill").font(.system(size: 46)).foregroundStyle(Color.accentColor)
                     VStack(alignment: .leading, spacing: 4) {
                         Text(screen.headline ?? "").font(.headline)
                         Text(screen.copy ?? "").font(.subheadline).foregroundStyle(.secondary)
@@ -358,7 +358,7 @@ struct Page: View {
 }
 
 private var tourBackground: some View {
-    LinearGradient(colors: [.blue.opacity(0.12), Color(.systemBackground)],
+    LinearGradient(colors: [Color.accentColor.opacity(0.12), Color(.systemBackground)],
                    startPoint: .top, endPoint: .center).ignoresSafeArea()
 }
 

@@ -20,6 +20,7 @@ targets:
       - package: AnyCodable
     settings:
       base:
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
         GENERATE_INFOPLIST_FILE: YES
         INFOPLIST_KEY_NSFaceIDUsageDescription: Use Face ID to unlock Alumni Rethink on this device.
         INFOPLIST_KEY_CFBundleDisplayName: Alumni Rethink

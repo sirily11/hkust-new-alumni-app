@@ -8,6 +8,18 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class AlumniThemeTest {
+    @Test fun ustBlueIsTheDefaultWithoutOverridingSavedChoices() {
+        assertEquals(AlumniTheme.UstBlue, AlumniTheme.saved(null))
+        assertEquals(AlumniTheme.UstBlue, AlumniTheme.saved("unknown"))
+        AlumniTheme.entries.forEach { assertEquals(it, AlumniTheme.saved(it.name)) }
+        val light = AlumniTheme.UstBlue.palette(lightColorScheme(), false)
+        val dark = AlumniTheme.UstBlue.palette(darkColorScheme(), true)
+        assertEquals(Color(0xFF003366), light.primary)
+        assertEquals(Color(0xFFA6CCFF), dark.primary)
+        assertEquals(light.primary, dark.inversePrimary)
+        assertEquals(dark.primary, light.inversePrimary)
+    }
+
     @Test fun readsPreferencesAndCaptureArguments() {
         assertNull(AlumniTheme.from(null))
         assertNull(AlumniTheme.from("unknown"))
