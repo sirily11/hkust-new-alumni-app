@@ -84,7 +84,7 @@ class MainActivity : FragmentActivity() {
             BackHandler(!appLock.locked && path.size > 1) { back() }
             val dark = isSystemInDarkTheme()
             var theme by rememberSaveable {
-                mutableStateOf(preview ?: AlumniTheme.from(preferences.getString("theme", null)) ?: AlumniTheme.System)
+                mutableStateOf(preview ?: AlumniTheme.saved(preferences.getString("theme", null)))
             }
             var pickingTheme by rememberSaveable { mutableStateOf(false) }
             val themeSetting: @Composable () -> Unit = {

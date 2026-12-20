@@ -14,7 +14,8 @@ export const alternate = {
   "iphone-duo": "iphone-duo-unfolded", foldable: "foldable-folded", ipad: "ipad-landscape",
 } as const
 export type Adjustable = keyof typeof alternate
-export const androidThemes = ["system", "ocean", "jade", "iris", "coral"] as const
+export const defaultAndroidTheme = "ustblue"
+export const androidThemes = [defaultAndroidTheme, "system", "ocean", "jade", "iris", "coral"] as const
 export type AndroidTheme = typeof androidThemes[number]
 export type Selection = Models & { androidTheme?: AndroidTheme, layouts?: Partial<Record<Adjustable, boolean>> }
 export type Device = Model | typeof alternate[Adjustable]
@@ -38,7 +39,7 @@ export function previews(mode: Mode, selected: Selection) {
   return (mode === "compare" ? apps : [mode]).map(app => preview(app, app === "original" ? app : selected[app]))
 }
 
-export function media(device: Device, file: string, theme: AndroidTheme = "system") {
+export function media(device: Device, file: string, theme: AndroidTheme = defaultAndroidTheme) {
   // The folded Android cover uses the compact Android layout.
   if (device === "foldable-folded") device = "phone"
   // The original walkthrough returns Home without showing Path Advisor.
@@ -62,7 +63,7 @@ export function media(device: Device, file: string, theme: AndroidTheme = "syste
     "iphone-duo-unfolded": "swift/iphone-duo-unfolded/", "ipad-landscape": "swift/ipad-landscape/",
     iphone: "swift/", "iphone-duo": "swift/iphone-duo/", ipad: "swift/ipad/",
   }
-  if ((device === "phone" || device === "foldable") && theme !== "system" && androidThemes.includes(theme)) {
+  if ((device === "phone" || device === "foldable") && theme !== defaultAndroidTheme && androidThemes.includes(theme)) {
     return "/media/" + directory[device] + theme + "/" + file
   }
   return "/media/" + directory[device] + file

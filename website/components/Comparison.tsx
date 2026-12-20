@@ -5,7 +5,7 @@ import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState
 import { animateFold } from "./animateFold"
 import { translate, type Lang } from "@/lib/locale"
 
-import { androidThemes, type AndroidTheme, apps, models, adjustable, deviceName, appName, isPair, type Adjustable, type App, type Mode, type Selection, type Model } from "@/lib/comparison"
+import { androidThemes, defaultAndroidTheme, type AndroidTheme, apps, models, adjustable, deviceName, appName, isPair, type Adjustable, type App, type Mode, type Selection, type Model } from "@/lib/comparison"
 export { appName, media, previews, isPair, type App, type Mode } from "@/lib/comparison"
 
 const DeviceContext = createContext<{
@@ -145,8 +145,9 @@ export function ToolbarDropdown({ label, className, pressed, triggerContent, chi
 function AndroidThemePicker({ lang }: { lang: Lang }) {
   const t = translate(lang)
   const { selected, chooseTheme } = useDevice()
-  const current = selected.androidTheme ?? "system"
+  const current = selected.androidTheme ?? defaultAndroidTheme
   const names = {
+    ustblue: t("UST Blue", "科大藍", "科大蓝"),
     system: t("Device colors", "裝置色彩", "设备颜色"), ocean: t("Ocean", "海洋藍", "海洋蓝"),
     jade: t("Jade", "翡翠綠", "翡翠绿"), iris: t("Iris", "鳶尾紫", "鸢尾紫"), coral: t("Coral", "珊瑚紅", "珊瑚红"),
   }

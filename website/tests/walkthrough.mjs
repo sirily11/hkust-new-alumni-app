@@ -131,8 +131,10 @@ test("Android palettes switch stills and walkthroughs across both fold positions
   const home = stories.find(s => s.slug === "home")
   for (const device of ["phone", "foldable", "foldable-folded"]) {
     const base = device === "foldable" ? "/media/kotlin/foldable/" : "/media/kotlin/"
-    assert.equal(media(device, "screen6.webp", "system"), base + "screen6.webp")
-    for (const theme of ["ocean", "jade", "iris", "coral"]) {
+    assert.equal(media(device, "screen6.webp"), base + "screen6.webp")
+    assert.equal(media(device, "screen6.webp", "ustblue"), base + "screen6.webp")
+    assert.equal(walkthrough(home, device, "ustblue").scenes[0].layers[0].src, base + "screen6.webp")
+    for (const theme of ["system", "ocean", "jade", "iris", "coral"]) {
       const expected = base + theme + "/screen6.webp"
       assert.equal(media(device, "screen6.webp", theme), expected)
       assert.equal(walkthrough(home, device, theme).scenes[0].layers[0].src, expected)

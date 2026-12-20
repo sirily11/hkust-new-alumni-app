@@ -99,7 +99,7 @@ export function Walkthrough({ story, device, label, frame, setVideo }: Props & {
 function NativeWalkthrough({ story, device, label, frame }: Props & { device: Exclude<Device, "original"> }) {
   const { selected } = useDevice()
   const theme = device === "phone" || device === "foldable" || device === "foldable-folded"
-    ? selected.androidTheme ?? "system" : "system"
+    ? selected.androidTheme : undefined
   const ref = useRef<HTMLCanvasElement>(null)
   const requestFrame = useRef<(frame: number) => void>(null)
 

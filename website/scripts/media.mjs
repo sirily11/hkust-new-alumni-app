@@ -1,5 +1,5 @@
 import { copyFile, mkdir, readdir } from 'node:fs/promises'
-import { androidThemes } from '../lib/comparison.ts'
+import { androidThemes, defaultAndroidTheme } from '../lib/comparison.ts'
 import { copyAssets } from '@motionswift/wasm/assets'
 
 await copyAssets('public')
@@ -31,7 +31,7 @@ for (const app of ['kotlin', 'kotlin/foldable', 'swift', 'swift/ipad', 'swift/ip
   await mkdir(target, { recursive: true })
   if (app.startsWith('kotlin')) {
     for (const theme of androidThemes) {
-      if (theme === 'system') continue
+      if (theme === defaultAndroidTheme) continue
       await mkdir(target + '/' + theme, { recursive: true })
       for (let id = 1; id <= 67; id++) {
         const name = theme + '/screen' + id + '.webp'

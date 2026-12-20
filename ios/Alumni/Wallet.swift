@@ -485,6 +485,6 @@ private func face(_ card: WalletCard, tucked: Bool = false) -> some View {
                 Text((item.method == .apple ? "Apple Wallet" : localized("Contactless", "感應式入場")) + " · " + item.instructions)
                     .foregroundStyle(.secondary).font(.subheadline)
             }
-        } icon: { Image(systemName: item.method == .apple ? "qrcode" : "wave.3.right").foregroundStyle(.blue) }
+        } icon: { Image(systemName: item.method == .apple ? "qrcode" : "wave.3.right").foregroundStyle(Color.accentColor) }
     }
 }

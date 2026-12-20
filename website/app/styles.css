@@ -695,6 +695,7 @@ dialog::backdrop { background: #060d1be8; backdrop-filter: blur(8px) }
 .stage .fold-animation .cover { border-right: 4px solid #0b0c0f }
 
 /* Keep Android screenshot colors independent of the site's light/dark setting. */
+[data-palette=ustblue] { --main: #003366; --accent: #885d16 }
 [data-palette=system] { --main: #485d92; --accent: #795470 }
 [data-palette=ocean] { --main: #164f88; --accent: #147b79 }
 [data-palette=jade] { --main: #147b5e; --accent: #597b14 }

@@ -21,6 +21,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 
 internal enum class AlumniTheme(val label: String, val hue: Float = 0f, val accent: Float = 0f) {
+    UstBlue("UST Blue", 210f, 40f),
     System("Device colors"),
     Ocean("Ocean", 211f, 179f),
     Jade("Jade", 163f, 80f),
@@ -28,6 +29,8 @@ internal enum class AlumniTheme(val label: String, val hue: Float = 0f, val acce
     Coral("Coral", 353f, 28f);
 
     companion object {
+        fun saved(value: String?) = from(value) ?: UstBlue
+
         fun from(value: String?) = entries.find { it.name.equals(value, ignoreCase = true) }
     }
 
@@ -53,8 +56,10 @@ internal enum class AlumniTheme(val label: String, val hue: Float = 0f, val acce
         val foreground = surface(.105f, .92f)
         val background = surface(.985f, .065f)
         val onColor = if (dark) surface(.1f, .12f) else Color.White
+        fun ustBlue(night: Boolean) = if (night) Color(0xFFA6CCFF) else Color(0xFF003366)
+        val primary = if (this == UstBlue) ustBlue(dark) else main(hue)
         return base.copy(
-            primary = main(hue), onPrimary = onColor, surfaceTint = main(hue),
+            primary = primary, onPrimary = onColor, surfaceTint = primary,
             primaryContainer = container(hue), onPrimaryContainer = ink(hue),
             secondary = tone(hue, .32f, .34f, .78f), onSecondary = onColor,
             secondaryContainer = tone(hue, .39f, .89f, .24f), onSecondaryContainer = ink(hue),
@@ -69,7 +74,7 @@ internal enum class AlumniTheme(val label: String, val hue: Float = 0f, val acce
             surfaceContainerHighest = surface(.9f, .205f),
             outline = surface(.46f, .6f), outlineVariant = surface(.8f, .31f),
             inverseSurface = surface(.2f, .9f), inverseOnSurface = surface(.96f, .16f),
-            inversePrimary = tone(hue, .72f, .79f, .31f)
+            inversePrimary = if (this == UstBlue) ustBlue(!dark) else tone(hue, .72f, .79f, .31f)
         )
     }
 }
