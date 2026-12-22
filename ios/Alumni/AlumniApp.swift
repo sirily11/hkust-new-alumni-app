@@ -85,7 +85,10 @@ struct Review: View {
             return
         }
         let screen = Screen.find(id)
-        if let base = screen.over {
+        // Savings presents the selected coupon in its own sheet, including direct previews.
+        if id == 43 || id == 47 {
+            path.append(id)
+        } else if let base = screen.over {
             if path.last != base { show(base) }
             if id == 3 {
                 wallet.disconnect()

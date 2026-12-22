@@ -1,8 +1,9 @@
 import SwiftUI
 
-struct Entry: Decodable {
+struct Entry: Decodable, Hashable {
     let label: String
     let detail, image: String?
+    let merchant, terms: String?
     let target: Int?
 }
 
@@ -12,7 +13,7 @@ struct Screen: Decodable, Identifiable {
     let headline, copy, image, section, action: String?
     let next, over: Int?
     let tabs: [String]?
-    let rows, grid: [Entry]?
+    let rows, grid, campus: [Entry]?
     let events: [Happening]?
 
     static let all = try! JSONDecoder().decode([Screen].self, from: Data(contentsOf:
@@ -72,7 +73,7 @@ struct AlumniSidebar: View {
         switch current {
         case 9...12, 40: 8
         case 17: 16
-        case 28, 42: 27
+        case 28, 42, 43, 47: 27
         case 31, 32: 30
         case 41: 26
         case 22...25: 21
@@ -166,10 +167,19 @@ struct Page: View {
                     .padding(.horizontal, 16)
                     .padding(.top, 4)
                 }
+        } else if [27, 42, 43, 47].contains(screen.id) {
+            SavingsView(start: screen.id, go: go)
+                .navigationTitle("Savings")
+                .navigationBarTitleDisplayMode(.large)
+                .toolbar {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button("Browse screens", systemImage: "square.grid.2x2", action: browse)
+                    }
+                }
         } else {
             content
                 .navigationTitle(screen.id == 6 ? (wide ? "Home" : "Alumni") : screen.title)
-                .navigationBarTitleDisplayMode([6, 8, 14, 16, 20, 21, 26, 27, 30, 42, 44].contains(screen.id) ? .large : .inline)
+                .navigationBarTitleDisplayMode([6, 8, 14, 16, 20, 21, 26, 30, 44].contains(screen.id) ? .large : .inline)
                 .toolbar {
                     if !wide && AppTab(rawValue: screen.id) != nil {
                         ToolbarItem(placement: .topBarTrailing) {
@@ -259,7 +269,7 @@ struct Page: View {
     }
 
     private func grid(_ entries: [Entry]) -> some View {
-        LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: screen.id == 27 ? 2 : 4), spacing: 20) {
+        LazyVGrid(columns: Array(repeating: GridItem(.flexible()), count: 4), spacing: 20) {
             ForEach(Array(entries.enumerated()), id: \.element.label) { index, item in
                 Button { if let target = item.target { go(target) } } label: {
                     VStack(spacing: 7) {
@@ -283,7 +293,6 @@ struct Page: View {
                 Picker("Category", selection: $category) {
                     ForEach(tabs.indices, id: \.self) { Text(tabs[$0]).tag($0) }
                 }.pickerStyle(.segmented).listRowBackground(Color.clear).listRowInsets(EdgeInsets())
-                .onChange(of: category) { _, i in if tabs[i] == "Coupons" { go(42) } }
             }
             if screen.id == 21 {
                 HStack(spacing: 14) {

@@ -691,32 +691,65 @@
       {
         "label": "Raw Honey",
         "image": "offer-alumni-1.png",
+        "detail": "10% off honey",
         "target": 28
       },
       {
         "label": "MobiChef",
         "image": "offer-alumni-2.png",
+        "detail": "HK$300 off",
+        "terms": "Save HK$300 on your first private chef booking.",
         "target": 28
       },
       {
         "label": "MyiCellar",
         "image": "offer-alumni-3.png",
+        "detail": "10% off wine",
+        "terms": "Get 10% off selected wines and invitations to tastings.",
         "target": 28
       },
       {
         "label": "sensory ZERO",
         "image": "offer-alumni-4.png",
+        "detail": "12% off dining",
+        "terms": "Show your alumni eCard for 12% off dine-in food and specialty coffee.",
         "target": 28
       },
       {
         "label": "Alumni offer",
         "image": "offer-alumni-5.png",
+        "merchant": "HOTiTLE",
+        "detail": "Alumni offer",
+        "terms": "Ask HOTiTLE about current alumni offers before paying.",
         "target": 28
       },
       {
         "label": "Lifestyle",
         "image": "offer-alumni-6.png",
+        "merchant": "Shirt Stylist",
+        "detail": "Lifestyle",
+        "terms": "Ask Shirt Stylist about current alumni offers before paying.",
         "target": 28
+      }
+    ],
+    "campus": [
+      {
+        "label": "Souvenir Shop",
+        "image": "offer-campus-3.png",
+        "detail": "10% off gifts",
+        "terms": "Save 10% on official HKUST hoodies, stationery and collectibles at the Atrium shop."
+      },
+      {
+        "label": "Mega Hair",
+        "image": "offer-campus-1.png",
+        "detail": "Hair & styling",
+        "terms": "Ask for alumni rates on haircuts and styling at LG5, Academic Building."
+      },
+      {
+        "label": "Meeting rooms",
+        "image": "offer-campus-2.png",
+        "detail": "Shenzhen",
+        "terms": "Alumni can book meeting rooms at the HKUST Shenzhen Research Institute at special half-day and full-day rates."
       }
     ],
     "action": "View coupons",

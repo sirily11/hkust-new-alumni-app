@@ -152,6 +152,7 @@
 		E31D63445E72AA60B1DBEB5A /* Happenings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 82B3F15E9F9E0352D8CF06B9 /* Happenings.swift */; };
 		E38A263CE983FF61DE937BB4 /* GetLoginURLData.swift in Sources */ = {isa = PBXBuildFile; fileRef = CD443FFF064EFF0C4C8981B2 /* GetLoginURLData.swift */; };
 		E49D7A611E98C000E68B2909 /* Registration.swift in Sources */ = {isa = PBXBuildFile; fileRef = F13AEE56ED8902962A4CAB99 /* Registration.swift */; };
+		E92D547B2E37AA227A8E26B9 /* Savings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 436E63A64F42D2C6643345BD /* Savings.swift */; };
 		E965616FD50E0F7396B2B56D /* Screens.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3526600A67B317489913F247 /* Screens.swift */; };
 		E9C2DADE705089399247AC20 /* WalletOverview.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6871EB6ECFB76ADAAAA75457 /* WalletOverview.swift */; };
 		EB30BAE0F3082097585E972B /* CardCode.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4EF84BF41079D8844D2C5C5 /* CardCode.swift */; };
@@ -219,6 +220,7 @@
 		40C42B5BB35B37EA811596EB /* ListBookingsResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListBookingsResponse.swift; sourceTree = "<group>"; };
 		40F9B5AAE4E4141D99642060 /* WalletAccess.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WalletAccess.swift; sourceTree = "<group>"; };
 		41C43ECB047F56B38AE67DA5 /* Alumni.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Alumni.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		436E63A64F42D2C6643345BD /* Savings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Savings.swift; sourceTree = "<group>"; };
 		43BF8575956EF895B40E4740 /* GetPrivacyData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GetPrivacyData.swift; sourceTree = "<group>"; };
 		446D32F8BFE13D48CB0C7B74 /* ListPopupsResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListPopupsResponse.swift; sourceTree = "<group>"; };
 		4779A08C2FC342E1051691CB /* SavingsAPI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SavingsAPI.swift; sourceTree = "<group>"; };
@@ -567,6 +569,7 @@
 				A4EF84BF41079D8844D2C5C5 /* CardCode.swift */,
 				82B3F15E9F9E0352D8CF06B9 /* Happenings.swift */,
 				FE25305AF40F7025E8F6994E /* PathAdvisor.swift */,
+				436E63A64F42D2C6643345BD /* Savings.swift */,
 				3526600A67B317489913F247 /* Screens.swift */,
 				889D2A60B9B6CEDA577BD2B1 /* Transit.swift */,
 				2C2FFF64B2C04383A7BAB6EE /* Wallet.swift */,
@@ -775,6 +778,7 @@
 				E49D7A611E98C000E68B2909 /* Registration.swift in Sources */,
 				0FE2EE2BF9F9D7A8796C3D05 /* RetryPaymentData.swift in Sources */,
 				738DD8B74F3E13CD56C3988E /* RetryPaymentResponse.swift in Sources */,
+				E92D547B2E37AA227A8E26B9 /* Savings.swift in Sources */,
 				ADB5FAD37232B89848BCF3B3 /* SavingsAPI.swift in Sources */,
 				E965616FD50E0F7396B2B56D /* Screens.swift in Sources */,
 				33B21E111EDBFFB37B8EDE9F /* ServiceIcon.swift in Sources */,
