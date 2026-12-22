@@ -295,8 +295,9 @@ test("feedback queue survives reload, edits one comparison and submits the batch
   await action("Remove feedback 3").click()
   assert.equal(await cart.textContent(), "2")
   await page.reload()
-  await page.locator("#onboarding canvas[data-ready=true]").first().waitFor()
+  // Reload can restore the Update section, leaving the onboarding canvas unmounted.
   await cart.waitFor()
+  assert.equal(await cart.textContent(), "2")
   await capture("queue-cart")
   await cart.click()
   await action("Edit feedback 1").click()
