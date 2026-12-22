@@ -85,7 +85,10 @@ struct Review: View {
             return
         }
         let screen = Screen.find(id)
-        if let base = screen.over {
+        // Savings presents the selected coupon in its own sheet, including direct previews.
+        if id == 43 || id == 47 {
+            path.append(id)
+        } else if let base = screen.over {
             if path.last != base { show(base) }
             if id == 3 {
                 wallet.disconnect()
@@ -200,6 +203,21 @@ struct Review: View {
         }
     }
 
+    @ViewBuilder private var phoneNavigationWithHingeDetection: some View {
+        // Xcode 26's SDK cannot resolve onHingeChange even behind a runtime check.
+        #if canImport(SwiftUICore, _version: 8.1)
+        if #available(iOS 27.1, *) {
+            phoneNavigation.onHingeChange { _, context in
+                hasHinge = context.hinge != nil
+            }
+        } else {
+            navigation
+        }
+        #else
+        navigation
+        #endif
+    }
+
     var body: some View {
         Group {
             if usesSidebar {
@@ -211,12 +229,8 @@ struct Review: View {
                     navigation
                 }
                 .navigationSplitViewStyle(.balanced)
-            } else if #available(iOS 27.1, *) {
-                phoneNavigation.onHingeChange { _, context in
-                    hasHinge = context.hinge != nil
-                }
             } else {
-                navigation
+                phoneNavigationWithHingeDetection
             }
         }
         .environment(\.mixerRegistered, mixerRegistered)

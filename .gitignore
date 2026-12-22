@@ -22,3 +22,6 @@ DerivedData/
 /website/.env*
 
 /website/public/motionswift/
+
+# Go mock server local TursoDB files
+/server/data/
