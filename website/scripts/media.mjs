@@ -8,6 +8,9 @@ await copyAssets('public')
 const recordings = '../docs/recordings'
 const scrub = new Set(await readdir(recordings + '/scrub').catch(() => []))
 await mkdir('public/media', { recursive: true })
+for (const name of ['user-stories', 'openapi']) {
+  await copyFile('../docs/case-study/' + name + '.webp', 'public/media/' + name + '.webp')
+}
 for (const file of await readdir(recordings)) {
   const match = file.match(/^route-(\d+)-.*\.mp4$/)
   if (!match) continue

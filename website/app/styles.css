@@ -541,6 +541,10 @@ dialog::backdrop { background: #060d1be8; backdrop-filter: blur(8px) }
 .comparison-heading { display: grid; justify-items: start; gap: 18px }
 .home-post { width: min(1200px,90%); padding-top: clamp(40px, 6vw, 90px); margin: auto; row-gap: 68px }
 .home-post .prose { grid-column: 1 / -1; width: min(700px,100%) }
+.study-figure { margin: 1.6em auto; max-width: 600px }
+.study-figure img { height: auto; margin: auto; border: 1px solid var(--line); border-radius: 12px; cursor: zoom-in }
+.study-figure.openapi img { max-width: min(100%, 430px) }
+.study-figure figcaption { margin-top: 12px; text-align: center; font-size: 15px; line-height: 1.55; color: var(--body) }
 .home-post .post-header { width: 100%; text-align: left; justify-items: start; padding: 0; gap: 16px }
 .home-post .actions { justify-content: start }
 .home-post .post-header h1, .story-intro h1 { font-size: clamp(34px, 3.65vw, 52px); line-height: 1.13; letter-spacing: -.04em }

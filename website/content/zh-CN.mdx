@@ -1,14 +1,46 @@
-export const title = "HKUST Alumni 应用剖析"
-export const description = "本来只想回科大喝杯咖啡，结果动手重写了 iOS 和 Android 版校友应用。"
+import { StudyFigure } from "@/components/Articles"
+
+export const title = "我如何用 AI 重写香港科大校友应用"
+export const description = "最初，我只想把香港科技大学的校友证放进 Apple 钱包。为此，我梳理了 20 个常用流程，并为 iOS 和 Android 分别开发了原生应用原型。"
 
 ## 在校门前
 
-你在主页点击「**电子校友证**」，把手机放到读卡器前。等候期间，画面上的二维码换了，姓名和相片却维持原样。
+从香港科技大学毕业多年，我还是喜欢回学校，在星巴克买杯咖啡，再去图书馆安静地坐一下午。每次走到校门口，打开校友应用，眼前的界面都和我读书时差不多。即使在 iPhone 上，页面也显得有些拥挤。
 
-原来，[电子校友证](/zh-CN/stories#ecard)的二维码每 30 秒更新一次，整张校友证则每 15 分钟才重新加载。假如你在排队时切换到另一个应用回复消息，再打开校友证时，原来的二维码还有效吗？
+我想，能不能把[电子校友证](/zh-CN/stories#ecard)放进 Apple 钱包？仔细看过原应用后，我发现了一个容易忽略的细节。校友证每 15 分钟重新加载一次，证上的二维码却每 30 秒就会刷新。排队时切出去回了条消息，再打开校友证，该显示哪个二维码？
 
-## 改用 Swift，要记住什么？
+这个问题成了我独立重写校友应用的起点。动手改界面之前，我得先弄清楚，两次点击之间，应用做了什么。
 
-用 SwiftUI 重建这个画面时，我们可以在显示校友证时启动两个计时器，离开画面时便停下来。用户返回时，应用可以先检查二维码是否仍然有效，再显示出来。
+## 还原校友常用的 20 个流程
 
-[技术迁移指南](/zh-CN/migration)探讨了如何处理这些状态转换。你也可以浏览 [20 组新旧设计对比](/zh-CN/stories)，看看[活动报名](/zh-CN/stories#events)和[登录](/zh-CN/stories#sign-in)等流程。
+我从 Android 安装包里提取了图片和 React Native 布局信息，借助 AI 还原界面，录下了 20 个操作流程，包括[查询公交到站时间](/zh-CN/stories#transit)和[使用图书馆服务](/zh-CN/stories#library)。遇到登录后才能看到的个人信息，我就用示例数据填充。
+
+拿[活动报名](/zh-CN/stories#events)来说，如果我还没登录就点了「报名」，应用得记住我选的是哪场活动。等我登录后，应该能直接填写那场活动的报名表。我记下操作前的状态、每一步点了哪里，以及预期会看到什么，方便在 iOS 和 Android 上逐项核对。
+
+<StudyFigure name="user-stories" alt="开发记录列出 20 段流程演示录像和对应的验收标准">[用户故事文档](https://github.com/sirily11/hkust-new-alumni-app/blob/main/docs/hkust-alumni-user-stories.md)列出了每段录像对应的操作步骤和预期结果。</StudyFigure>
+
+## 为什么读取个人资料时会要求重新登录？
+
+我用 DeepSeek 追踪[登录流程](/zh-CN/stories#sign-in)，从 Microsoft 登录页面一直追到应用第一次请求个人资料。应用先用登录后收到的回调地址向服务器换取令牌，再带着令牌请求个人资料。
+
+即使令牌过期了，服务器仍可能返回 HTTP 200。下一步该怎么做，还得看 JSON 响应里的 `meta.code`。如果值是 `4032`，应用就会清除会话，提示我重新登录。
+
+我把这个过程画成[流程图](https://github.com/sirily11/hkust-new-alumni-app/blob/main/docs/api-flow.md)，再用 OpenAPI 记录各项请求。根据这份规范，我生成了使用 URLSession 的 Swift 客户端和使用 Retrofit 的 Kotlin 客户端。对于登录后才能看到、暂时无法核实的响应字段，我在规范里标明了哪些还有待确认。
+
+<StudyFigure name="openapi" alt="OpenAPI 接口目录，按身份验证、活动和场地等服务分类">[OpenAPI 规范](https://github.com/sirily11/hkust-new-alumni-app/blob/main/openapi.yaml)按校园服务整理了各类请求。</StudyFigure>
+
+## 随时复现登录过期的情况
+
+每次测试都要等令牌过期，太费时间。我借助 AI 用 Go 搭建了[模拟服务器](https://github.com/sirily11/hkust-new-alumni-app/tree/main/server)，把测试账号和预约记录存到本地的 libSQL 数据库里。这样就能用有效令牌和过期令牌各发一次相同的个人资料请求，比较两次响应，全程无需连接学校的系统。
+
+## 回到校门口
+
+我用 SwiftUI 开发 iPhone 和 iPad 版，用 Jetpack Compose 开发 Android 版。两套界面各自沿用了系统的设计语言，iOS 版采用 Liquid Glass，Android 版则支持 Material You 动态配色。
+
+在手机上，点一下底部导航栏就能打开校友证。换到 iPad 或展开折叠屏手机，还可以从侧边栏切换到其他校园服务。
+
+那么，排队时回完消息，应该看到哪个二维码？原来应用会分别请求校友证信息和二维码，服务器返回二维码时还会附上过期时间。切回应用时，即使校友证信息仍然有效，应用也应该先检查二维码是否过期，必要时立即换上新码。
+
+[Apple 钱包试点](/zh-CN/stories#wallet)还有另一个限制。钱包里的凭证未必能每 30 秒更新一次。校园各入口的读卡器也得能识别凭证，核实我是否有权进入。目前的原型使用示例数据，不能用于实际通行。
+
+你可以[并排对比原版设计与两套原生界面](/zh-CN/stories)，也可以阅读[技术迁移指南](/zh-CN/migration)，了解 SwiftUI 版的实现思路。
