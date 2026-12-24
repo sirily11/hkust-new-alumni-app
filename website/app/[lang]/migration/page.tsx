@@ -18,34 +18,99 @@ export default async function Migration({ params }: PageProps) {
   const l = labels(lang)
   const sections = [
     {
-      heading: t("Model launch as a sequence of states", "以狀態管理啟動流程", "以状态管理启动流程"),
-      text: t("On Android, signing in or uploading a profile photo can restart the app. In SwiftUI, one AppSession can choose the root view. Check version support first, then service availability and onboarding. For a signed-in user, refresh the profile before deciding whether to request a photo or show the app lock.", "Android 版在登入或上載相片後可能會重新啟動。SwiftUI 可由 AppSession 決定根畫面。先檢查版本支援、服務狀態及新手導覽。如用戶已登入，先更新個人資料，再判斷是否需要上載相片或解鎖。", "Android 版在登录或上传照片后可能会重新启动。SwiftUI 可由 AppSession 决定根画面。先检查版本支援、服务状态及新手导览。如用户已登录，先更新个人资料，再判断是否需要上传照片或解锁。"),
+      heading: t("Choosing the first screen", "啟動時先顯示哪個畫面？", "启动时先显示哪个页面？"),
+      text: t(
+        "The React Native app restarts after sign-in or a profile photo upload. In SwiftUI, AppSession can run the launch checks again and use the result to choose the root view.",
+        "原有的 React Native 程式會在用戶登入或上載個人相片後重新啟動。改用 SwiftUI 後，可由 AppSession 再次執行啟動檢查，按結果決定顯示哪個主畫面。",
+        "原来的 React Native 应用会在用户登录或上传个人照片后重启。改用 SwiftUI 后，可以让 AppSession 重新执行启动检查，根据结果决定显示哪个根视图。",
+      ),
+      detail: t(
+        "Check whether the server supports this version and whether the service is available. Then show the tour if needed. For a signed-in user, refresh the profile before checking the app lock. An empty barcode field means the user needs to upload a photo first.",
+        "先確認伺服器是否支援目前版本、服務是否正常，再按需要顯示新手導覽。如用戶已登入，先更新個人資料。若條碼欄位留空，便要提示用戶上載相片，之後才檢查是否需要解鎖。",
+        "先确认服务器是否支持当前版本、服务是否可用，再按需显示新手引导。如果用户已登录，先刷新个人资料。条码字段为空时，先提示用户上传照片，再检查是否需要解锁。",
+      ),
       code: 'enum LaunchState {\n    case loading, updateRequired, maintenance\n    case onboarding, needsPhoto, locked, ready\n}',
-      check: t("Bring the app back to the foreground after maintenance ends. It should recheck the service and continue without a manual restart.", "維護結束後將應用程式切回前景，應自動檢查服務並繼續啟動。", "维护结束后将应用切回前景，应自动检查服务并继续启动。"),
+      check: t(
+        "Launch during maintenance. Once service resumes, bring the app back to the foreground. It should recheck availability and continue from the next launch step.",
+        "在維護期間開啟程式。服務恢復後，將程式切回前景，確認程式會再次檢查服務狀態，繼續執行餘下的啟動步驟。",
+        "在维护期间打开应用。服务恢复后，将应用切回前台，确认应用会重新检查服务状态，继续执行后续启动步骤。",
+      ),
       ids: [1, 2, 3, 18],
     },
     {
-      heading: t("Keep a navigation path for each tab", "為每個分頁保留導覽路徑", "为每个分页保留导览路径"),
-      text: t("The Android router names roughly 43 scenes. Map Home, Notifications, and Me to a TabView, each with its own NavigationStack. Use a sheet for filters and a full-screen cover for payment. Keep a pending event ID while the user signs in and reviews the privacy policy.", "Android 版約有 43 個命名畫面。以 TabView 建立主頁、通知及個人分頁，各自使用 NavigationStack。篩選條件使用工作表，付款則採用全螢幕。登入及閱讀私隱政策期間，應保留待開啟的活動編號。", "Android 版约有 43 个命名画面。以 TabView 建立首页、通知及个人分页，各自使用 NavigationStack。筛选条件使用工作表，付款则采用全萤幕。登录及阅读隐私政策期间，应保留待开启的活动编号。"),
-      check: t("Open an event notification while signed out. After consent, show that event exactly once.", "在未登入時開啟活動通知。同意私隱政策後，該活動詳情應只開啟一次。", "在未登录时开启活动通知。同意隐私政策后，该活动详情应只开启一次。"),
-      ids: [4, 5, 10],
+      heading: t("Returning to an event after sign-in", "登入後返回原來的活動", "登录后回到刚才选择的活动"),
+      text: t(
+        "Alumni can browse events while signed out. Tapping Register takes them to sign-in and, on their first visit, the privacy policy. Save the event ID before opening either screen so they can resume registration.",
+        "用戶毋須登入也能瀏覽活動。按「報名」後才需登入，首次登入還要閱讀私隱政策。開啟登入畫面前，先記下活動編號，讓用戶完成這些步驟後可以繼續報名。",
+        "用户无需登录就能浏览活动。点击「报名」后才需要登录，首次登录还要阅读隐私政策。进入登录页前，先保存活动编号，方便用户完成这些步骤后继续报名。",
+      ),
+      detail: t(
+        "In a TabView, give Home, Notifications and Me each its own NavigationStack. Keep the pending event ID in AppSession. After consent, fetch the event, open the form or the existing registration summary, then clear the ID.",
+        "在 TabView 內，為「主頁」、「通知」和「我」各自建立一個 NavigationStack。由 AppSession 暫存活動編號。用戶同意私隱政策後，重新讀取活動資料，按報名狀態開啟表格或已有的報名紀錄，然後清除暫存的編號。",
+        "在 TabView 里，为「首页」「通知」和「我」分别建立 NavigationStack。由 AppSession 暂存活动编号。用户同意隐私政策后，重新获取活动信息，根据报名状态打开表单或已有的报名记录，然后清除暂存的编号。",
+      ),
+      check: t(
+        "Start a new registration while signed out. After consent, the correct form should open once. Going back to Home should leave it closed.",
+        "在未登入時報名參加新活動。同意私隱政策後，應開啟該活動的報名表。返回主頁時，表格不應再次彈出。",
+        "在未登录时报名参加新活动。同意隐私政策后，应打开对应的报名表。返回首页时，表单不应再次弹出。",
+      ),
+      ids: [4, 5, 6, 10],
     },
     {
-      heading: t("Give the session a single owner", "集中管理登入狀態", "集中管理登录状态"),
-      text: t("Move the session token from AsyncStorage to Keychain. Decode the response envelope in one API client. When the server reports session expiry, clear the session and reset the navigation paths together. Keep onboarding preferences separate so a failed request cannot accidentally replay the tour.", "把登入憑證從 AsyncStorage 移至 Keychain。由共用 API 用戶端解讀回應。當伺服器指出登入已過期，同時清除登入狀態及重設導覽路徑。分開儲存導覽偏好，避免請求失敗時重播新手導覽。", "把登录凭证从 AsyncStorage 移至 Keychain。由共用 API 用户端解读回应。当伺服器指出登录已过期，同时清除登录状态及重设导览路径。分开储存导览偏好，避免请求失败时重播新手导览。"),
-      check: t("Expire the session while multiple requests are running. Show a single alert and return to a consistent signed-out state.", "在多個請求進行時令登入過期。應只顯示一次提示，並讓所有畫面回到未登入狀態。", "在多个请求进行时令登录过期。应只显示一次提示，并让所有画面回到未登录状态。"),
+      heading: t("Handling an expired session once", "登入逾時只提示一次", "登录过期只提示一次"),
+      text: t(
+        "A profile request and a notifications request can both return HTTP 200 after the session expires. The shared API client should read meta.code in each response. Codes 4031 and 4032 tell the app that the request lacks a valid token.",
+        "登入逾時後，讀取個人資料和通知的請求仍可能同時收到 HTTP 200。共用的 API 客戶端要檢查每個回應的 meta.code。若值為 4031 或 4032，表示請求欠缺有效的登入憑證。",
+        "登录过期后，读取个人资料和通知的请求仍可能同时收到 HTTP 200。共用的 API 客户端要检查每个响应里的 meta.code。值为 4031 或 4032 时，说明请求缺少有效令牌。",
+      ),
+      detail: t(
+        "Store the token in Keychain and let AppSession handle the first failure for that session. Clear the token, reset the tabs and show one sign-in prompt. Keep the tour preference in UserDefaults so returning users can skip it.",
+        "將憑證存入 Keychain。該次登入首次出現這類錯誤時，由 AppSession 清除憑證、重設各分頁，並提示用戶重新登入。另用 UserDefaults 記錄用戶是否看過新手導覽，免得再次播放。",
+        "将令牌存入 Keychain。同一会话首次出现这类错误时，由 AppSession 清除令牌、重置各标签页，并提示用户重新登录。另用 UserDefaults 记录用户是否看过新手引导，避免重复展示。",
+      ),
+      check: t(
+        "Send both requests with the same expired token. Expect one alert, a signed-out view on every tab and no repeat of the tour.",
+        "用同一個已過期的憑證發出兩項請求。確認程式只提示一次，各分頁均回到未登入狀態，新手導覽亦不會重播。",
+        "用同一个过期令牌发出两次请求。确认应用只提示一次，所有标签页都回到未登录状态，也不会重复显示新手引导。",
+      ),
       ids: [11, 12],
     },
     {
-      heading: t("Verify the payment result", "核實付款結果", "核实付款结果"),
-      text: t("A payment page closing tells us the user has left checkout. For an event, wait for the server to confirm the transaction before showing a receipt. For a subscription, verify the invoice and refresh the member’s access rights. Free and waitlisted registrations skip checkout.", "付款頁關閉只表示用戶已離開結帳流程。活動報名須待伺服器確認交易才顯示收據。訂閱則須核實發票並更新使用權。免費或候補報名可略過付款。", "付款页关闭只表示用户已离开结帐流程。活动报名须待伺服器确认交易才显示收据。订阅则须核实发票并更新使用权。免费或候补报名可略过付款。"),
-      check: t("Cancel at checkout, then retry. Confirm the booking appears only after verification succeeds.", "在結帳時取消再重試。確認預訂只在付款核實成功後出現。", "在结帐时取消再重试。确认预订只在付款核实成功后出现。"),
+      heading: t("When to show a receipt", "何時可以顯示收據？", "什么时候可以显示收据？"),
+      text: t(
+        "A payment window can close while the transaction is still pending. For a paid event, use the transaction ID from the checkout callback to check the status with the server. Show a receipt only once the server confirms payment. Free and waitlisted registrations skip checkout.",
+        "付款視窗關閉時，交易可能仍在處理中。遇到收費活動，先用付款頁傳回的交易編號向伺服器查詢狀態，確認已付款才顯示收據。免費活動和輪候名額的報名可略過付款步驟。",
+        "付款窗口关闭时，交易可能还在处理中。对于收费活动，先用付款页返回的交易编号向服务器查询状态，确认已付款后再显示收据。免费活动和候补报名可以跳过付款步骤。",
+      ),
+      detail: t(
+        "Library and sports subscriptions use an invoice number instead. Save the number returned when the user applies, submit it for verification after checkout, then refresh the services the member can use.",
+        "圖書館和體育設施的會籍則以發票號碼核實。先保存申請會籍時伺服器傳回的發票號碼，待結帳後提交核實。核實成功後，再更新會員可使用的服務清單。",
+        "图书馆和体育设施的会员资格则通过发票号码核实。先保存申请时服务器返回的发票号码，结账后提交验证。验证通过后，再刷新会员可用的服务列表。",
+      ),
+      check: t(
+        "Cancel a payment and try again. The cancelled attempt should produce no receipt. The retry should show one only after the server reports the transaction as paid.",
+        "取消付款後再試一次。取消時不應顯示收據。重試後，須待伺服器確認已付款，才可顯示收據。",
+        "取消付款后重试。取消时不应显示收据。重试后，只有服务器确认已付款，才显示收据。",
+      ),
       ids: [6, 8, 20],
     },
     {
-      heading: t("Tie the eCard to view visibility", "只在顯示電子校友證時更新", "只在显示电子校友证时更新"),
-      text: t("The card and its QR code run on different schedules. Reload the card every 15 minutes and the code every 30 seconds. Attach both tasks to the visible view, stop them when it disappears, and restore the user’s screen brightness on exit or backgrounding.", "校友證與二維碼的更新頻率不同。每 15 分鐘重新載入校友證，每 30 秒更新二維碼。只在畫面顯示時執行這兩項工作。離開或退到背景時停止更新，並還原螢幕亮度。", "校友证与二维码的更新频率不同。每 15 分钟重新加载校友证，每 30 秒更新二维码。只在画面显示时执行这两项工作。离开或退到背景时停止更新，并还原萤幕亮度。"),
-      check: t("Switch apps with the eCard open and return. Check brightness, code expiry, and that only one refresh cycle is active.", "顯示校友證時切換應用程式再返回。檢查亮度及二維碼有效期，確保只有一組更新工作運行。", "显示校友证时切换应用再返回。检查亮度及二维码有效期，确保只有一组更新工作运行。"),
+      heading: t("Which QR code to show at the gate", "回到校友證畫面時，該顯示哪個二維碼？", "回到校友证页面时，该显示哪个二维码？"),
+      text: t(
+        "The original app reloads the eCard every 15 minutes and requests a new QR code every 30 seconds. A cached card can still be useful during maintenance, but its presence says nothing about whether the last code is valid.",
+        "原版程式每 15 分鐘重新載入電子校友證，每 30 秒索取一次新二維碼。維護期間仍可查看快取的校友證，但上次取得的二維碼可能已經過期。",
+        "原应用每 15 分钟重新加载电子校友证，每 30 秒请求一次新二维码。维护期间仍可查看缓存的校友证，但上次获取的二维码可能已经过期。",
+      ),
+      detail: t(
+        "Run both refresh tasks only while the card is visible and the app is active. When the user leaves, cancel both tasks and restore the previous screen brightness. On return, check the QR expiry time before displaying the code. If it has expired, request a new one immediately.",
+        "只在程式處於前景且正在顯示校友證時執行這兩項更新。離開畫面時，停止更新並還原螢幕亮度。返回時，先檢查二維碼的到期時間才顯示。如已過期，立即索取新碼。",
+        "仅在应用处于前台且校友证可见时执行这两项刷新任务。离开页面时，停止刷新并恢复原来的屏幕亮度。返回时，先检查二维码的过期时间再显示。如果已经过期，立即请求新码。",
+      ),
+      check: t(
+        "Switch apps until the code expires. Check that brightness returns to its previous level while away. On return, the expired code should stay hidden and each refresh task should run just once per interval.",
+        "切換至另一個程式，確認螢幕亮度已還原。待二維碼過期後再返回，確認畫面沒有顯示舊碼，每項更新亦只按各自的間隔執行一次。",
+        "切换到另一个应用，确认屏幕亮度已恢复。等二维码过期后再返回，确认页面没有显示旧码，每项刷新任务也只按各自的间隔执行一次。",
+      ),
       ids: [13],
     },
   ]
@@ -54,9 +119,11 @@ export default async function Migration({ params }: PageProps) {
       <figure className="post-cover cover"><Diagram /></figure>
       <div className="prose">
         {sections.map(s => <section key={s.heading}>
-          <h2>{s.heading}</h2><p>{s.text}</p>
+          <h2>{s.heading}</h2>
+          <p>{s.text}</p>
+          <p>{s.detail}</p>
           {s.code && <pre><code>{s.code}</code></pre>}
-          <aside className="callout"><strong>{t("Parity check", "驗收測試", "验收测试")}</strong><p>{s.check}</p></aside>
+          <aside className="callout"><strong>{t("How to test it", "驗收測試", "验收测试")}</strong><p>{s.check}</p></aside>
           <div className="related">
             {stories.filter(story => s.ids.includes(story.id)).map(story =>
               <Link className="text-link" href={'/' + lang + '/stories#' + story.slug} key={story.id}>{t(...story.title)} <ArrowRight /></Link>)}

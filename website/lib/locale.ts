@@ -20,6 +20,6 @@ export function labels(lang: Lang) {
     previous: t("Previous", "上一個", "上一个"),
     date: t("Dec 15, 2026", "2026 年 12 月 15 日"),
     author: brand,
-    tagline: t("Field notes on taking apart the HKUST Alumni app and rebuilding it in SwiftUI.", "拆解 HKUST Alumni 應用程式，並以 SwiftUI 重建的研究筆記。", "拆解 HKUST Alumni 应用，并以 SwiftUI 重建的研究笔记。"),
+    tagline: t("An independent study of the HKUST Alumni app for iOS and Android.", "由校友獨立進行的科大校友應用程式研究，涵蓋 iOS 和 Android。", "由校友独立开展的科大校友应用研究，涵盖 iOS 和 Android。"),
   }
 }

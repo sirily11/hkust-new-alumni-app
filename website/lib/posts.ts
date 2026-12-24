@@ -22,8 +22,8 @@ export const migrationPage: Page = {
   tag: ["Migration", "技術遷移", "技术迁移"],
   title: ["From React Native to Swift", "從 React Native 遷移到 Swift", "从 React Native 迁移到 Swift"],
   excerpt: [
-    "A proposed SwiftUI architecture for iOS 17+, based on HKUST Alumni 3.0.20 for Android and its React Native 0.74.4 implementation.",
-    "根據 HKUST Alumni Android 版 3.0.20 的 React Native 0.74.4 實作，提出適用於 iOS 17 或更新版本的 SwiftUI 架構。",
-    "基于 HKUST Alumni Android 版 3.0.20 和 React Native 0.74.4 的实现，为 iOS 17 及以上版本提出 SwiftUI 架构方案。",
+    "How should the app resume a registration or refresh an expired QR code? These five SwiftUI proposals for iOS 17+ draw on HKUST Alumni 3.0.20 for Android, built with React Native 0.74.4. The current preview targets iOS 26.",
+    "登入後如何繼續報名？二維碼過期後何時更新？我參考以 React Native 0.74.4 開發的 HKUST Alumni Android 版 3.0.20，提出五項適用於 iOS 17 或以上版本的 SwiftUI 設計建議。目前的預覽版以 iOS 26 為目標。",
+    "登录后如何继续报名？二维码过期后何时刷新？我参考了用 React Native 0.74.4 开发的 HKUST Alumni Android 版 3.0.20，提出五项适用于 iOS 17 及以上版本的 SwiftUI 设计建议。当前预览版面向 iOS 26。",
   ],
 }

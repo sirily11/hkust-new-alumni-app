@@ -1,14 +1,44 @@
-export const title = "HKUST Alumni App Breakdown"
-export const description = "I went back to campus for coffee and ended up rebuilding the alumni app for iOS and Android."
+import { StudyFigure } from "@/components/Articles"
+
+export const title = "Rebuilding the HKUST Alumni app with AI"
+export const description = "I wanted to add my alumni card to Apple Wallet. Along the way, I mapped 20 user flows and built native prototypes for iOS and Android."
 
 ## At the campus gate
 
-You tap **eCard** on the home screen and hold your phone up to the reader. While you wait, the QR code changes. Your name and photo stay put.
+Years after graduating from HKUST, I still go back for coffee at Starbucks and a quiet afternoon in the library. At the gate, I reach for my phone and open an app that looks much as it did when I was a student. Even on my iPhone, the layout feels cramped.
 
-The [Alumni eCard](/en/stories#ecard) runs on two clocks. The app refreshes the code every 30 seconds and reloads the card every 15 minutes. That distinction matters if you switch to a message while waiting in line. When you come back, is the code still valid?
+I wondered what it would take to put my [Alumni eCard](/en/stories#ecard) in Apple Wallet. A detail in the original app complicated that idea. The card reloads every 15 minutes, but the QR code refreshes every 30 seconds. If I step out of the app to answer a message while I’m in line, which code should I see when I return?
 
-## What a Swift version needs to remember
+That question shaped this independent project. Before changing how the app looked, I needed to understand what it did between taps.
 
-In SwiftUI, we could start both timers when the card appears and stop them when it disappears. On return, the app could check the age of the code before showing it again.
+## Reconstructing 20 everyday tasks
 
-The [migration guide](/en/migration) explores how to handle those transitions. For more examples, browse the [20 side-by-side comparisons](/en/stories), including [registering for an event](/en/stories#events) and [signing in](/en/stories#sign-in).
+I unpacked the Android app and used its images and React Native layouts to reconstruct the screens with AI. I recorded 20 walkthroughs, from [checking bus times](/en/stories#transit) to [using the library](/en/stories#library). Where a screen needed account data I couldn’t see, I filled it with examples.
+
+[Event registration](/en/stories#events) gave me a useful test. If I tap Register while signed out, the app has to remember which event I chose. After I sign in, I should land on the form for that event. I wrote down the starting point, each tap and the expected result so I could run the same checks on iOS and Android.
+
+<StudyFigure name="user-stories" alt="Development log listing the 20 recorded walkthroughs and the checks for each task">The [user story guide](https://github.com/sirily11/hkust-new-alumni-app/blob/main/docs/hkust-alumni-user-stories.md) pairs each recording with the steps and expected results.</StudyFigure>
+
+## Why a profile request can send me back to sign-in
+
+I used DeepSeek to trace the [sign-in flow](/en/stories#sign-in) from the Microsoft login screen to the first request for my profile. The app exchanges the sign-in callback for a token, then sends that token with the profile request.
+
+Even with an expired token, the server can reply with HTTP 200. The clue is in the JSON body. A value of `4032` in `meta.code` tells the app to clear the session and ask me to sign in again.
+
+I drew a [diagram of the exchange](https://github.com/sirily11/hkust-new-alumni-app/blob/main/docs/api-flow.md) and documented the requests in OpenAPI. From that specification I generated a Swift client using URLSession and a Kotlin client using Retrofit. I marked the response fields I couldn’t verify behind sign-in as provisional.
+
+<StudyFigure name="openapi" alt="OpenAPI request catalogue grouped by service, including authentication, events and facilities">The [OpenAPI specification](https://github.com/sirily11/hkust-new-alumni-app/blob/main/openapi.yaml) groups requests by campus service.</StudyFigure>
+
+## Testing an expired session on demand
+
+Waiting for a real session to expire would make that test hard to repeat. With AI, I built a [Go mock server](https://github.com/sirily11/hkust-new-alumni-app/tree/main/server) that stores sample accounts and bookings in a local libSQL database. I could send the same profile request twice, once with a valid token and once with an expired one, and check both responses without contacting HKUST.
+
+## Back at the gate
+
+I built the iPhone and iPad screens in SwiftUI and the Android screens in Jetpack Compose. On a phone I can open the card with one tap in the bottom bar. On an iPad or an unfolded phone, a sidebar keeps other campus services within reach.
+
+That left my question about replying to a message in line. The app gets the card details and the QR code in separate requests. The QR response includes an expiry time. When I return, the app should check that time and fetch a fresh code if the old one has expired, even if the card itself is still up to date.
+
+The [Apple Wallet pilot](/en/stories#wallet) has a different constraint. I can’t count on a pass updating every 30 seconds. Each campus reader would need to recognise the pass and verify my access. The preview uses sample data and can’t open the gate.
+
+[Compare the original design with both native versions](/en/stories), or read the [migration guide](/en/migration) for the SwiftUI implementation decisions.

@@ -2,6 +2,17 @@ import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import { labels, translate, type Lang, type Translation } from "@/lib/locale"
 
+export function StudyFigure({ name, alt, children }: {
+  name: "user-stories" | "openapi", alt: string, children: React.ReactNode
+}) {
+  const src = "/media/" + name + ".webp"
+  const [width, height] = name === "user-stories" ? [2422, 2048] : [1356, 1358]
+  return <figure className={`study-figure ${name}`}>
+    <a href={src}><img src={src} width={width} height={height} loading="lazy" alt={alt} /></a>
+    <figcaption>{children}</figcaption>
+  </figure>
+}
+
 export function Diagram() {
   return <div className="diagram" aria-hidden>
     <div className="tile">

@@ -46,7 +46,7 @@ In a second terminal, from `website/`, run `bun run test` with Google Chrome ins
 
 ## Content
 
-Edit the placeholder article in `website/content/en.mdx` and `website/content/zh-HK.mdx`. Each file exports the page title and description, followed by the article body.
+Edit the landing page in `website/content/en.mdx`, `website/content/zh-HK.mdx` and `website/content/zh-CN.mdx`. Each file exports the page title and description, followed by the article body. The case study screenshots live in `docs/case-study/`.
 
 The guide draws on `docs/hkust-alumni-android-analysis.md`. The numbered stories in `website/lib/stories.ts` follow `docs/hkust-alumni-user-stories.md`. Translations are ordered English, Traditional Chinese, then Simplified Chinese. The original UI is reconstructed, and the native previews use sample data.
 
